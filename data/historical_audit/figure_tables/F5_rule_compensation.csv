@@ -1,0 +1,8 @@
+stage,hard,total,rate,checker
+trunc-300 pre-guard,1,60,0.0167,P2-only 手写检查器（不查 P4）
+trunc-300 post-guard,18,60,0.3000,全量验证器 verify_deterministic
+shuffle pre-guard,2,60,0.0333,P2-only 手写检查器（不查 P4）
+shuffle post-guard,14,60,0.2333,全量验证器 verify_deterministic
+t2_kb_has_covering_occupation,17,17,1.0000,T2 事实计数
+t2_grounded_primary_covers,17,17,1.0000,T2 事实计数（RQ1 主岗）
+t2_ungrounded_llm_primary_covers,0,17,0.0000,T2 事实计数（无 grounding 的 LLM 主岗）

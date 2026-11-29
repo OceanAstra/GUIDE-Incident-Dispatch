@@ -1,0 +1,5 @@
+{
+  "provider": "anthropic/MiniMax-M3",
+  "model": "MiniMax-M3",
+  "note": "anthropic/MiniMax-M3 as configured"
+}

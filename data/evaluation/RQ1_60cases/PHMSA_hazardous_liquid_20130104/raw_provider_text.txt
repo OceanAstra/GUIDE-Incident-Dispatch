@@ -1,0 +1,1 @@
+{"action":"FINAL","final_dispatch":{"primary":"OCC_020","support":["OCC_044","OCC_019"],"crew":"CREW_EMERGENCY","engineer":"","escalation":"REQUIRED","actions":["立即隔离并停运相关管段","对STOPPLE TEE四段塞头密封失效部位进行评估","组织开挖与带压堵漏应急处置","对泄漏区域进行可燃/有毒气体浓度持续监测","修复后进行NDT无损检测验证密封完整性","更新设备失效档案并复盘设计/安装原因"],"confidence":0.85}}

@@ -1,0 +1,6 @@
+{
+  "route": "REVIEW",
+  "reason": "review flags: ['P1:NOT_EVALUABLE', 'P7:NOT_EVALUABLE']",
+  "primary_category": "G3_REVIEW_ONLY",
+  "classification_reason": "requires_review=True; no GuardPatch; no hard violations"
+}

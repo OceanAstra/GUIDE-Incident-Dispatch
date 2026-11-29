@@ -1,0 +1,70 @@
+{
+  "experiment_id": "AGENT2_FORMAL_RQ1_60_CONTINUATION_32",
+  "selected_case_uids": [
+    "PHMSA::gas_transmission::20220127",
+    "PHMSA::gas_transmission::20110392",
+    "PHMSA::gas_transmission::20260063",
+    "PHMSA::gas_transmission::20220018",
+    "PHMSA::gas_transmission::20180032",
+    "PHMSA::gas_transmission::20130035",
+    "PHMSA::gas_transmission::20140036",
+    "PHMSA::gas_transmission::20130013",
+    "PHMSA::gas_transmission::20130089",
+    "PHMSA::gas_transmission::20140049",
+    "PHMSA::gas_transmission::20200102",
+    "PHMSA::gas_transmission::20120020",
+    "PHMSA::hazardous_liquid::20260135",
+    "PHMSA::hazardous_liquid::20190051",
+    "PHMSA::hazardous_liquid::20120359",
+    "PHMSA::hazardous_liquid::20140226",
+    "PHMSA::hazardous_liquid::20170243",
+    "PHMSA::hazardous_liquid::20240245",
+    "PHMSA::hazardous_liquid::20210321",
+    "PHMSA::hazardous_liquid::20250152",
+    "PHMSA::hazardous_liquid::20180146",
+    "PHMSA::hazardous_liquid::20120329",
+    "PHMSA::hazardous_liquid::20260176",
+    "PHMSA::hazardous_liquid::20220057",
+    "PHMSA::hazardous_liquid::20180344",
+    "PHMSA::hazardous_liquid::20150468",
+    "PHMSA::hazardous_liquid::20130104",
+    "PHMSA::hazardous_liquid::20240003",
+    "PHMSA::hazardous_liquid::20130408",
+    "PHMSA::hazardous_liquid::20210126",
+    "PHMSA::hazardous_liquid::20220076",
+    "PHMSA::hazardous_liquid::20140245"
+  ],
+  "max_provider_calls": 32,
+  "provider_calls_used": 4,
+  "created_at": "2026-09-27T14:50:55.206497+00:00",
+  "sealed": true,
+  "total_budget": 32,
+  "spent": 4,
+  "remaining": 28,
+  "transactions": [
+    {
+      "ts": "2026-09-27T14:50:55.211463+00:00",
+      "delta": -1,
+      "reason": "generate call for FAULT_LEAK",
+      "phase": "FREEZE1"
+    },
+    {
+      "ts": "2026-09-27T14:50:57.342481+00:00",
+      "delta": -1,
+      "reason": "generate call for FAULT_LEAK",
+      "phase": "FREEZE1"
+    },
+    {
+      "ts": "2026-09-27T14:51:04.641682+00:00",
+      "delta": -1,
+      "reason": "generate call for FAULT_EQUIP",
+      "phase": "FREEZE1"
+    },
+    {
+      "ts": "2026-09-27T14:51:06.596010+00:00",
+      "delta": -1,
+      "reason": "generate call for FAULT_EQUIP",
+      "phase": "FREEZE1"
+    }
+  ]
+}

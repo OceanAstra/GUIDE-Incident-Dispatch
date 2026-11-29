@@ -1,0 +1,95 @@
+{
+  "kb_version": "v3.0",
+  "n_rules": 44,
+  "n_records": 9616,
+  "calibers": {
+    "mcp_server_default": {
+      "n_matched": 4943,
+      "coverage": 0.514039,
+      "n_rule_identical": 4826,
+      "n_primary_identical": 4826,
+      "n_matched_but_no_archived_label": 0
+    },
+    "ignore_component_type": {
+      "n_matched": 8433,
+      "coverage": 0.876976,
+      "n_rule_identical": 4826,
+      "n_primary_identical": 4826,
+      "n_matched_but_no_archived_label": 47
+    },
+    "audit_original": {
+      "n_matched": 8386,
+      "coverage": 0.872088,
+      "n_rule_identical": 8386,
+      "n_primary_identical": 8386,
+      "n_matched_but_no_archived_label": 0
+    }
+  },
+  "label_space": {
+    "n_labeled": 8386,
+    "n_distinct_primary": 8,
+    "primary_counts": {
+      "OCC_019": 3413,
+      "OCC_034": 2836,
+      "OCC_029": 1147,
+      "OCC_008": 582,
+      "OCC_033": 263,
+      "OCC_031": 64,
+      "OCC_047": 51,
+      "OCC_020": 30
+    },
+    "n_distinct_rules": 13,
+    "rule_counts": {
+      "RULE_EQUIP_PUMP": 3413,
+      "RULE_HYDROTEST_MANDATORY": 2836,
+      "RULE_TPD_POPULATION": 951,
+      "RULE_LEAK_3_WELD": 582,
+      "RULE_LK_4_EXT_CORR": 183,
+      "RULE_HCA_RIVER": 117,
+      "RULE_LEAK_4_WELD": 80,
+      "RULE_GSPT_4": 64,
+      "RULE_RUPTURE_4_GEO": 51,
+      "RULE_LK_5_EXT_CORR": 40,
+      "RULE_EQUIP_PUMP_MINOR": 30,
+      "RULE_GSPT_5": 24,
+      "RULE_RUPTURE_5_GEO": 15
+    },
+    "top2_rule_share": 0.745171,
+    "top1_label_share": 0.406988,
+    "entropy_bits": 2.0006,
+    "support_distinct_count": 13,
+    "n_input_keys": 20,
+    "n_ambiguous_keys": 0,
+    "ambiguous_examples": {}
+  },
+  "by_family": {
+    "gas_distribution": {
+      "n": 1344,
+      "distinct": 6,
+      "top": {
+        "OCC_034": 652,
+        "OCC_029": 545,
+        "OCC_008": 85
+      }
+    },
+    "gas_transmission": {
+      "n": 1867,
+      "distinct": 8,
+      "top": {
+        "OCC_019": 679,
+        "OCC_034": 676,
+        "OCC_029": 231
+      }
+    },
+    "hazardous_liquid": {
+      "n": 5175,
+      "distinct": 8,
+      "top": {
+        "OCC_019": 2680,
+        "OCC_034": 1508,
+        "OCC_029": 371
+      }
+    }
+  },
+  "replay_mismatch_examples": []
+}

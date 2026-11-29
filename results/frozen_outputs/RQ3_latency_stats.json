@@ -1,0 +1,55 @@
+{
+  "schema": "A2-RQ3-LATENCY-1",
+  "what": "确定性后处理：verify_deterministic(PRE) + GuardPipeline.apply + verify_deterministic(POST)",
+  "unit": "microseconds",
+  "n_cases": 60,
+  "repeats": 20,
+  "warmup_passes": 5,
+  "n_measured_samples": 1200,
+  "method": "time.perf_counter()，单进程、单线程、连续测量；未做 CPU 亲和性绑定",
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-5.15.0-86-generic-x86_64-with-glibc2.35",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "cpu_count": 192
+  },
+  "total_us": {
+    "mean": 958.81,
+    "median": 944.66,
+    "p50": 944.66,
+    "p95": 1031.95,
+    "min": 884.92,
+    "max": 2461.07,
+    "sd": 74.66
+  },
+  "component_us": {
+    "verify_pre": {
+      "p50": 459.25,
+      "p95": 500.06,
+      "mean": 466.62
+    },
+    "guard": {
+      "p50": 22.84,
+      "p95": 39.1,
+      "mean": 25.19
+    },
+    "verify_post": {
+      "p50": 460.13,
+      "p95": 504.58,
+      "mean": 466.99
+    }
+  },
+  "comparison_to_generation_latency": {
+    "generation_mean_ms_RQ1": 2532.28,
+    "generation_median_ms_RQ1": 1987.5,
+    "generation_p90_ms_RQ1": 4789.07,
+    "generation_source": "RQ1 归档 60 份 generation_result.json（不同时间/不同环境测得）",
+    "warning": "两组数字来自不同环境与不同时间，**不得相减当占比**。只能分别报告：生成延迟的量级与确定性后处理的量级相差约三个数量级。"
+  },
+  "limits": [
+    "只测确定性后处理，不含网络/生成/磁盘 I/O",
+    "未做 CPU 亲和性绑定与频率锁定，绝对值会随机器负载波动",
+    "相对量级（后处理 ≪ 生成）是稳健的；绝对微秒数不跨机器可比"
+  ]
+}

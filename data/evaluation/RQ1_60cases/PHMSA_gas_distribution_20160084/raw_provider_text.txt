@@ -1,0 +1,1 @@
+{"action":"FINAL","final_dispatch":{"primary":"OCC_033","support":["OCC_006","OCC_029"],"crew":"CREW_EMERGENCY","engineer":"","escalation":"NORMAL","actions":["OCC_033主导泄漏应急响应与现场勘查","OCC_006配合进行泄漏监测与燃气扩散检测","OCC_029负责现场应急指挥与协调消防/警方接口","已由消防部门切断气源，需确认停气状态后评估受损表具及管道","安排CREW_EMERGENCY现场勘查，评估熔毁表具更换需求","待压力参数明确后，补充风险评估并决定后续修复方案"],"confidence":0.78}}

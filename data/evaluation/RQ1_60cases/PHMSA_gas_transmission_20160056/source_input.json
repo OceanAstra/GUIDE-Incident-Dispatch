@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_027",
+  "phmsa_original": {
+    "dataset": "gas_transmission",
+    "report_number": "20160056",
+    "operator_name": "PACIFIC GAS & ELECTRIC CO",
+    "location_state": "",
+    "local_datetime": "6/5/2016 5:16",
+    "accident_cause": "MATERIAL FAILURE OF PIPE OR WELD",
+    "unintentional_release": "129000",
+    "fatalities": 0,
+    "hospitalized": 0
+  },
+  "type": "FAULT_LEAK",
+  "severity": 4,
+  "mechanism": "材料/焊接缺陷",
+  "description": "'ON JUNE 5, 2016 AT 0516 HOURS, PG&E WAS NOTIFIED OF A TRANSMISSION LINE LEAK ON L-215 AT APPROXIMATELY MILE POINT (MP) 1.79.  THE NEAREST ADDRESS IS 1607 WEST MARSHALL RD, PATTERSON.  PG&E'S GAS SERVICE REPRESENTATIVE (GSR) ARRIVED ON-SITE AT 0608 HOURS AND REPORTED GAS BLOWING FROM THE 12 INCH TRANSMISSION LINE. THE DIRECT CAUSE OF THE FAILURE IS STRESS CORROSION CRACKING.  THE OPERATIONS EMERGENCY CENTER (OEC) WAS ACTIVATED AND PG&E CREWS ISOLATED THE LINE BY 0954 HOURS BY CLOSING MANUAL VALVES.  TWENTY ",
+  "commodity": "NATURAL GAS"
+}

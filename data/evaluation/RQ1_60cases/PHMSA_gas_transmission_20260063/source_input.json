@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_031",
+  "phmsa_original": {
+    "dataset": "gas_transmission",
+    "report_number": "20260063",
+    "operator_name": "'GULF SOUTH PIPELINE COMPANY, LLC'",
+    "location_state": "",
+    "local_datetime": "7/2/2026 8:53",
+    "accident_cause": "EQUIPMENT FAILURE",
+    "unintentional_release": "1",
+    "fatalities": 0,
+    "hospitalized": 0
+  },
+  "type": "FAULT_EQUIP",
+  "severity": 3,
+  "mechanism": "设备故障",
+  "description": "'ON JULY 2, 2026, GULF SOUTH'S OPERATIONS TECHNICIAN WAS LOCATING AND MARKING THE PIPELINE FOR A FARMER WHO WANTED TO INSTALL A GATE AND NOTICED A FEW SMALL BUBBLES COMING FROM THE GROUND OVER THE PIPELINE. GULF SOUTH EXCAVATED THE PIPELINE AND IDENTIFIED A CLAMP WITH A SMALL GASKET LEAK. ON JULY 9, 2026, GULF SOUTH DECIDED TO REPLACE PIPE CAUSING THE REPAIR COSTS TO POTENTIALLY EXCEED THE REPORTING THRESHOLD AT WHICH TIME NRC WAS CONTACTED.    THE RESPONSES TO QUESTIONS A7. AND A8. ARE THE MINIMAL VALUES A",
+  "commodity": "NATURAL GAS"
+}

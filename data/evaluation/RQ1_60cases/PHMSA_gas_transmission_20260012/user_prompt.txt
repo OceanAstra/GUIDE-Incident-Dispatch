@@ -1,0 +1,77 @@
+==================================================
+【事故信息 — SOURCE_OBSERVED】
+数据来源: gas_transmission
+介质: NATURAL GAS
+事故描述: 'ON JANUARY 16, 2026, THE M440B NORTH BRANCH-TO-CARLTON 20-INCH MAINLINE RUPTURED AT MILEPOST 55, NEAR FOX LAKE IN PINE COUNTY, MINNESOTA. THE NEAREST TOWN IS WILLOW RIVER, MINNESOTA. THIS MAINLINE IS 85.7 MILES LONG. AT APPROXIMATELY 14:01HRS, NORTHERN WAS CONTACTED BY THE PINE COUNTY SHERRIFF, WHO REPORTED A RUPTURE AND A FIREBALL. THE SEGMENT WAS ISOLATED FROM VALVE 3 AT MILEPOST 43.1 NEAR THE WEST FORK ROAD CROSSING TO VALVE 4 AT MILEPOST 57.2 NEAR THE OAK BEND WAY ROAD CROSSING. THE BLOCK VALVES ARE MA
+
+【故障属性 — PROJECT_DERIVED】
+故障类型: 泄漏
+严重度: 4级（严重）
+机制: 材料/焊接缺陷
+
+【运行参数】
+压力比: UNKNOWN（数据缺失）
+管龄: UNKNOWN（数据缺失）
+阴保状态: UNKNOWN（数据缺失）
+防腐层: UNKNOWN（数据缺失）
+
+【可用能力 — PROJECT_DERIVED capability cues】
+  CAP_EXCAVATION
+  CAP_WELDING
+  CAP_NDT
+
+【岗位候选人 — KB_OCCUPATION_CANDIDATES】
+(仅列出参考, 不作为唯一正确答案)
+  [1] OCC_033 — 泄漏应急工程师
+      覆盖故障: ['FAULT_LEAK', 'FAULT_RUPTURE', 'FAULT_HIT', 'FAULT_GSPT', 'FAULT_EQUIP']
+      能力: 未标注
+      当前故障决策权重: {'FAULT_LEAK': 0.9, 'FAULT_RUPTURE': 0.9, 'FAULT_HIT': 0.6, 'FAULT_GSPT': 0.9, 'FAULT_EQUIP': 0.5}
+  [2] OCC_006 — 管道泄漏监测工
+      覆盖故障: ['FAULT_LEAK', 'FAULT_RUPTURE', 'FAULT_GSPT']
+      能力: 未标注
+      当前故障决策权重: {'FAULT_LEAK': 0.8, 'FAULT_RUPTURE': 0.6, 'FAULT_HIT': 0.3, 'FAULT_GSPT': 0.5, 'FAULT_EQUIP': 0.3}
+  [3] OCC_008 — 焊接工程师（工艺与检测）
+      覆盖故障: ['FAULT_LEAK', 'FAULT_RUPTURE', 'FAULT_HIT']
+      能力: 未标注
+      当前故障决策权重: {'FAULT_LEAK': 0.8, 'FAULT_RUPTURE': 0.9, 'FAULT_HIT': 0.7, 'FAULT_GSPT': 0.3, 'FAULT_EQUIP': 0.3}
+  [4] OCC_009 — API 1104焊接检验员
+      覆盖故障: ['FAULT_LEAK', 'FAULT_RUPTURE', 'FAULT_HIT']
+      能力: 未标注
+      当前故障决策权重: {'FAULT_LEAK': 0.8, 'FAULT_RUPTURE': 0.9, 'FAULT_HIT': 0.7, 'FAULT_GSPT': 0.3, 'FAULT_EQUIP': 0.3}
+  [5] OCC_029 — 现场应急指挥
+      覆盖故障: ['FAULT_LEAK', 'FAULT_RUPTURE', 'FAULT_HIT', 'FAULT_GSPT']
+      能力: 未标注
+      当前故障决策权重: {'FAULT_LEAK': 0.8, 'FAULT_RUPTURE': 0.95, 'FAULT_HIT': 0.7, 'FAULT_GSPT': 0.8, 'FAULT_EQUIP': 0.4}
+
+【参考规则 — DETERMINISTIC RULE REFERENCE】
+⚠️ 规则参考, 非专家/实际派工真实答案
+  规则ID: RULE_LEAK_4_WELD
+    主岗: OCC_033
+    辅岗: ['OCC_008', 'OCC_009', 'OCC_010', 'OCC_014']
+    班组: CREW_EMERGENCY
+    置信度: 0.85
+  规则ID: RULE_HYDROTEST_MANDATORY
+    主岗: OCC_034
+    辅岗: ['OCC_008', 'OCC_035', 'OCC_013']
+    班组: CREW_CONSTRUCTION
+    置信度: 0.95
+
+【反例警示 — COUNTEREXAMPLE CONTEXT】
+  OCC_033: 无反例记录
+  OCC_006: 无反例记录
+  OCC_008: ⚠️高压带压条件下禁止焊接作业，需要先降压或停输，OCC_008无法立即作业
+    建议替代: OCC_001（先行不停输方案）
+
+【风险评估 — EPISTEMIC STATE】
+  状态: NOT_EVALUABLE
+  原因: pressure_ratio MISSING_UNKNOWN
+
+【关键决策指令】
+请根据以上信息, 从岗位候选人中选择primary和support。
+- primary应覆盖当前故障类型
+- support应补充primary缺失的能力
+- 仅使用候选人列表中的岗位ID
+- 输出严格JSON格式
+
+【重要格式约束】
+JSON必须包含action字段为"FINAL", final_dispatch中escalation字段只允许: NORMAL、REQUIRED、CRITICAL。禁止使用HIGH、URGENT、SEVERE、EMERGENCY等值。

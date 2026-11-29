@@ -1,0 +1,1 @@
+{"action":"FINAL","final_dispatch":{"primary":"OCC_022","support":["OCC_044","OCC_020"],"crew":"CREW_EMERGENCY","engineer":"","escalation":"REQUIRED","actions":["立即派遣电气工程师前往压缩机站11检查因飓风Zeta导致的停电及ESD系统故障","电气仪表工配合检查动力气过滤器堵塞情况及气动管路清洁状态","仪表工程师参与排查阀门执行机构（电源气驱动阀）控制回路及SCADA联锁逻辑","更换已堵塞的过滤器，全面清洗所有动力气管路","验证阀门在ESD信号下的正常关断功能，恢复压缩机站安全运行","评估飓风后全站电气与仪表设备的完整性，排查其他潜在隐患"],"confidence":0.9}}

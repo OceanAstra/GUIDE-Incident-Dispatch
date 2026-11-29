@@ -1,0 +1,347 @@
+/* Global Industrial-Light warm-ivory design tokens matching GUIDE Figure 2 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #F3F1EB;
+  color: #1A1917;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+code,
+pre,
+.mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+/* Full-bleed HMI cockpit shell matching .ind-page on Page 01 & Page 02 */
+.subview-wrap {
+  width: 100%;
+  padding: 11px 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Dark-left-rail context banner identical to .ind-banner */
+.sv-banner {
+  background: #FFFFFF;
+  border: 1px solid #DDD8CC;
+  border-left: 3px solid #232426;
+  border-radius: 6px;
+  padding: 9px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: 0 1px 3px rgba(32, 28, 20, 0.04);
+}
+
+.sv-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sv-eyebrow {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #6E6A60;
+  text-transform: uppercase;
+}
+
+.sv-h1 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #1A1917;
+}
+
+.sv-h2 {
+  margin: 2px 0 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1A1917;
+}
+
+/* KPI Telemetry Strip */
+.sv-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sv-kpi {
+  background: #FFFFFF;
+  border: 1px solid #DDD8CC;
+  border-radius: 6px;
+  padding: 9px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-shadow: 0 1px 2px rgba(32, 28, 20, 0.03);
+}
+
+.sv-kpi.accent-terra { border-left: 3px solid #B94E2A; }
+.sv-kpi.accent-sage { border-left: 3px solid #186A4A; }
+.sv-kpi.accent-amber { border-left: 3px solid #D97706; }
+.sv-kpi.accent-ink { border-left: 3px solid #232426; }
+
+.sv-kpi-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sv-kpi-txt span {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #6B675E;
+  text-transform: uppercase;
+}
+
+.sv-kpi-txt small {
+  font-size: 11px;
+  color: #77736A;
+}
+
+.sv-kpi-val {
+  font-family: 'JetBrains Mono', Menlo, monospace;
+  font-size: 18px;
+  font-weight: 800;
+  color: #181816;
+  white-space: nowrap;
+}
+
+.sv-kpi.accent-terra .sv-kpi-val { color: #B94E2A; }
+.sv-kpi.accent-sage .sv-kpi-val { color: #186A4A; }
+.sv-kpi.accent-amber .sv-kpi-val { color: #A45309; }
+
+/* Asymmetric HMI Cockpit Splits */
+.sv-cockpit {
+  display: grid;
+  grid-template-columns: 64% 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.sv-cockpit-wide {
+  display: grid;
+  grid-template-columns: 66% 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.sv-cockpit-half {
+  display: grid;
+  grid-template-columns: 54% 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.sv-inspector {
+  position: sticky;
+  top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sv-tabs {
+  display: inline-flex;
+  gap: 3px;
+  background: #ECEBE6;
+  border: 1px solid #DCDBD5;
+  border-radius: 5px;
+  padding: 2px;
+}
+
+.sv-tab {
+  border: 1px solid transparent;
+  background: transparent;
+  color: #545047;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.sv-tab:hover { color: #1A1917; }
+.sv-tab.active {
+  background: #FFFFFF;
+  color: #1A1917;
+  border-color: #D7D1C3;
+  box-shadow: 0 1px 2px rgba(20, 18, 14, 0.06);
+}
+
+.sv-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sv-input,
+.sv-select {
+  background: #FFFFFF;
+  border: 1px solid #D8D2C5;
+  border-radius: 5px;
+  padding: 6px 10px;
+  font-size: 12px;
+  color: #1A1917;
+  outline: none;
+}
+
+.sv-input:focus,
+.sv-select:focus { border-color: #232426; }
+.sv-input { min-width: 220px; flex: 1; }
+
+.sv-card {
+  background: #FFFFFF;
+  border: 1px solid #DDD8CC;
+  border-radius: 7px;
+  padding: 12px 13px;
+  box-shadow: 0 1px 3px rgba(32, 28, 20, 0.04);
+}
+
+.sv-card.rail-ink { border-left: 3px solid #232426; }
+.sv-card.rail-terra { border-left: 3px solid #B94E2A; }
+.sv-card.rail-sage { border-left: 3px solid #186A4A; }
+.sv-card.rail-amber { border-left: 3px solid #D97706; }
+
+.sv-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.sv-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sv-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.sv-table th {
+  text-align: left;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #6B675E;
+  text-transform: uppercase;
+  padding: 7px 9px;
+  border-bottom: 1px solid #E5E0D5;
+  background: #F6F5F0;
+}
+
+.sv-table td {
+  padding: 8px 9px;
+  border-bottom: 1px solid #EFECE4;
+  vertical-align: top;
+  line-height: 1.42;
+  color: #262522;
+}
+
+.sv-table tr:last-child td { border-bottom: none; }
+.sv-table tbody tr { cursor: pointer; transition: background 0.12s ease; }
+.sv-table tbody tr:hover td { background: #FAF8F3; }
+.sv-table tbody tr.row-selected td { background: #F4F8F6; }
+.sv-table tbody tr.row-selected td:first-child { box-shadow: inset 3px 0 0 #186A4A; }
+
+.sv-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.sv-chip.neutral { background: #F3F3F0; color: #46443F; border-color: #E2E0DA; }
+.sv-chip.sage { background: #EEF7F2; color: #186A4A; border-color: #C3E2D2; }
+.sv-chip.amber { background: #FEF6E7; color: #A45309; border-color: #F0D29C; }
+.sv-chip.crimson { background: #FDF0EF; color: #B42318; border-color: #F2C4C0; }
+.sv-chip.terracotta { background: #FDF1EC; color: #B94E2A; border-color: #EFCBBF; }
+
+.sv-btn {
+  border: 1px solid #D4CEC0;
+  background: #FFFFFF;
+  color: #1A1917;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.sv-btn:hover { background: #F7F5EF; border-color: #B9B2A2; }
+.sv-btn.primary { background: #232426; color: #FFFFFF; border-color: #232426; }
+.sv-btn.primary:hover { background: #33363A; }
+.sv-btn.accent { background: #B94E2A; color: #FFFFFF; border-color: #A54322; }
+.sv-btn.accent:hover { background: #A54322; }
+
+.sv-kv-box {
+  background: #FAF9F6;
+  border: 1px solid #EAE6DD;
+  border-radius: 5px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sv-empty {
+  text-align: center;
+  padding: 28px 16px;
+  color: #77736A;
+  font-size: 13px;
+}
+
+@media (max-width: 1180px) {
+  .sv-cockpit,
+  .sv-cockpit-wide,
+  .sv-cockpit-half,
+  .sv-kpi-strip {
+    grid-template-columns: 1fr;
+  }
+  .sv-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sv-inspector { position: static; }
+}

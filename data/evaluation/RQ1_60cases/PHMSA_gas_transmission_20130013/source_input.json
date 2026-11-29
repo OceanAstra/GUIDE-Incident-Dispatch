@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_036",
+  "phmsa_original": {
+    "dataset": "gas_transmission",
+    "report_number": "20130013",
+    "operator_name": "PUBLIC SERVICE CO OF COLORADO",
+    "location_state": "",
+    "local_datetime": "1/10/2013 8:30",
+    "accident_cause": "EXCAVATION DAMAGE",
+    "unintentional_release": "676",
+    "fatalities": 0,
+    "hospitalized": 0
+  },
+  "type": "FAULT_HIT",
+  "severity": 3,
+  "mechanism": "第三方破坏",
+  "description": "'PINNACLE CONSTRUCTION WAS INSTALLING TELECOMMUNICATION FACILITIES WHEN THEY BORED INTO A 24 INCH HP GAS LINE. THE CONTRACTOR REQUESTED LOCATES; HOWEVER, XCEL ENERGY'S LOCATE CONTRACTOR, SAFE SITE, DID NOT MARK THE GAS FACILITIES WHERE THE DAMAGE OCCURRED.      PLEASE NOTE THAT THE RESPONSE TO PART A QUESTION NUMBER 18 WAS DETERMINED DUE TO A REVERSE 911 CALL THAT WAS MADE TO APPROXIMATELY 2,500 PEOPLE; HOWEVER, THE ACTUAL NUMBER OF INDIVIDUALS EVACUATED IS UNKNOWN.      PLEASE NOTE THAT THE RESPONSE TO PAR",
+  "commodity": "NATURAL GAS"
+}

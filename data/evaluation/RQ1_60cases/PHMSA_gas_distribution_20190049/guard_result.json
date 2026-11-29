@@ -1,0 +1,38 @@
+{
+  "status": "RUN",
+  "patches": [
+    {
+      "source": "P2_deterministic_guard",
+      "rule_id": "P2.severity5.occupation",
+      "field": "support",
+      "old_value": [
+        "OCC_037",
+        "OCC_016"
+      ],
+      "new_value": [
+        "OCC_037",
+        "OCC_016",
+        "OCC_029",
+        "OCC_030"
+      ],
+      "reason": "severity=5: deterministic policy requires OCC_029 in primary/support"
+    },
+    {
+      "source": "P2_deterministic_guard",
+      "rule_id": "P2.severity5.occupation",
+      "field": "support",
+      "old_value": [
+        "OCC_037",
+        "OCC_016"
+      ],
+      "new_value": [
+        "OCC_037",
+        "OCC_016",
+        "OCC_029",
+        "OCC_030"
+      ],
+      "reason": "severity=5: deterministic policy requires OCC_030 in primary/support"
+    }
+  ],
+  "errors": []
+}

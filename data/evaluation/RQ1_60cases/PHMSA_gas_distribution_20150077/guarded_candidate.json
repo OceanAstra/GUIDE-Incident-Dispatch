@@ -1,0 +1,21 @@
+{
+  "primary": "OCC_041",
+  "support": [
+    "OCC_037",
+    "OCC_016"
+  ],
+  "crew": "CREW_EMERGENCY",
+  "engineer": "",
+  "escalation": "REQUIRED",
+  "actions": [
+    "Squeeze off completed by gas company personnel - confirm isolation is secure",
+    "Excavate around damaged service line to assess full extent of damage",
+    "Cut out and replace damaged section of service line per repair procedure",
+    "Restore service to residence and perform leak survey at repair location",
+    "Conduct inspection of trench area and surrounding pipeline for additional damage",
+    "Review locate request records and markings to determine why unknown line was not marked",
+    "Document third-party damage incident and notify safety/compliance for preventive measures",
+    "Inspect coating integrity on exposed pipe sections during repair"
+  ],
+  "confidence": 0.88
+}

@@ -1,0 +1,34 @@
+MIT License (Code & Reproduction Scripts)
+
+Copyright (c) 2026 Liming Nie and GUIDE Project Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+Data & Knowledge Base Provenance Notice
+-------------------------------------------------------------------------------
+1. Incident records in `data/` are derived from publicly distributed U.S. DOT
+   PHMSA pipeline accident and incident datasets (U.S. Government public-domain
+   data: https://www.phmsa.dot.gov/data-and-statistics/pipeline/distribution-transmission-gathering-lng-and-liquid-accident-and-incident-data).
+2. Curated knowledge-base files in `kb/` (50 occupations, 44 mapping rules,
+   76 B-grade engineering-judgment counterexamples, 4 crew templates) carry
+   clause-level citations to published standards (GB 32167-2015, GB 50251-2015,
+   API 1104/579/610, ISO 9712/15156, etc.) and are released under CC-BY-4.0
+   for academic research and reproducibility. Soft numeric estimates are
+   explicitly labelled in `data_status` blocks.

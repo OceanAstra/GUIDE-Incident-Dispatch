@@ -1,0 +1,1 @@
+{"action":"FINAL","final_dispatch":{"primary":"OCC_033","support":["OCC_006","OCC_009"],"crew":"CREW_EMERGENCY","engineer":"","escalation":"NORMAL","actions":["派遣OCC_033泄漏应急工程师现场评估泄漏点","派遣OCC_006管道泄漏监测工进行泄漏范围与浓度检测","派遣OCC_009 API 1104焊接检验员待命评估后续修复焊接质量","安排CREW_EMERGENCY应急班组协同现场处置","现场警戒疏散并隔离泄漏区域","待压力比等运行参数补全后重新评估是否需要降压或停输以决定后续修复方案"],"confidence":0.82}}

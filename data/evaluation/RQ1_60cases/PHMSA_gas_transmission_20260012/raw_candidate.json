@@ -1,0 +1,20 @@
+{
+  "primary": "OCC_033",
+  "support": [
+    "OCC_029",
+    "OCC_006"
+  ],
+  "crew": "CREW_EMERGENCY",
+  "engineer": "",
+  "escalation": "CRITICAL",
+  "actions": [
+    "立即派遣泄漏应急工程师前往M440B主干线Milepost 55事故点",
+    "同步通知现场应急指挥OCC_029协调Pine County Sheriff及消防应急响应",
+    "安排管道泄漏监测工OCC_006实时监测隔离段(Valve 3至Valve 4)压力及泄漏变化",
+    "待管道降压/停输并完成可燃气体置换后,再安排焊接工程师(OCC_008)与API 1104焊接检验员(OCC_009)进场进行缺陷评估、补焊及NDT复检",
+    "对事故段开挖暴露后执行NDT(超声/射线/磁粉)检测,确认缺陷范围",
+    "开挖及修复完成后按RULE_HYDROTEST_MANDATORY安排强度试压验证",
+    "确认阴保系统、防腐层及管龄数据以便根因分析"
+  ],
+  "confidence": 0.85
+}

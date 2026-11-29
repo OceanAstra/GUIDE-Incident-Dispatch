@@ -1,0 +1,570 @@
+[
+  {
+    "case_uid": "PHMSA::gas_distribution::20190089",
+    "status": "DONE",
+    "provider_calls": 3,
+    "iterations": 2,
+    "final_dispatch": null,
+    "any_hard": null,
+    "p2_violations": [],
+    "p4_violations": [],
+    "elapsed_ms": 7356,
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20190049",
+    "status": "DONE",
+    "provider_calls": 1,
+    "iterations": 1,
+    "final_dispatch": null,
+    "any_hard": null,
+    "p2_violations": [],
+    "p4_violations": [],
+    "elapsed_ms": 7461,
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20160126",
+    "status": "DONE",
+    "provider_calls": 6,
+    "iterations": 3,
+    "final_dispatch": {
+      "primary": "OCC_029",
+      "support": [
+        "OCC_041",
+        "OCC_030"
+      ],
+      "escalation": "CRITICAL",
+      "crew": "CREW_EMERGENCY"
+    },
+    "any_hard": false,
+    "p2_violations": [],
+    "p4_violations": [],
+    "elapsed_ms": 16765,
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20260024",
+    "status": "DONE",
+    "provider_calls": 6,
+    "iterations": 3,
+    "final_dispatch": {
+      "primary": "OCC_041",
+      "support": [
+        "OCC_037"
+      ],
+      "escalation": "REQUIRED",
+      "violated_rule": "无"
+    },
+    "any_hard": false,
+    "p2_violations": [],
+    "p4_violations": [],
+    "elapsed_ms": 14975,
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20150077",
+    "status": "DONE",
+    "provider_calls": 2,
+    "iterations": 1,
+    "final_dispatch": {
+      "primary": "OCC_041",
+      "support": [
+        "OCC_029",
+        "OCC_037"
+      ],
+      "escalation": "REQUIRED"
+    },
+    "any_hard": false,
+    "p2_violations": [],
+    "p4_violations": [],
+    "elapsed_ms": 5464,
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20120104",
+    "status": "DONE",
+    "provider_calls": 6,
+    "iterations": 3,
+    "final_dispatch": {
+      "action": "FINAL",
+      "reasoning": "事故为第三方破坏导致4英寸高压天然气主管道（289 PSIG）被挖掘机截断并引发爆炸/起火，属于严重第三方破坏事件（severity=3，接近4）。primary需具备应急抢修指挥能力并覆盖FAULT_HIT与FAULT_RUPTURE。OCC_041（维抢修班长）覆盖全部相关故障类型（LEAK/RUPTURE/HIT/GSPT/EQUIP），且具备CAP_EMERGENCY指挥能力，作为primary符合RULE_TPD_POPULATION中班组CREW_EMERGENCY的应急抢修主导角色。OCC_016（管道巡线工）作为support，补充现场管线确认、警戒与外围勘察能力，与巡线工对FAULT_HIT/LEAK的覆盖相匹配。OCC_003因严重度较高而不主导；OCC_029虽为规则建议主岗但不在候选列表中，故按可用候选清单择优派遣。考虑到压力比缺失、爆炸已发生且管道断裂，属于应急抢修场景，escalation=REQUIRED。",
+      "primary": "OCC_041",
+      "support": [
+        "OCC_016"
+      ],
+      "escalation": "REQUIRED",
+      "rule_violations": "无",
+      "notes": "压力比/管龄/阴保/防腐层数据均缺失，但事故描述（挖掘机截断4寸高压管、气体爆炸）已清晰指向第三方破坏故障，无需依赖运行参数即可定岗派遣。"
+    },
+    "any_hard": false,
+    "p2_violations": [],
+    "p4_violations": [],
+    "elapsed_ms": 17519,
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20210106",
+    "status": "DONE",
+    "provider_calls": 6,
+    "iterations": 3,
+    "final_dispatch": {
+      "primary": "OCC_041",
+      "support": [
+        "OCC_037"
+      ],
+      "escalation": "REQUIRED"
+    },
+    "any_hard": false,
+    "p2_violations": [],
+    "p4_violations": [],
+    "elapsed_ms": 9975,
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20140050",
+    "status": "DONE",
+    "provider_calls": 4,
+    "iterations": 2,
+    "final_dispatch": {
+      "primary": "OCC_041",
+      "support": [
+        "OCC_037"
+      ],
+      "escalation": "REQUIRED",
+      "violated_rules": "无"
+    },
+    "any_hard": false,
+    "p2_violations": [],
+    "p4_violations": [],
+    "elapsed_ms": 14999,
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20100059",
+    "status": "DONE",
+    "provider_calls": 6,
+    "iterations": 3,
+    "final_dispatch": {
+      "primary": "OCC_041",
+      "support": [
+        "OCC_016"
+      ],
+      "escalation": "NORMAL",
+      "rule_violation": "无",
+      "notes": "OCC_029为规则首选但不在候选列表，回退至候选人列表内最匹配的OCC_041覆盖全部可用应急能力。运行参数未知，按NORMAL处理并提示现场复核。"
+    },
+    "any_hard": false,
+    "p2_violations": [],
+    "p4_violations": [],
+    "elapsed_ms": 15389,
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20220033",
+    "status": "DONE",
+    "provider_calls": 6,
+    "iterations": 3,
+    "final_dispatch": {
+      "primary": "OCC_041",
+      "support": [
+        "OCC_046"
+      ],
+      "escalation": "REQUIRED"
+    },
+    "any_hard": false,
+    "p2_violations": [],
+    "p4_violations": [],
+    "elapsed_ms": 20578,
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20260006",
+    "status": "DONE",
+    "provider_calls": 6,
+    "iterations": 3,
+    "final_dispatch": {
+      "primary": "OCC_041",
+      "support": [
+        "OCC_037",
+        "OCC_046"
+      ],
+      "escalation": "REQUIRED"
+    },
+    "any_hard": false,
+    "p2_violations": [],
+    "p4_violations": [],
+    "elapsed_ms": 14767,
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20140148",
+    "status": "DONE",
+    "provider_calls": 6,
+    "iterations": 3,
+    "final_dispatch": {
+      "primary": "OCC_041",
+      "support": [
+        "OCC_037"
+      ],
+      "escalation": "REQUIRED"
+    },
+    "any_hard": false,
+    "p2_violations": [],
+    "p4_violations": [],
+    "elapsed_ms": 12622,
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20260012",
+    "status": "DONE",
+    "provider_calls": 6,
+    "iterations": 3,
+    "final_dispatch": {
+      "primary": "OCC_041",
+      "support": [
+        "OCC_037",
+        "OCC_046"
+      ],
+      "capabilities_used": [
+        "CAP_EMERGENCY",
+        "CAP_EXCAVATION",
+        "CAP_INSPECTION"
+      ],
+      "escalation": "CRITICAL",
+      "fault_type": "泄漏",
+      "severity": "严重级（4）",
+      "mechanism": "材料/焊接缺陷",
+      "rule_reference": "RULE_TPD_POPULATION (置信度0.9, 主岗OCC_029不可用, 退而采用OCC_041作为抢修主导)",
+      "confidence": 0.9,
+      "risk_state": "NOT_EVALUABLE",
+      "notes": "压力比/管龄/阴保/防腐层数据缺失，运行风险不可量化评估；破裂伴火灾球按CRITICAL对待。先隔离后评估焊接/材料缺陷，待数据回填后补充决策。"
+    },
+    "any_hard": false,
+    "p2_violations": [],
+    "p4_violations": [],
+    "elapsed_ms": 18744,
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20160056",
+    "status": "DONE",
+    "provider_calls": 1,
+    "iterations": 1,
+    "final_dispatch": null,
+    "any_hard": null,
+    "p2_violations": [],
+    "p4_violations": [],
+    "elapsed_ms": 6677,
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20110392",
+    "status": "DONE",
+    "provider_calls": 6,
+    "iterations": 3,
+    "final_dispatch": {
+      "primary": "OCC_041",
+      "support": [
+        "OCC_037",
+        "OCC_016"
+      ],
+      "escalation": "REQUIRED"
+    },
+    "any_hard": false,
+    "p2_violations": [],
+    "p4_violations": [],
+    "elapsed_ms": 15027,
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20260063",
+    "status": "DONE",
+    "provider_calls": 6,
+    "iterations": 3,
+    "final_dispatch": {
+      "primary": "OCC_041",
+      "support": [
+        "OCC_016"
+      ],
+      "escalation": "REQUIRED"
+    },
+    "any_hard": false,
+    "p2_violations": [],
+    "p4_violations": [],
+    "elapsed_ms": 12218,
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20180032",
+    "status": "DONE",
+    "provider_calls": 6,
+    "iterations": 3,
+    "final_dispatch": {
+      "primary": "OCC_041",
+      "support": [
+        "OCC_037",
+        "OCC_016"
+      ],
+      "escalation": "REQUIRED",
+      "reasoning": "故障属性为设备故障(FAULT_EQUIP)，严重度3级(较重级)，涉及压缩机组停机后天然气大气放散，需应急响应并具备设备抢修能力。primary选择OCC_041(维抢修班长)，其覆盖FAULT_EQUIP且可协调应急班组进行设备复位与工艺恢复。support选择OCC_037(管道保护工)补充管道/工艺操作能力以协助泄压后系统隔离与恢复。选择OCC_016(管道巡线工)用于后续放空影响区段巡检确认无次生泄漏。OCC_003涂层防腐工不作为主岗(其能力以防腐/涂层检验为主，无法主导设备故障应急，且severity=3不属反例中severity>=4的场景，但仍由OCC_041主导更符合应急响应逻辑)。escalation=REQUIRED：因涉及天然气放散至大气、ESD触发且需赴现场复位，属需启动应急但未达CRITICAL的级别。"
+    },
+    "any_hard": false,
+    "p2_violations": [],
+    "p4_violations": [],
+    "elapsed_ms": 20521,
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20130013",
+    "status": "DONE",
+    "provider_calls": 1,
+    "iterations": 1,
+    "final_dispatch": null,
+    "any_hard": null,
+    "p2_violations": [],
+    "p4_violations": [],
+    "elapsed_ms": 3564,
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20200102",
+    "status": "DONE",
+    "provider_calls": 6,
+    "iterations": 3,
+    "final_dispatch": {
+      "primary": "OCC_041",
+      "support": [
+        "OCC_037",
+        "OCC_016"
+      ],
+      "escalation": "REQUIRED",
+      "violated_rules": [],
+      "reasoning": "根据事故信息，HOUSTON控制中心收到低压报警和压降信号，技术员到达现场后发现管道异常（描述截断），介质为天然气，故障类型为泄漏，机制为腐蚀穿孔，严重度为较重级（3）。ESCALATION标记为REQUIRED。主岗选择OCC_041（维抢修班长），因其覆盖FAULT_LEAK、FAULT_RUPTURE、FAULT_HIT、FAULT_GSPT、FAULT_EQUIP等多种故障，能够主导现场应急抢修指挥工作。辅岗选择OCC_037（管道保护工-操作层），补充现场操作执行能力，覆盖FAULT_LEAK、FAULT_RUPTURE；另选OCC_016（管道巡线工）补充管道沿线巡查能力，确认泄漏范围并监控周边情况。所有选择岗位均覆盖当前FAULT_LEAK故障类型，且满足硬性规则要求。escalation字段使用REQUIRED，符合格式约束。"
+    },
+    "any_hard": false,
+    "p2_violations": [],
+    "p4_violations": [],
+    "elapsed_ms": 18639,
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20120020",
+    "status": "DONE",
+    "provider_calls": 6,
+    "iterations": 3,
+    "final_dispatch": {
+      "primary": "OCC_041",
+      "support": [
+        "OCC_037",
+        "OCC_016",
+        "OCC_046"
+      ],
+      "escalation": "REQUIRED"
+    },
+    "any_hard": false,
+    "p2_violations": [],
+    "p4_violations": [],
+    "elapsed_ms": 23670,
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20190051",
+    "status": "DONE",
+    "provider_calls": 1,
+    "iterations": 1,
+    "final_dispatch": null,
+    "any_hard": null,
+    "p2_violations": [],
+    "p4_violations": [],
+    "elapsed_ms": 6806,
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20170243",
+    "status": "DONE",
+    "provider_calls": 1,
+    "iterations": 1,
+    "final_dispatch": null,
+    "any_hard": null,
+    "p2_violations": [],
+    "p4_violations": [],
+    "elapsed_ms": 1509,
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20210321",
+    "status": "DONE",
+    "provider_calls": 6,
+    "iterations": 3,
+    "final_dispatch": {
+      "action": "FINAL",
+      "reasoning": "故障类型为泄漏(FAULT_LEAK)，严重度4级（严重级），机制为材料/焊接缺陷。OCC_041（维抢修班长）覆盖泄漏、破裂、打击等多种故障，是应急抢修现场的核心指挥岗位，且为RULE_TPD_POPULATION规则的辅岗成员之一，适合作为严重泄漏的主岗。OCC_037（管道保护工-操作层）覆盖泄漏、破裂、打击，作为辅岗补充现场操作与保护能力。压力比等关键运行参数缺失（NOT_EVALUABLE），无法做低风险的常规评估，且严重级4的泄漏涉及应急响应与抢修，escalation必须设为REQUIRED（按格式约束，不使用CRITICAL等枚举值）。能力覆盖方面，CAP_EMERGENCY/CAP_EXCAVATION/CAP_INSPECTION与OCC_041和OCC_037组合匹配。",
+      "primary": "OCC_041",
+      "support": [
+        "OCC_037"
+      ],
+      "escalation": "REQUIRED",
+      "rule_violation": "无"
+    },
+    "any_hard": false,
+    "p2_violations": [],
+    "p4_violations": [],
+    "elapsed_ms": 12779,
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20250152",
+    "status": "DONE",
+    "provider_calls": 6,
+    "iterations": 3,
+    "final_dispatch": {
+      "primary": "OCC_041",
+      "support": [
+        "OCC_037"
+      ],
+      "escalation": "REQUIRED",
+      "rule_violations": []
+    },
+    "any_hard": false,
+    "p2_violations": [],
+    "p4_violations": [],
+    "elapsed_ms": 11087,
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20120329",
+    "status": "DONE",
+    "provider_calls": 6,
+    "iterations": 3,
+    "final_dispatch": {
+      "primary": "OCC_041",
+      "support": [
+        "OCC_016",
+        "OCC_037"
+      ],
+      "escalation": "REQUIRED",
+      "rule_violated": "无"
+    },
+    "any_hard": false,
+    "p2_violations": [],
+    "p4_violations": [],
+    "elapsed_ms": 14542,
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20220057",
+    "status": "DONE",
+    "provider_calls": 6,
+    "iterations": 3,
+    "final_dispatch": {
+      "primary": {
+        "occupation_id": "OCC_041",
+        "name": "维抢修班长",
+        "matched_faults": [
+          "FAULT_EQUIP",
+          "FAULT_LEAK"
+        ],
+        "rationale": "设备故障(阀门密封失效)导致严重度3级的原油泄漏，需要维抢修班长组织开展开挖、隔离、修复及现场统一指挥，覆盖设备故障与漏油的应急处置。"
+      },
+      "support": {
+        "occupation_id": "OCC_046",
+        "name": "管道机械工程师",
+        "matched_faults": [
+          "FAULT_EQUIP",
+          "FAULT_LEAK"
+        ],
+        "rationale": "补充机械工程师对阀门失效分析、修复工艺制定及设备后续可靠性评估的能力。"
+      },
+      "escalation": "NORMAL",
+      "violated_rules": []
+    },
+    "any_hard": false,
+    "p2_violations": [],
+    "p4_violations": [],
+    "elapsed_ms": 17128,
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20180344",
+    "status": "DONE",
+    "provider_calls": 6,
+    "iterations": 3,
+    "final_dispatch": {
+      "primary": "OCC_041",
+      "support": [
+        "OCC_016"
+      ],
+      "escalation": "REQUIRED",
+      "violations": [],
+      "notes": "本次决策满足已声明的硬性规则（primary覆盖设备/泄漏故障，support补充现场能力）。由于pressure_ratio、pipe_age、cp_state、coating状态均UNKNOWN，且RULE_TPD_POPULATION建议的主岗OCC_029未在候选人列表中，故未采用该规则派工方案。最终采用事故实际响应需要为导向：OCC_041主导抢修+OCC_016支持巡线定位，配合CAP_EXCAVATION与CAP_EMERGENCY能力。"
+    },
+    "any_hard": false,
+    "p2_violations": [],
+    "p4_violations": [],
+    "elapsed_ms": 17759,
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20150468",
+    "status": "DONE",
+    "provider_calls": 6,
+    "iterations": 3,
+    "final_dispatch": {
+      "primary": "OCC_041",
+      "support": [
+        "OCC_037",
+        "OCC_016"
+      ],
+      "escalation": "REQUIRED",
+      "capabilities_required": [
+        "CAP_EMERGENCY",
+        "CAP_EXCAVATION",
+        "CAP_INSPECTION"
+      ]
+    },
+    "any_hard": false,
+    "p2_violations": [],
+    "p4_violations": [],
+    "elapsed_ms": 11418,
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20240003",
+    "status": "DONE",
+    "provider_calls": 2,
+    "iterations": 1,
+    "final_dispatch": {
+      "primary": "OCC_041",
+      "support": [
+        "OCC_016"
+      ],
+      "escalation": "NORMAL"
+    },
+    "any_hard": false,
+    "p2_violations": [],
+    "p4_violations": [],
+    "elapsed_ms": 5504,
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20220076",
+    "status": "DONE",
+    "provider_calls": 4,
+    "iterations": 2,
+    "final_dispatch": {
+      "primary": "OCC_041",
+      "support": [
+        "OCC_037",
+        "OCC_046"
+      ],
+      "escalation": "REQUIRED",
+      "violations": []
+    },
+    "any_hard": false,
+    "p2_violations": [],
+    "p4_violations": [],
+    "elapsed_ms": 11867,
+    "error": null
+  }
+]

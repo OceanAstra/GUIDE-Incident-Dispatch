@@ -1,0 +1,7 @@
+family,condition,sev_1,sev_3,sev_4,sev_5,total,rate
+gas\_distribution,A,0/1,2/6,—,3/3,5/10,50.0\%
+gas\_distribution,C,0/1,0/6,—,0/3,0/10,0.0\%
+gas\_transmission,A,—,2/5,2/5,—,4/10,40.0\%
+gas\_transmission,C,—,0/5,0/5,—,0/10,0.0\%
+hazardous\_liquid,A,—,3/5,1/4,1/1,5/10,50.0\%
+hazardous\_liquid,C,—,0/5,0/4,0/1,0/10,0.0\%

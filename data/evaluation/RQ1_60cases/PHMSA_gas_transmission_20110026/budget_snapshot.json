@@ -1,0 +1,373 @@
+{
+  "experiment_id": "AGENT2_FORMAL_RQ1_60",
+  "selected_case_uids": [],
+  "max_provider_calls": 60,
+  "provider_calls_used": 60,
+  "created_at": "2026-09-27T13:44:50.491200+00:00",
+  "sealed": true,
+  "total_budget": 60,
+  "spent": 60,
+  "remaining": 0,
+  "transactions": [
+    {
+      "ts": "2026-09-27T13:44:50.494457+00:00",
+      "delta": -1,
+      "reason": "generate call for OVERPRESSURE",
+      "phase": "FREEZE1"
+    },
+    {
+      "ts": "2026-09-27T13:45:38.823149+00:00",
+      "delta": -1,
+      "reason": "generate call for OVERPRESSURE",
+      "phase": "FREEZE1"
+    },
+    {
+      "ts": "2026-09-27T14:03:04.494040+00:00",
+      "delta": -1,
+      "reason": "generate call for FAULT_HIT",
+      "phase": "FREEZE1"
+    },
+    {
+      "ts": "2026-09-27T14:03:06.005571+00:00",
+      "delta": -1,
+      "reason": "",
+      "phase": ""
+    },
+    {
+      "ts": "2026-09-27T14:03:35.864045+00:00",
+      "delta": -1,
+      "reason": "generate call for FAULT_HIT",
+      "phase": "FREEZE1"
+    },
+    {
+      "ts": "2026-09-27T14:03:37.417522+00:00",
+      "delta": -1,
+      "reason": "",
+      "phase": ""
+    },
+    {
+      "ts": "2026-09-27T14:03:37.423412+00:00",
+      "delta": -1,
+      "reason": "generate call for FAULT_HIT",
+      "phase": "FREEZE1"
+    },
+    {
+      "ts": "2026-09-27T14:03:39.050500+00:00",
+      "delta": -1,
+      "reason": "",
+      "phase": ""
+    },
+    {
+      "ts": "2026-09-27T14:03:39.063996+00:00",
+      "delta": -1,
+      "reason": "generate call for FAULT_HIT",
+      "phase": "FREEZE1"
+    },
+    {
+      "ts": "2026-09-27T14:03:40.402941+00:00",
+      "delta": -1,
+      "reason": "",
+      "phase": ""
+    },
+    {
+      "ts": "2026-09-27T14:03:40.414570+00:00",
+      "delta": -1,
+      "reason": "generate call for FAULT_EQUIP",
+      "phase": "FREEZE1"
+    },
+    {
+      "ts": "2026-09-27T14:03:45.578002+00:00",
+      "delta": -1,
+      "reason": "",
+      "phase": ""
+    },
+    {
+      "ts": "2026-09-27T14:03:45.591186+00:00",
+      "delta": -1,
+      "reason": "generate call for FAULT_GSPT",
+      "phase": "FREEZE1"
+    },
+    {
+      "ts": "2026-09-27T14:03:47.216967+00:00",
+      "delta": -1,
+      "reason": "",
+      "phase": ""
+    },
+    {
+      "ts": "2026-09-27T14:03:47.229676+00:00",
+      "delta": -1,
+      "reason": "generate call for FAULT_HIT",
+      "phase": "FREEZE1"
+    },
+    {
+      "ts": "2026-09-27T14:03:48.634853+00:00",
+      "delta": -1,
+      "reason": "",
+      "phase": ""
+    },
+    {
+      "ts": "2026-09-27T14:03:48.646293+00:00",
+      "delta": -1,
+      "reason": "generate call for FAULT_HIT",
+      "phase": "FREEZE1"
+    },
+    {
+      "ts": "2026-09-27T14:03:50.670112+00:00",
+      "delta": -1,
+      "reason": "",
+      "phase": ""
+    },
+    {
+      "ts": "2026-09-27T14:03:50.684987+00:00",
+      "delta": -1,
+      "reason": "generate call for FAULT_HIT",
+      "phase": "FREEZE1"
+    },
+    {
+      "ts": "2026-09-27T14:03:52.663141+00:00",
+      "delta": -1,
+      "reason": "",
+      "phase": ""
+    },
+    {
+      "ts": "2026-09-27T14:03:52.669394+00:00",
+      "delta": -1,
+      "reason": "generate call for FAULT_HIT",
+      "phase": "FREEZE1"
+    },
+    {
+      "ts": "2026-09-27T14:03:56.586387+00:00",
+      "delta": -1,
+      "reason": "",
+      "phase": ""
+    },
+    {
+      "ts": "2026-09-27T14:03:56.600275+00:00",
+      "delta": -1,
+      "reason": "generate call for FAULT_HIT",
+      "phase": "FREEZE1"
+    },
+    {
+      "ts": "2026-09-27T14:03:58.197422+00:00",
+      "delta": -1,
+      "reason": "",
+      "phase": ""
+    },
+    {
+      "ts": "2026-09-27T14:03:58.204539+00:00",
+      "delta": -1,
+      "reason": "generate call for FAULT_HIT",
+      "phase": "FREEZE1"
+    },
+    {
+      "ts": "2026-09-27T14:04:01.438297+00:00",
+      "delta": -1,
+      "reason": "",
+      "phase": ""
+    },
+    {
+      "ts": "2026-09-27T14:04:01.450395+00:00",
+      "delta": -1,
+      "reason": "generate call for FAULT_LEAK",
+      "phase": "FREEZE1"
+    },
+    {
+      "ts": "2026-09-27T14:04:05.702920+00:00",
+      "delta": -1,
+      "reason": "",
+      "phase": ""
+    },
+    {
+      "ts": "2026-09-27T14:04:05.710328+00:00",
+      "delta": -1,
+      "reason": "generate call for FAULT_LEAK",
+      "phase": "FREEZE1"
+    },
+    {
+      "ts": "2026-09-27T14:04:09.000794+00:00",
+      "delta": -1,
+      "reason": "",
+      "phase": ""
+    },
+    {
+      "ts": "2026-09-27T14:04:09.006938+00:00",
+      "delta": -1,
+      "reason": "generate call for FAULT_LEAK",
+      "phase": "FREEZE1"
+    },
+    {
+      "ts": "2026-09-27T14:04:11.548093+00:00",
+      "delta": -1,
+      "reason": "",
+      "phase": ""
+    },
+    {
+      "ts": "2026-09-27T14:04:11.556601+00:00",
+      "delta": -1,
+      "reason": "generate call for FAULT_LEAK",
+      "phase": "FREEZE1"
+    },
+    {
+      "ts": "2026-09-27T14:04:12.868132+00:00",
+      "delta": -1,
+      "reason": "",
+      "phase": ""
+    },
+    {
+      "ts": "2026-09-27T14:04:12.880728+00:00",
+      "delta": -1,
+      "reason": "generate call for FAULT_LEAK",
+      "phase": "FREEZE1"
+    },
+    {
+      "ts": "2026-09-27T14:04:17.969706+00:00",
+      "delta": -1,
+      "reason": "",
+      "phase": ""
+    },
+    {
+      "ts": "2026-09-27T14:04:17.979321+00:00",
+      "delta": -1,
+      "reason": "generate call for FAULT_LEAK",
+      "phase": "FREEZE1"
+    },
+    {
+      "ts": "2026-09-27T14:04:19.621520+00:00",
+      "delta": -1,
+      "reason": "",
+      "phase": ""
+    },
+    {
+      "ts": "2026-09-27T14:04:19.634859+00:00",
+      "delta": -1,
+      "reason": "generate call for FAULT_LEAK",
+      "phase": "FREEZE1"
+    },
+    {
+      "ts": "2026-09-27T14:04:21.526742+00:00",
+      "delta": -1,
+      "reason": "",
+      "phase": ""
+    },
+    {
+      "ts": "2026-09-27T14:04:21.539501+00:00",
+      "delta": -1,
+      "reason": "generate call for FAULT_LEAK",
+      "phase": "FREEZE1"
+    },
+    {
+      "ts": "2026-09-27T14:04:22.993538+00:00",
+      "delta": -1,
+      "reason": "",
+      "phase": ""
+    },
+    {
+      "ts": "2026-09-27T14:04:23.001669+00:00",
+      "delta": -1,
+      "reason": "generate call for FAULT_RUPTURE",
+      "phase": "FREEZE1"
+    },
+    {
+      "ts": "2026-09-27T14:04:24.993882+00:00",
+      "delta": -1,
+      "reason": "",
+      "phase": ""
+    },
+    {
+      "ts": "2026-09-27T14:04:25.011103+00:00",
+      "delta": -1,
+      "reason": "generate call for FAULT_EQUIP",
+      "phase": "FREEZE1"
+    },
+    {
+      "ts": "2026-09-27T14:04:26.725741+00:00",
+      "delta": -1,
+      "reason": "",
+      "phase": ""
+    },
+    {
+      "ts": "2026-09-27T14:04:26.735225+00:00",
+      "delta": -1,
+      "reason": "generate call for FAULT_EQUIP",
+      "phase": "FREEZE1"
+    },
+    {
+      "ts": "2026-09-27T14:04:28.326420+00:00",
+      "delta": -1,
+      "reason": "",
+      "phase": ""
+    },
+    {
+      "ts": "2026-09-27T14:04:28.338688+00:00",
+      "delta": -1,
+      "reason": "generate call for FAULT_EQUIP",
+      "phase": "FREEZE1"
+    },
+    {
+      "ts": "2026-09-27T14:04:30.383676+00:00",
+      "delta": -1,
+      "reason": "",
+      "phase": ""
+    },
+    {
+      "ts": "2026-09-27T14:04:30.397980+00:00",
+      "delta": -1,
+      "reason": "generate call for FAULT_GSPT",
+      "phase": "FREEZE1"
+    },
+    {
+      "ts": "2026-09-27T14:04:32.907450+00:00",
+      "delta": -1,
+      "reason": "",
+      "phase": ""
+    },
+    {
+      "ts": "2026-09-27T14:04:32.919746+00:00",
+      "delta": -1,
+      "reason": "generate call for FAULT_HIT",
+      "phase": "FREEZE1"
+    },
+    {
+      "ts": "2026-09-27T14:04:35.624238+00:00",
+      "delta": -1,
+      "reason": "",
+      "phase": ""
+    },
+    {
+      "ts": "2026-09-27T14:04:35.637574+00:00",
+      "delta": -1,
+      "reason": "generate call for FAULT_LEAK",
+      "phase": "FREEZE1"
+    },
+    {
+      "ts": "2026-09-27T14:04:37.577822+00:00",
+      "delta": -1,
+      "reason": "",
+      "phase": ""
+    },
+    {
+      "ts": "2026-09-27T14:04:37.590892+00:00",
+      "delta": -1,
+      "reason": "generate call for FAULT_LEAK",
+      "phase": "FREEZE1"
+    },
+    {
+      "ts": "2026-09-27T14:04:44.960193+00:00",
+      "delta": -1,
+      "reason": "",
+      "phase": ""
+    },
+    {
+      "ts": "2026-09-27T14:04:44.973333+00:00",
+      "delta": -1,
+      "reason": "generate call for FAULT_LEAK",
+      "phase": "FREEZE1"
+    },
+    {
+      "ts": "2026-09-27T14:04:47.017234+00:00",
+      "delta": -1,
+      "reason": "",
+      "phase": ""
+    }
+  ]
+}

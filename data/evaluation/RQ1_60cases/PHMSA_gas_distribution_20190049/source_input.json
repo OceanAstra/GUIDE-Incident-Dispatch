@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_002",
+  "phmsa_original": {
+    "dataset": "gas_distribution",
+    "report_number": "20190049",
+    "operator_name": "PUBLIC SERVICE CO OF NORTH CAROLINA",
+    "location_state": "NC",
+    "local_datetime": "4/10/2019 10:06",
+    "accident_cause": "EXCAVATION DAMAGE",
+    "unintentional_release": "36",
+    "fatalities": 1,
+    "hospitalized": 0
+  },
+  "type": "FAULT_HIT",
+  "severity": 5,
+  "mechanism": "第三方破坏",
+  "description": "'REVISION TO ORIGINAL REPORT: FINAL REPORT, D2A UPDATED TO $35,000,000, D2E UPDATED TO $35,039,922.69. DUE TO FORM TEMPLATE UPDATES, INJURED PERSONS NOT IN A10 WERE ADDED TO D4 AND D5, ADDED INFORMATION TO A8, A21A, A21B, B3B, C3C, C3D, C3F, E3A, E3B, E3C, E5, AND E6.    PUBLIC SERVICE COMPANY OF NORTH CAROLINA, INCORPORATED D/B/A NAME IS DOMINION ENERGY NORTH CAROLINA. PSNC IS USED IN THIS SUPPLEMENTAL REPORT TO BE CONSISTENT WITH THE ORIGINAL REPORT.    ON THE MORNING OF APRIL 10, 2019, A THIRD-PARTY TELE",
+  "commodity": "NATURAL GAS"
+}

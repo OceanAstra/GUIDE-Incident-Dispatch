@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_013",
+  "phmsa_original": {
+    "dataset": "gas_distribution",
+    "report_number": "20210106",
+    "operator_name": "KEYSPAN ENERGY DELIVERY - NY CITY",
+    "location_state": "NY",
+    "local_datetime": "12/1/2021 0:55",
+    "accident_cause": "OTHER OUTSIDE FORCE DAMAGE",
+    "unintentional_release": "3.95",
+    "fatalities": 0,
+    "hospitalized": 0
+  },
+  "type": "FAULT_LEAK",
+  "severity": 3,
+  "mechanism": "其他",
+  "description": "'UPDATE 5/10/2023:  WE HAVE REVIEWED THIS INCIDENT IN DETAIL AND HAVE REASON TO BELIEVE THAT THERE WAS INTENTIONAL DAMAGE TO THE METERING EQUIPMENT IN AN EFFORT TO STEAL OR ATTEMPT TO STEAL, THE TRANSPORTED GAS.  ALSO, COST TO CUSTOMER PROPERTY UNKNOW; THEREFORE WE APPLIED THE MINIMUM REPORTABLE ESTIMATE OF $129,300.   THIS WILL BE OUR FINAL SUBMITTAL FOR THIS INCIDENT.    NATIONAL GRID WAS NOTIFIED ON 12/1/2021 AT 00:54 REGARDING A FIRE/DISTURBANCE AT 58 VERMONT ST., BROOKLYN NY BY THE FDNY.  FIRST RESPOND",
+  "commodity": "NATURAL GAS"
+}

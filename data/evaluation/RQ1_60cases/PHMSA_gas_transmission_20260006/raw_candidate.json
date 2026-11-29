@@ -1,0 +1,20 @@
+{
+  "primary": "OCC_021",
+  "support": [
+    "OCC_044",
+    "OCC_019"
+  ],
+  "crew": "CREW_EMERGENCY",
+  "engineer": "",
+  "escalation": "REQUIRED",
+  "actions": [
+    "dispatch_compressor_station_emergency_response_team",
+    "isolate_and_vent_compressor_unit",
+    "verify_esd_system_activation_and_valve_closure",
+    "deploy_gas_detection_monitoring_in_evacuation_zone",
+    "assess_equipment_failure_root_cause_on_compressor",
+    "coordinate_with_local_officials_for_evacuation_status",
+    "prepare_post_incident_integrity_inspection_plan"
+  ],
+  "confidence": 0.88
+}

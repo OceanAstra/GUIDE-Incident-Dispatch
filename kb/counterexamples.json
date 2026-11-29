@@ -1,0 +1,1032 @@
+{
+  "version": "v2.0",
+  "description": "岗位反例知识库 - 结构化 conditions 格式",
+  "counterexamples": [
+    {
+      "occ_id": "OCC_016",
+      "occ_name": "管道巡线工",
+      "fault_type": "FAULT_LEAK",
+      "conditions": {
+        "min_severity": 4,
+        "mechanism_in": [
+          "腐蚀穿孔",
+          "应力腐蚀开裂"
+        ]
+      },
+      "rejection_reason": "严重腐蚀泄漏需要泄漏应急工程师(OCC_033)主导，OCC_016只做检测辅助",
+      "suggested_alternative": "OCC_033",
+      "_raw_scenario": "severity>=4 且 mechanism=腐蚀穿孔"
+    },
+    {
+      "occ_id": "OCC_016",
+      "occ_name": "管道巡线工",
+      "fault_type": "FAULT_RUPTURE",
+      "conditions": {
+        "min_severity": 4
+      },
+      "rejection_reason": "管道破裂需要应急指挥(OCC_029)，OCC_016无法承担应急指挥职责",
+      "suggested_alternative": "OCC_029",
+      "_raw_scenario": "severity>=4"
+    },
+    {
+      "occ_id": "OCC_033",
+      "occ_name": "泄漏应急工程师",
+      "fault_type": "FAULT_EQUIP",
+      "conditions": {
+        "fault_type_not": [
+          "FAULT_EQUIP"
+        ]
+      },
+      "rejection_reason": "OCC_033专长是泄漏应急，对设备故障（如泵、压缩机）专业性不足",
+      "suggested_alternative": "OCC_019或OCC_020",
+      "_raw_scenario": "fault_type=FAULT_EQUIP（非泄漏）"
+    },
+    {
+      "occ_id": "OCC_003",
+      "occ_name": "涂层防腐工",
+      "fault_type": "FAULT_LEAK",
+      "conditions": {
+        "min_severity": 4
+      },
+      "rejection_reason": "严重泄漏时涂层检验只是辅助，不能作为primary，需要应急主导",
+      "suggested_alternative": "OCC_033",
+      "_raw_scenario": "severity>=4"
+    },
+    {
+      "occ_id": "OCC_003",
+      "occ_name": "涂层防腐工",
+      "fault_type": "FAULT_RUPTURE",
+      "conditions": {
+        "severity_eq": 5
+      },
+      "rejection_reason": "危急破裂时应急响应优先，涂层检验只能事后参与",
+      "suggested_alternative": "OCC_029",
+      "_raw_scenario": "severity=5"
+    },
+    {
+      "occ_id": "OCC_003",
+      "occ_name": "涂层防腐工",
+      "fault_type": "FAULT_GSPT",
+      "conditions": {
+        "min_severity": 4
+      },
+      "rejection_reason": "危险物质释放场景下应急响应优先，涂层检验无法主导",
+      "suggested_alternative": "OCC_029",
+      "_raw_scenario": "severity>=4"
+    },
+    {
+      "occ_id": "OCC_019",
+      "occ_name": "压力容器工程师",
+      "fault_type": "FAULT_LEAK",
+      "conditions": {
+        "component_not": [
+          "泵站"
+        ]
+      },
+      "rejection_reason": "OCC_019专长是泵站设备，对管道本体泄漏缺乏主导能力",
+      "suggested_alternative": "OCC_016或OCC_033",
+      "_raw_scenario": "故障位置非泵站区域"
+    },
+    {
+      "occ_id": "OCC_019",
+      "occ_name": "压力容器工程师",
+      "fault_type": "FAULT_RUPTURE",
+      "conditions": {},
+      "rejection_reason": "管道破裂超出泵站工程师专业范围，应由应急工程师主导",
+      "suggested_alternative": "OCC_029或OCC_033",
+      "_raw_scenario": "any"
+    },
+    {
+      "occ_id": "OCC_020",
+      "occ_name": "仪表工程师",
+      "fault_type": "FAULT_LEAK",
+      "conditions": {
+        "component_not": [
+          "压气站"
+        ]
+      },
+      "rejection_reason": "压气站工程师只熟悉压气站设备，对管线和站场泄漏专业性不足",
+      "suggested_alternative": "OCC_016或OCC_033",
+      "_raw_scenario": "非压气站相关管段"
+    },
+    {
+      "occ_id": "OCC_012",
+      "occ_name": "内检测工程师",
+      "fault_type": "FAULT_LEAK",
+      "conditions": {
+        "min_severity": 4
+      },
+      "rejection_reason": "严重泄漏需要立即响应，内检测是中长期评估工具，不适合紧急派工",
+      "suggested_alternative": "OCC_033",
+      "_raw_scenario": "severity>=4"
+    },
+    {
+      "occ_id": "OCC_013",
+      "occ_name": "管道完整性工程师",
+      "fault_type": "FAULT_LEAK",
+      "conditions": {
+        "severity_eq": 5
+      },
+      "rejection_reason": "危急泄漏需要立即应急响应，OCC_013偏向管理和协调，不是应急一线",
+      "suggested_alternative": "OCC_033",
+      "_raw_scenario": "severity=5"
+    },
+    {
+      "occ_id": "OCC_001",
+      "occ_name": "管道保护工",
+      "fault_type": "FAULT_RUPTURE",
+      "conditions": {
+        "min_severity": 4
+      },
+      "rejection_reason": "管道破裂应急响应优先，阴极保护只是支持性岗位",
+      "suggested_alternative": "OCC_029或OCC_033",
+      "_raw_scenario": "severity>=4"
+    },
+    {
+      "occ_id": "OCC_008",
+      "occ_name": "焊接工程师（工艺与检测）",
+      "fault_type": "FAULT_LEAK",
+      "conditions": {
+        "pressure_ratio_gte": 0.85
+      },
+      "rejection_reason": "高压带压条件下禁止焊接作业，需要先降压或停输，OCC_008无法立即作业",
+      "suggested_alternative": "OCC_001（先行不停输方案）",
+      "_raw_scenario": "pressure_ratio>=0.85"
+    },
+    {
+      "occ_id": "OCC_008",
+      "occ_name": "焊接工程师（工艺与检测）",
+      "fault_type": "FAULT_GSPT",
+      "conditions": {
+        "min_severity": 4
+      },
+      "rejection_reason": "危险物质释放场景下明火焊接是重大安全隐患，需先完成气体置换",
+      "suggested_alternative": "OCC_031工艺安全工程师先评估",
+      "_raw_scenario": "severity>=4"
+    },
+    {
+      "occ_id": "OCC_024",
+      "occ_name": "阴极保护工程师",
+      "fault_type": "FAULT_LEAK",
+      "conditions": {
+        "mechanism_not": [
+          "地质灾害"
+        ]
+      },
+      "rejection_reason": "非地质灾害引起的泄漏，OCC_024专业不对口",
+      "suggested_alternative": "OCC_016或OCC_033",
+      "_raw_scenario": "mechanism!=地质灾害"
+    },
+    {
+      "occ_id": "OCC_029",
+      "occ_name": "现场应急指挥",
+      "fault_type": "FAULT_EQUIP",
+      "conditions": {
+        "max_severity": 2,
+        "component_type_in": [
+          "泵"
+        ]
+      },
+      "rejection_reason": "一般设备故障（低严重度）不需要启动应急指挥体系，OCC_019泵站工程师更合适",
+      "suggested_alternative": "OCC_019",
+      "_raw_scenario": "severity<=2 且 component_type=泵"
+    },
+    {
+      "occ_id": "OCC_003",
+      "occ_name": "涂层防腐工",
+      "fault_type": "FAULT_HIT",
+      "conditions": {
+        "min_severity": 4
+      },
+      "rejection_reason": "严重第三方破坏（severity>=4）需要应急响应，涂层检验无法主导",
+      "suggested_alternative": "OCC_029或OCC_033",
+      "_raw_scenario": "severity>=4"
+    },
+    {
+      "occ_id": "OCC_022",
+      "occ_name": "电气工程师",
+      "fault_type": "FAULT_LEAK",
+      "conditions": {
+        "min_severity": 3
+      },
+      "rejection_reason": "SCADA擅长系统监控，对物理泄漏现场应急处置能力有限",
+      "suggested_alternative": "OCC_016或OCC_033",
+      "_raw_scenario": "severity>=3"
+    },
+    {
+      "occ_id": "OCC_022",
+      "occ_name": "电气工程师",
+      "fault_type": "FAULT_RUPTURE",
+      "conditions": {},
+      "rejection_reason": "管道破裂需要现场应急处置，SCADA工程师无法承担现场主导",
+      "suggested_alternative": "OCC_029",
+      "_raw_scenario": "any"
+    },
+    {
+      "occ_id": "OCC_037",
+      "occ_name": "管道保护工（操作层）",
+      "fault_type": "FAULT_LEAK",
+      "conditions": {
+        "min_severity": 4
+      },
+      "rejection_reason": "严重泄漏需要先完成堵漏或换管，试压是修复后验证环节，不应作为primary",
+      "suggested_alternative": "OCC_033先主导现场应急",
+      "_raw_scenario": "severity>=4"
+    },
+    {
+      "occ_id": "OCC_038",
+      "fault_type": "FAULT_GSPT",
+      "conditions": {
+        "min_severity": 4
+      },
+      "rejection_reason": "危险物质释放需要HSE工程师(OCC_030)和工艺安全工程师(OCC_031)参与，管道保护工不具备安全评估资质",
+      "suggested_alternative": "OCC_031（工艺安全工程师）+ OCC_030（HSE工程师）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于GB 32167-2015第6章高后果区识别和应急响应要求",
+      "occ_name": "管道保护工（一线基础岗）"
+    },
+    {
+      "occ_id": "OCC_002",
+      "fault_type": "FAULT_RUPTURE",
+      "conditions": {
+        "min_severity": 4
+      },
+      "rejection_reason": "管道破裂需要应急指挥和焊接工程师主导，阴保工专业是阴极保护，无法承担应急处置",
+      "suggested_alternative": "OCC_029（现场应急指挥）+ OCC_008（焊接工程师）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于职业分工和应急响应职责划分",
+      "occ_name": "阴保工"
+    },
+    {
+      "occ_id": "OCC_002",
+      "fault_type": "FAULT_GSPT",
+      "conditions": {
+        "min_severity": 4
+      },
+      "rejection_reason": "危险物质释放需要气体检测和工艺安全评估，阴保工不具备相关资质",
+      "suggested_alternative": "OCC_048（气体分析工程师）+ OCC_031（工艺安全工程师）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于GB 32167-2015应急响应和职业资质要求",
+      "occ_name": "阴保工"
+    },
+    {
+      "occ_id": "OCC_004",
+      "fault_type": "FAULT_RUPTURE",
+      "conditions": {
+        "min_severity": 4
+      },
+      "rejection_reason": "管道破裂应急处置需要焊接工程师和NDT检验员配合，防腐层检测工无法主导",
+      "suggested_alternative": "OCC_008（焊接工程师）+ OCC_010（NDT检验员）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于应急处置专业分工",
+      "occ_name": "防腐层检测工"
+    },
+    {
+      "occ_id": "OCC_050",
+      "fault_type": "FAULT_RUPTURE",
+      "conditions": {
+        "min_severity": 5
+      },
+      "rejection_reason": "危急管道破裂需要立即应急响应，防腐施工工程师不参与应急处置流程",
+      "suggested_alternative": "OCC_029（现场应急指挥）+ OCC_033（泄漏应急工程师）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于应急响应指挥体系",
+      "occ_name": "防腐施工工程师"
+    },
+    {
+      "occ_id": "OCC_009",
+      "fault_type": "FAULT_GSPT",
+      "conditions": {
+        "min_severity": 5
+      },
+      "rejection_reason": "GSPT危急情况首要任务是人员疏散和气体检测，焊接检验员不参与应急响应",
+      "suggested_alternative": "OCC_029（现场应急指挥）+ OCC_030（HSE工程师）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于应急响应优先原则",
+      "occ_name": "API 1104焊接检验员"
+    },
+    {
+      "occ_id": "OCC_010",
+      "fault_type": "FAULT_RUPTURE",
+      "conditions": {
+        "min_severity": 5
+      },
+      "rejection_reason": "管道破裂应急的首要任务是封堵和人员疏散，NDT检验是修复后验证环节，不参与应急处置",
+      "suggested_alternative": "OCC_029（现场应急指挥）+ OCC_033（泄漏应急工程师）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于应急响应优先原则和NDT检验岗位性质",
+      "occ_name": "NDT二级检验员（无损检测）"
+    },
+    {
+      "occ_id": "OCC_010",
+      "fault_type": "FAULT_GSPT",
+      "conditions": {
+        "min_severity": 5
+      },
+      "rejection_reason": "GSPT危急首要任务是疏散和气体检测，NDT检验员不参与应急响应",
+      "suggested_alternative": "OCC_031（工艺安全工程师）+ OCC_048（气体分析工程师）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于应急响应优先原则",
+      "occ_name": "NDT二级检验员（无损检测）"
+    },
+    {
+      "occ_id": "OCC_011",
+      "fault_type": "FAULT_LEAK",
+      "conditions": {
+        "severity": 1,
+        "mechanism_in": [
+          "内腐蚀",
+          "外腐蚀"
+        ]
+      },
+      "rejection_reason": "轻微腐蚀泄漏应安排计划性内检测，NDT三级检验师资源应留给严重缺陷验证",
+      "suggested_alternative": "OCC_012（内检测工程师）或OCC_002（阴保工）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于资源优化配置原则",
+      "occ_name": "NDT三级检验师（无损检测）"
+    },
+    {
+      "occ_id": "OCC_012",
+      "fault_type": "FAULT_RUPTURE",
+      "conditions": {
+        "min_severity": 4
+      },
+      "rejection_reason": "管道破裂应急响应不涉及内检测，内检测是计划性工作，应急时需待命",
+      "suggested_alternative": "OCC_029（现场应急指挥）+ OCC_033（泄漏应急工程师）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于应急响应职责划分",
+      "occ_name": "内检测工程师"
+    },
+    {
+      "occ_id": "OCC_012",
+      "fault_type": "FAULT_GSPT",
+      "conditions": {
+        "min_severity": 4
+      },
+      "rejection_reason": "GSPT应急首要任务是气体检测和疏散，内检测工程师不参与",
+      "suggested_alternative": "OCC_048（气体分析工程师）+ OCC_031（工艺安全工程师）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于应急响应优先原则",
+      "occ_name": "内检测工程师"
+    },
+    {
+      "occ_id": "OCC_027",
+      "fault_type": "FAULT_RUPTURE",
+      "conditions": {
+        "min_severity": 4
+      },
+      "rejection_reason": "内检测工程师专注于智能内检测数据分析，不参与应急处置",
+      "suggested_alternative": "OCC_029（现场应急指挥）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于岗位专业分工",
+      "occ_name": "内检测工程师（智能内检测）"
+    },
+    {
+      "occ_id": "OCC_013",
+      "fault_type": "FAULT_GSPT",
+      "conditions": {
+        "min_severity": 5
+      },
+      "rejection_reason": "GSPT危急首要任务是疏散和气体检测，管道完整性工程师是技术支撑，不主导应急",
+      "suggested_alternative": "OCC_029（现场应急指挥）+ OCC_031（工艺安全工程师）+ OCC_030（HSE工程师）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于应急响应指挥体系",
+      "occ_name": "管道完整性工程师"
+    },
+    {
+      "occ_id": "OCC_014",
+      "fault_type": "FAULT_LEAK",
+      "conditions": {
+        "severity": 1,
+        "mechanism_in": [
+          "外腐蚀",
+          "内腐蚀",
+          "第三方破坏"
+        ]
+      },
+      "rejection_reason": "轻微泄漏不需要应力分析工程师，应由检测班组安排计划性修复",
+      "suggested_alternative": "OCC_001（管道保护工）+ OCC_004（防腐层检测工）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于资源优化配置",
+      "occ_name": "应力分析工程师"
+    },
+    {
+      "occ_id": "OCC_014",
+      "fault_type": "FAULT_EQUIP",
+      "conditions": {},
+      "rejection_reason": "设备故障（泵/压缩机/电气）与应力分析无关，应由相应设备工程师处理",
+      "suggested_alternative": "OCC_019（压力容器工程师）或OCC_022（电气工程师）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于专业分工",
+      "occ_name": "应力分析工程师"
+    },
+    {
+      "occ_id": "OCC_015",
+      "fault_type": "FAULT_LEAK",
+      "conditions": {
+        "severity": 1,
+        "mechanism_not": [
+          "疲劳裂纹扩展",
+          "凹陷疲劳"
+        ]
+      },
+      "rejection_reason": "非疲劳相关泄漏不需要疲劳分析工程师，应由检测班组处理",
+      "suggested_alternative": "OCC_002（阴保工）或OCC_010（NDT检验员）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于专业分工",
+      "occ_name": "疲劳分析工程师"
+    },
+    {
+      "occ_id": "OCC_015",
+      "fault_type": "FAULT_EQUIP",
+      "conditions": {},
+      "rejection_reason": "设备故障与疲劳分析无关，应由设备工程师处理",
+      "suggested_alternative": "OCC_019（压力容器工程师）或OCC_022（电气工程师）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于专业分工",
+      "occ_name": "疲劳分析工程师"
+    },
+    {
+      "occ_id": "OCC_032",
+      "fault_type": "FAULT_LEAK",
+      "conditions": {
+        "severity": 1,
+        "mechanism_in": [
+          "外腐蚀",
+          "内腐蚀",
+          "第三方破坏"
+        ]
+      },
+      "rejection_reason": "轻微泄漏不需要FFS合于使用评价，应安排常规检测和计划性修复",
+      "suggested_alternative": "OCC_012（内检测工程师）+ OCC_001（管道保护工）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于FFS评估适用条件（GB 32167-2015第8章：severity≥3的缺陷才需要FFS）",
+      "occ_name": "合于使用评价工程师（FFS）"
+    },
+    {
+      "occ_id": "OCC_021",
+      "fault_type": "FAULT_LEAK",
+      "conditions": {
+        "min_severity": 4,
+        "mechanism_in": [
+          "腐蚀穿孔",
+          "应力腐蚀开裂"
+        ]
+      },
+      "rejection_reason": "严重管道泄漏应急响应不是SCADA工程师的专业，自控工程师是SCADA系统故障专家",
+      "suggested_alternative": "OCC_033（泄漏应急工程师）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于专业分工",
+      "occ_name": "自控工程师（SCADA/DCS）"
+    },
+    {
+      "occ_id": "OCC_023",
+      "fault_type": "FAULT_LEAK",
+      "conditions": {
+        "min_severity": 4
+      },
+      "rejection_reason": "机械工程师不参与管道泄漏应急处置，管道泄漏属于焊接/完整性专业",
+      "suggested_alternative": "OCC_008（焊接工程师）+ OCC_033（泄漏应急工程师）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于专业分工",
+      "occ_name": "机械工程师"
+    },
+    {
+      "occ_id": "OCC_044",
+      "fault_type": "FAULT_LEAK",
+      "conditions": {
+        "min_severity": 4,
+        "mechanism_in": [
+          "腐蚀穿孔",
+          "焊接缺陷",
+          "第三方破坏"
+        ]
+      },
+      "rejection_reason": "严重管道泄漏不是电气仪表故障，电气仪表工是设备维护专家",
+      "suggested_alternative": "OCC_033（泄漏应急工程师）+ OCC_041（维抢修班长）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于专业分工",
+      "occ_name": "电气仪表工"
+    },
+    {
+      "occ_id": "OCC_024",
+      "fault_type": "FAULT_RUPTURE",
+      "conditions": {
+        "min_severity": 5
+      },
+      "rejection_reason": "管道破裂应急响应由现场应急指挥主导，阴保工程师是技术评估专家",
+      "suggested_alternative": "OCC_029（现场应急指挥）+ OCC_033（泄漏应急工程师）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于应急响应指挥体系",
+      "occ_name": "阴极保护工程师"
+    },
+    {
+      "occ_id": "OCC_024",
+      "fault_type": "FAULT_GSPT",
+      "conditions": {
+        "min_severity": 5
+      },
+      "rejection_reason": "GSPT首要任务是气体检测和人员疏散，阴保工程师不参与",
+      "suggested_alternative": "OCC_031（工艺安全工程师）+ OCC_048（气体分析工程师）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于应急响应优先原则",
+      "occ_name": "阴极保护工程师"
+    },
+    {
+      "occ_id": "OCC_025",
+      "fault_type": "FAULT_RUPTURE",
+      "conditions": {
+        "min_severity": 5
+      },
+      "rejection_reason": "管道破裂应急响应不涉及防腐工程师",
+      "suggested_alternative": "OCC_029（现场应急指挥）+ OCC_033（泄漏应急工程师）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于应急响应职责划分",
+      "occ_name": "防腐工程师"
+    },
+    {
+      "occ_id": "OCC_025",
+      "fault_type": "FAULT_GSPT",
+      "conditions": {
+        "min_severity": 5
+      },
+      "rejection_reason": "GSPT应急与防腐专业无关",
+      "suggested_alternative": "OCC_031（工艺安全工程师）+ OCC_030（HSE工程师）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于应急响应优先原则",
+      "occ_name": "防腐工程师"
+    },
+    {
+      "occ_id": "OCC_026",
+      "fault_type": "FAULT_RUPTURE",
+      "conditions": {
+        "min_severity": 4
+      },
+      "rejection_reason": "外检测工程师不参与应急响应，外检测是计划性工作",
+      "suggested_alternative": "OCC_029（现场应急指挥）+ OCC_033（泄漏应急工程师）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于专业分工",
+      "occ_name": "外检测工程师"
+    },
+    {
+      "occ_id": "OCC_026",
+      "fault_type": "FAULT_GSPT",
+      "conditions": {
+        "min_severity": 4
+      },
+      "rejection_reason": "GSPT应急首要任务是气体检测和疏散，外检测工程师不参与",
+      "suggested_alternative": "OCC_048（气体分析工程师）+ OCC_031（工艺安全工程师）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于应急响应优先原则",
+      "occ_name": "外检测工程师"
+    },
+    {
+      "occ_id": "OCC_029",
+      "fault_type": "FAULT_LEAK",
+      "conditions": {
+        "severity": 1,
+        "mechanism_in": [
+          "外腐蚀",
+          "内腐蚀"
+        ]
+      },
+      "rejection_reason": "轻微腐蚀泄漏不需要现场应急指挥，应由管道保护工和阴保工处理",
+      "suggested_alternative": "OCC_002（阴保工）+ OCC_001（管道保护工）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于应急资源优化配置，severity=1不需要启动应急响应",
+      "occ_name": "现场应急指挥"
+    },
+    {
+      "occ_id": "OCC_028",
+      "fault_type": "FAULT_LEAK",
+      "conditions": {
+        "severity": 1,
+        "mechanism_in": [
+          "外腐蚀",
+          "内腐蚀"
+        ]
+      },
+      "rejection_reason": "轻微泄漏不需要应急响应协调员，由管道保护工处理即可",
+      "suggested_alternative": "OCC_001（管道保护工）+ OCC_002（阴保工）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于应急资源优化配置",
+      "occ_name": "应急响应协调员"
+    },
+    {
+      "occ_id": "OCC_030",
+      "fault_type": "FAULT_LEAK",
+      "conditions": {
+        "severity": 1,
+        "mechanism_in": [
+          "外腐蚀",
+          "内腐蚀"
+        ]
+      },
+      "rejection_reason": "轻微泄漏不需要HSE工程师，由管道保护工和阴保工处理即可",
+      "suggested_alternative": "OCC_001（管道保护工）+ OCC_002（阴保工）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于资源优化配置",
+      "occ_name": "HSE工程师"
+    },
+    {
+      "occ_id": "OCC_030",
+      "fault_type": "FAULT_EQUIP",
+      "conditions": {
+        "severity": 1,
+        "component_type": "泵"
+      },
+      "rejection_reason": "设备一般故障不需要HSE工程师参与，设备工程师处理即可",
+      "suggested_alternative": "OCC_019（压力容器工程师）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于资源优化配置",
+      "occ_name": "HSE工程师"
+    },
+    {
+      "occ_id": "OCC_031",
+      "fault_type": "FAULT_LEAK",
+      "conditions": {
+        "severity": 1,
+        "mechanism_in": [
+          "外腐蚀",
+          "内腐蚀"
+        ]
+      },
+      "rejection_reason": "轻微泄漏不需要工艺安全工程师，应由检测班组处理",
+      "suggested_alternative": "OCC_002（阴保工）+ OCC_004（防腐层检测工）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于资源优化配置",
+      "occ_name": "工艺安全工程师"
+    },
+    {
+      "occ_id": "OCC_031",
+      "fault_type": "FAULT_EQUIP",
+      "conditions": {
+        "severity": 1,
+        "component_type": "电气"
+      },
+      "rejection_reason": "电气一般故障不需要工艺安全工程师，电气工程师处理即可",
+      "suggested_alternative": "OCC_022（电气工程师）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于专业分工",
+      "occ_name": "工艺安全工程师"
+    },
+    {
+      "occ_id": "OCC_034",
+      "fault_type": "FAULT_GSPT",
+      "conditions": {
+        "min_severity": 5
+      },
+      "rejection_reason": "GSPT危急首要任务是人员疏散和气体检测，管道维护工不参与应急响应",
+      "suggested_alternative": "OCC_029（现场应急指挥）+ OCC_030（HSE工程师）+ OCC_048（气体分析工程师）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于应急响应优先原则",
+      "occ_name": "管道维护工"
+    },
+    {
+      "occ_id": "OCC_034",
+      "fault_type": "FAULT_RUPTURE",
+      "conditions": {
+        "min_severity": 5
+      },
+      "rejection_reason": "管道破裂应急响应由现场应急指挥主导，管道维护工是执行层",
+      "suggested_alternative": "OCC_029（现场应急指挥）+ OCC_033（泄漏应急工程师）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于应急响应指挥体系",
+      "occ_name": "管道维护工"
+    },
+    {
+      "occ_id": "OCC_035",
+      "fault_type": "FAULT_GSPT",
+      "conditions": {
+        "min_severity": 5
+      },
+      "rejection_reason": "GSPT危急首要任务是疏散和气体检测，QA/QC工程师是施工质量专家，不参与应急",
+      "suggested_alternative": "OCC_031（工艺安全工程师）+ OCC_030（HSE工程师）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于应急响应优先原则",
+      "occ_name": "QA/QC工程师"
+    },
+    {
+      "occ_id": "OCC_036",
+      "fault_type": "FAULT_GSPT",
+      "conditions": {
+        "min_severity": 5
+      },
+      "rejection_reason": "GSPT危急首要任务是疏散和气体检测，施工检验员是施工质量专家",
+      "suggested_alternative": "OCC_031（工艺安全工程师）+ OCC_048（气体分析工程师）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于应急响应优先原则",
+      "occ_name": "施工检验员"
+    },
+    {
+      "occ_id": "OCC_037",
+      "fault_type": "FAULT_GSPT",
+      "conditions": {
+        "min_severity": 5
+      },
+      "rejection_reason": "GSPT危急首要任务是人员疏散，试压工程师不参与应急响应",
+      "suggested_alternative": "OCC_029（现场应急指挥）+ OCC_030（HSE工程师）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于应急响应优先原则",
+      "occ_name": "管道保护工（操作层）"
+    },
+    {
+      "occ_id": "OCC_039",
+      "fault_type": "FAULT_RUPTURE",
+      "conditions": {
+        "min_severity": 4
+      },
+      "rejection_reason": "管道破裂应急响应由现场应急指挥主导，输气工是场站运行专家，不参与管道应急处置",
+      "suggested_alternative": "OCC_029（现场应急指挥）+ OCC_033（泄漏应急工程师）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于职业分工，输气工(6-16-02-11)主要负责场站运行，不负责管道应急",
+      "occ_name": "输气工"
+    },
+    {
+      "occ_id": "OCC_039",
+      "fault_type": "FAULT_GSPT",
+      "conditions": {
+        "min_severity": 5
+      },
+      "rejection_reason": "GSPT危急首要任务是疏散和气体检测，输气工是场站运行专家",
+      "suggested_alternative": "OCC_031（工艺安全工程师）+ OCC_030（HSE工程师）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于应急响应优先原则",
+      "occ_name": "输气工"
+    },
+    {
+      "occ_id": "OCC_040",
+      "fault_type": "FAULT_RUPTURE",
+      "conditions": {
+        "min_severity": 4
+      },
+      "rejection_reason": "集输工负责集气管道运行，不参与管道破裂应急",
+      "suggested_alternative": "OCC_029（现场应急指挥）+ OCC_033（泄漏应急工程师）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于职业分工",
+      "occ_name": "集输工"
+    },
+    {
+      "occ_id": "OCC_040",
+      "fault_type": "FAULT_GSPT",
+      "conditions": {
+        "min_severity": 5
+      },
+      "rejection_reason": "GSPT应急首要任务是疏散和气体检测，集输工是场站运行专家",
+      "suggested_alternative": "OCC_031（工艺安全工程师）+ OCC_048（气体分析工程师）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于应急响应优先原则",
+      "occ_name": "集输工"
+    },
+    {
+      "occ_id": "OCC_041",
+      "fault_type": "FAULT_LEAK",
+      "conditions": {
+        "severity": 1,
+        "mechanism_in": [
+          "外腐蚀",
+          "内腐蚀"
+        ]
+      },
+      "rejection_reason": "轻微泄漏不需要维抢修班长，由管道保护工和阴保工处理即可",
+      "suggested_alternative": "OCC_002（阴保工）+ OCC_001（管道保护工）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于资源优化配置",
+      "occ_name": "维抢修班长"
+    },
+    {
+      "occ_id": "OCC_041",
+      "fault_type": "FAULT_EQUIP",
+      "conditions": {
+        "severity": 1,
+        "component_type": "SCADA"
+      },
+      "rejection_reason": "SCADA故障不需要维抢修班长，应由自控工程师处理",
+      "suggested_alternative": "OCC_021（自控工程师）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于专业分工",
+      "occ_name": "维抢修班长"
+    },
+    {
+      "occ_id": "OCC_042",
+      "fault_type": "FAULT_LEAK",
+      "conditions": {
+        "severity": 1,
+        "mechanism_in": [
+          "外腐蚀",
+          "内腐蚀"
+        ]
+      },
+      "rejection_reason": "轻微腐蚀泄漏不需要应急焊接，应安排计划性修复",
+      "suggested_alternative": "OCC_002（阴保工）+ OCC_008（焊接工程师）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于资源优化配置",
+      "occ_name": "抢修焊工"
+    },
+    {
+      "occ_id": "OCC_042",
+      "fault_type": "FAULT_EQUIP",
+      "conditions": {
+        "severity": 1,
+        "component_type": "泵"
+      },
+      "rejection_reason": "泵的一般故障不需要应急焊接，应由设备工程师处理",
+      "suggested_alternative": "OCC_019（压力容器工程师）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于专业分工",
+      "occ_name": "抢修焊工"
+    },
+    {
+      "occ_id": "OCC_043",
+      "fault_type": "FAULT_GSPT",
+      "conditions": {
+        "min_severity": 5
+      },
+      "rejection_reason": "GSPT危急首要任务是疏散和气体检测，抢修管工是执行层，不参与决策",
+      "suggested_alternative": "OCC_029（现场应急指挥）+ OCC_030（HSE工程师）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于应急响应优先原则",
+      "occ_name": "抢修管工"
+    },
+    {
+      "occ_id": "OCC_045",
+      "fault_type": "FAULT_LEAK",
+      "conditions": {
+        "severity": 1,
+        "mechanism_in": [
+          "外腐蚀",
+          "内腐蚀",
+          "第三方破坏"
+        ]
+      },
+      "rejection_reason": "轻微泄漏不需要环保工程师参与，只有涉及环境污染或GSPT时才需要",
+      "suggested_alternative": "OCC_002（阴保工）+ OCC_001（管道保护工）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于环保工程师岗位定位（OCC_045的典型_response_time_minutes=45说明是参与而不是主导）",
+      "occ_name": "环保工程师"
+    },
+    {
+      "occ_id": "OCC_045",
+      "fault_type": "FAULT_RUPTURE",
+      "conditions": {
+        "min_severity": 5,
+        "high_consequence_area": null
+      },
+      "rejection_reason": "管道破裂本身不需要环保工程师，只有涉及河流/水源时才需要（高后果区规则会触发OCC_045）",
+      "suggested_alternative": "OCC_029（现场应急指挥）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于环保工程师职责定位",
+      "occ_name": "环保工程师"
+    },
+    {
+      "occ_id": "OCC_046",
+      "fault_type": "FAULT_LEAK",
+      "conditions": {
+        "severity": 1,
+        "mechanism_in": [
+          "外腐蚀",
+          "内腐蚀"
+        ]
+      },
+      "rejection_reason": "轻微泄漏不需要管道机械工程师，应由检测班组处理",
+      "suggested_alternative": "OCC_002（阴保工）+ OCC_010（NDT检验员）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于资源优化配置",
+      "occ_name": "管道机械工程师"
+    },
+    {
+      "occ_id": "OCC_046",
+      "fault_type": "FAULT_GSPT",
+      "conditions": {
+        "min_severity": 5
+      },
+      "rejection_reason": "GSPT应急首要任务是疏散和气体检测，管道机械工程师不参与",
+      "suggested_alternative": "OCC_031（工艺安全工程师）+ OCC_048（气体分析工程师）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于应急响应优先原则",
+      "occ_name": "管道机械工程师"
+    },
+    {
+      "occ_id": "OCC_047",
+      "fault_type": "FAULT_LEAK",
+      "conditions": {
+        "severity": 1,
+        "mechanism_not": [
+          "地质灾害",
+          "滑坡",
+          "冲刷"
+        ]
+      },
+      "rejection_reason": "非地质灾害导致的轻微泄漏不需要水工保护工程师",
+      "suggested_alternative": "OCC_002（阴保工）+ OCC_001（管道保护工）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于水工保护工程师专业定位",
+      "occ_name": "水工保护工程师"
+    },
+    {
+      "occ_id": "OCC_047",
+      "fault_type": "FAULT_LEAK",
+      "conditions": {
+        "severity": 3,
+        "mechanism_in": [
+          "腐蚀穿孔",
+          "焊接缺陷"
+        ]
+      },
+      "rejection_reason": "非地质灾害导致的管道泄漏，水工保护工程师专业不匹配",
+      "suggested_alternative": "OCC_008（焊接工程师）+ OCC_013（管道完整性工程师）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于专业分工",
+      "occ_name": "水工保护工程师"
+    },
+    {
+      "occ_id": "OCC_048",
+      "fault_type": "FAULT_LEAK",
+      "conditions": {
+        "severity": 1,
+        "mechanism_in": [
+          "外腐蚀",
+          "内腐蚀",
+          "第三方破坏"
+        ]
+      },
+      "rejection_reason": "轻微管道泄漏不需要气体分析工程师，只有GSPT或疑似气体扩散时才需要",
+      "suggested_alternative": "OCC_001（管道保护工）+ OCC_002（阴保工）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于气体分析工程师岗位定位（FAULT_GSPT专属）",
+      "occ_name": "气体分析工程师"
+    },
+    {
+      "occ_id": "OCC_049",
+      "fault_type": "FAULT_LEAK",
+      "conditions": {
+        "min_severity": 4
+      },
+      "rejection_reason": "严重管道泄漏应急响应与通信工程师无关，除非SCADA通信系统故障",
+      "suggested_alternative": "OCC_033（泄漏应急工程师）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于通信工程师专业定位（FAULT_EQUIP专属SCADA通信）",
+      "occ_name": "通信工程师（光缆/SCADA通信）"
+    },
+    {
+      "occ_id": "OCC_049",
+      "fault_type": "FAULT_RUPTURE",
+      "conditions": {
+        "min_severity": 4
+      },
+      "rejection_reason": "管道破裂应急与通信工程师无关，除非需要通信保障",
+      "suggested_alternative": "OCC_029（现场应急指挥）+ OCC_033（泄漏应急工程师）",
+      "data_source_type": "B级",
+      "authoritative_source_note": "基于通信工程师职责定位",
+      "occ_name": "通信工程师（光缆/SCADA通信）"
+    }
+  ],
+  "data_status": {
+    "overall": "大幅扩充，待持续验证",
+    "authoritative_sources": [
+      "GB 32167-2015 油气输送管道完整性管理规范（§7 风险评价 + §9 风险消减失效机制管理 + 第6章高后果区 + 第9章应急响应）",
+      "职业分类大典 6-16-02 系列（各岗位专业分工依据）",
+      "人社部职业资格体系（各岗位证书要求）"
+    ],
+    "data_source_type": "B级为主（基于GB 32167-2015和职业大典的工程判断），非真实事故案例溯源",
+    "coverage": "当前 76 条，覆盖 45 个职业",
+    "unverified_content": [
+      "所有反例为基于GB 32167-2015和职业大典工程判断构造，待真实派工失误案例验证和补充",
+      "rejection_reason中的描述为典型场景推断，非具体事故记录"
+    ],
+    "gaps_remaining": [
+      "缺少真实派工失误案例（建议从国家管网集团内部事故报告库补充）",
+      "缺少多职业组合派工的反例场景",
+      "缺少班组容量超负荷场景的反例"
+    ],
+    "citation_audit": {
+      "date": "2026-10-24",
+      "audit_type": "external verification against published standard texts",
+      "audit_report": "KB标准核验报告_L1.md（作者工作区）",
+      "verified_true": [
+        "GB 32167-2015 §6/§8/§7+§9",
+        "人社厅发〔2022〕26号",
+        "安监总管三〔2017〕138号",
+        "GB 50251-2015",
+        "API 1104/1169/579/610/617/618",
+        "ISO 9712/15156",
+        "职业大典 6-16-02-11/12"
+      ],
+      "corrected": {
+        "E1": "附录A.X→正文§7/§9",
+        "E2": "5.1.1/5.1.2→6.1.1/6.1.2",
+        "E3": "GB/T 39217-2020→SY/T 6069-2020",
+        "E4": "SY/T 10045-2016→SY/T 7037-2016",
+        "E5": "Q/SY 1234-2009删除",
+        "E6": "API 612→API 610",
+        "E7": "GB/T 19624名称修正",
+        "E8": "6.3.4条→§9.3",
+        "W1": "MBA智库删除",
+        "W2": "泛泛应急管理部引用删除",
+        "W3": "公开报道降级"
+      }
+    }
+  },
+  "last_updated": "2026-08-28",
+  "last_authoritative_review": "2026-08-28"
+}

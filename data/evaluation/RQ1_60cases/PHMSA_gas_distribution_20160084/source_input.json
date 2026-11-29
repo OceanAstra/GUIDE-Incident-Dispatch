@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_015",
+  "phmsa_original": {
+    "dataset": "gas_distribution",
+    "report_number": "20160084",
+    "operator_name": "SOUTHERN CALIFORNIA GAS CO",
+    "location_state": "CA",
+    "local_datetime": "8/10/2016 15:15",
+    "accident_cause": "OTHER OUTSIDE FORCE DAMAGE",
+    "unintentional_release": "0",
+    "fatalities": 0,
+    "hospitalized": 0
+  },
+  "type": "FAULT_LEAK",
+  "severity": 1,
+  "mechanism": "其他",
+  "description": "'ON AUGUST 10, 2016 AT 15:15, VISALIA POLICE DEPARTMENT REPORTED A HOUSE FIRE AT 1041 W CAMBRIDGE AVE IN VISALIA.  CREW RESPONDED AND WAS INFORMED BY THE VISALIA FIRE DEPARTMENT THAT THEY HAD ALREADY SHUT OFF THE GAS AT THE STOPCOCK.  THE METER SUFFERED DAMAGE FROM THE FIRE AND WAS MELTED.  IT IS UNKNOWN TO SOCALGAS AS TO WHEN THE FIRE STARTED OR WHEN THE FIRE WAS CONTROLLED BY THE FIRE DEPARTMENT.  NO INJURIES RESULTED FROM THIS INCIDENT.  INVESTIGATION INTO THE INCIDENT SHOWED THAT THE CAUSE OF THE FIRE I",
+  "commodity": "NATURAL GAS"
+}

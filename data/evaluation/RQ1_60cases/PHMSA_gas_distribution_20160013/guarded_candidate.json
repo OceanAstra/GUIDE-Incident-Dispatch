@@ -1,0 +1,20 @@
+{
+  "primary": "OCC_033",
+  "support": [
+    "OCC_008",
+    "OCC_006",
+    "OCC_037"
+  ],
+  "crew": "CREW_EMERGENCY",
+  "engineer": "",
+  "escalation": "REQUIRED",
+  "actions": [
+    "OCC_033（泄漏应急工程师）主导现场泄漏评估与应急处置指挥",
+    "OCC_006（管道泄漏监测工）配合进行泄漏点精确定位与持续监测",
+    "OCC_008（焊接工程师）待确认已降压/停输且具备安全作业条件后介入，评估焊接缺陷并制定返修方案",
+    "先由OCC_001评估不停输封堵或降压方案，避免带压焊接风险",
+    "确认安全条件后由CREW_CONSTRUCTION班组执行开挖与缺陷修复",
+    "修复焊缝完成后按RULE_HYDROTEST_MANDATORY要求执行试压验证"
+  ],
+  "confidence": 0.78
+}

@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_001",
+  "phmsa_original": {
+    "dataset": "gas_distribution",
+    "report_number": "20190089",
+    "operator_name": "SOUTHERN CALIFORNIA GAS CO",
+    "location_state": "CA",
+    "local_datetime": "7/15/2019 10:58",
+    "accident_cause": "EXCAVATION DAMAGE",
+    "unintentional_release": "9.47",
+    "fatalities": 1,
+    "hospitalized": 0
+  },
+  "type": "FAULT_HIT",
+  "severity": 5,
+  "mechanism": "第三方破坏",
+  "description": "'AT APPROXIMATELY 10:58 AM ON JULY 15TH, 2019, MURRIETA POLICE & FIRE NOTIFIED SOCALGAS OF A THIRD-PARTY DAMAGE AT 23562 WOODEN HORSE TRAIL, MURRIETA.  SOCALGAS CREW RESPONDED AND WAS INFORMED BY FIRE DEPARTMENT PERSONNEL ON-SCENE THAT A THIRD-PARTY CONTRACTOR DAMAGED A GAS SERVICE LINE CAUSING A RELEASE OF GAS.  CREW INITIATED WORK TO CONTROL THE GAS.  DURING THE PROCESS OF GETTING THE GAS UNDER CONTROL, AN EXPLOSION OCCURRED RESULTING IN 1 COMPANY EMPLOYEE FATALITY AND MULTIPLE INJURIES.  ONE OF THE INDIV",
+  "commodity": "NATURAL GAS"
+}

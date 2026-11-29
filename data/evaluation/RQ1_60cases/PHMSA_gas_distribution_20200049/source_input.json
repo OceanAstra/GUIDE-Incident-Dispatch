@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_005",
+  "phmsa_original": {
+    "dataset": "gas_distribution",
+    "report_number": "20200049",
+    "operator_name": "NORTHERN INDIANA PUBLIC SERVICE CO",
+    "location_state": "IN",
+    "local_datetime": "5/13/2020 13:30",
+    "accident_cause": "INCORRECT OPERATION",
+    "unintentional_release": "9983.75",
+    "fatalities": 0,
+    "hospitalized": 0
+  },
+  "type": "FAULT_GSPT",
+  "severity": 3,
+  "mechanism": "误操作",
+  "description": "'WHILE STOPPING THE DEAD END OF A PIPELINE FOR SCHEDULED WORK, TDW SHORTSTOPP II PLUGGING SYSTEM FAILED, CAUSING A RELEASE OF GAS. THERE WERE NO INJURIES, FATALITIES, OR PROPERTY DAMAGE AS A RESULT OF THE RELEASE OF GAS. THE FIRE DEPARTMENT EVACUATED APPROXIMATELY 900 RESIDENTS ON A VOLUNTARY BASIS. I WILL BE PROVIDING UPDATES EVERY 30 DAYS.     6/12/2020 UPDATE:  AT THIS TIME, THE INVESTIGATION INTO THIS INCIDENT IS STILL ONGOING. I WILL PROVIDE AN UPDATE IN 30 DAYS OR ONCE ALL THE FACTS ARE KNOWN, WHICHEV",
+  "commodity": "NATURAL GAS"
+}

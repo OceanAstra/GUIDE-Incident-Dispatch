@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_004",
+  "phmsa_original": {
+    "dataset": "gas_distribution",
+    "report_number": "20260024",
+    "operator_name": "'WEST TEXAS GAS UTILITY, LLC.'",
+    "location_state": "TX",
+    "local_datetime": "12/29/2025 5:40",
+    "accident_cause": "EQUIPMENT FAILURE",
+    "unintentional_release": "5374",
+    "fatalities": 0,
+    "hospitalized": 0
+  },
+  "type": "FAULT_EQUIP",
+  "severity": 3,
+  "mechanism": "设备故障",
+  "description": "'DECEMBER 28, 2025 - CIG REGULATION FAILURE OVER PRESSURIZED THE SYSTEM. DETERMINED THROUGH INVESTIGATION ON DECEMBER 29, 2025. VERIFIED THROUGH SCADA.    DECEMBER 29, 2025 - TECHNICIAN, BRENT REHKOPF, RECEIVED PHONE CALL REGARDING RELIEF RELEASING GAS ON THE NORTH RESIDUE.    DECEMBER 29, 2025 - TECHNICIAN ARRIVED ON-SITE TO INVESTIGATE.    DECEMBER 29, 2025 - TECHNICIAN, BRENT, DETERMINED THAT THE CIG 3 WORKER/MONITOR WAS IN FAILURE AND ISOLATED THE INLET VALVE AND ENSURED SYSTEM WENT BACK TO CORRECT OPER",
+  "commodity": "NATURAL GAS"
+}

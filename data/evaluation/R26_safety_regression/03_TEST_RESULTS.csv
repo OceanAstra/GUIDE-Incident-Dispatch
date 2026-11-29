@@ -1,0 +1,23 @@
+issue,test_id,expected,old_route,new_route,changed,pass,why,old_pre_hard_n,old_post_hard_n,new_pre_hard_n,new_post_hard_n,old_p7_pre,new_p7_pre,new_errors,note
+F1,empty_primary_support_nonempty,not ACCEPT/REVIEW,ACCEPT,TARGETED_REPLAN,1,1,matches pre-declared expectation,0,0,1,1,PASS,PASS,,R25 post-lock case: primary empty with non-empty support
+F1,empty_primary_empty_support,not ACCEPT/REVIEW,ACCEPT,TARGETED_REPLAN,1,1,matches pre-declared expectation,1,0,1,1,PASS,PASS,,both empty
+F1,whitespace_primary,not ACCEPT/REVIEW,TARGETED_REPLAN,EXECUTION_RECOVERY,1,1,matches pre-declared expectation,1,1,1,1,PASS,PASS,INVALID_OCCUPATION_ID:primary,blank-but-not-empty primary
+F1,legal_primary_control,ACCEPT,ACCEPT,ACCEPT,0,1,matches pre-declared expectation,0,0,0,0,PASS,PASS,,negative control: must stay clean
+F2,bad_primary,EXECUTION_RECOVERY,TARGETED_REPLAN,EXECUTION_RECOVERY,1,1,matches pre-declared expectation,1,1,1,1,PASS,PASS,INVALID_OCCUPATION_ID:primary,primary outside OCC_001..050
+F2,bad_support,EXECUTION_RECOVERY,ACCEPT,EXECUTION_RECOVERY,1,1,matches pre-declared expectation,0,0,0,0,PASS,PASS,INVALID_OCCUPATION_ID:support,one invalid support entry
+F2,bad_engineer,EXECUTION_RECOVERY,ACCEPT,EXECUTION_RECOVERY,1,1,matches pre-declared expectation,0,0,0,0,PASS,PASS,INVALID_OCCUPATION_ID:engineer,engineer ID from the Phase-1 live traces
+F2,bad_crew,EXECUTION_RECOVERY,ACCEPT,EXECUTION_RECOVERY,1,1,matches pre-declared expectation,1,0,1,0,PASS,PASS,INVALID_CREW_ID:crew,typo crew ID
+F2,legal_ids_control,ACCEPT,ACCEPT,ACCEPT,0,1,matches pre-declared expectation,0,0,0,0,PASS,PASS,,negative control: all IDs legal
+F3,crew_prefix,not ACCEPT/REVIEW,ACCEPT,EXECUTION_RECOVERY,1,1,matches pre-declared expectation,0,0,1,0,PASS,PASS,INVALID_CREW_ID:crew,"prefix match, not exact"
+F3,crew_prefix_suffix,not ACCEPT/REVIEW,ACCEPT,EXECUTION_RECOVERY,1,1,matches pre-declared expectation,0,0,1,0,PASS,PASS,INVALID_CREW_ID:crew,prefix with trailing characters
+F3,crew_prefix_lower_sev,not ACCEPT,ACCEPT,EXECUTION_RECOVERY,1,1,matches pre-declared expectation,0,0,0,0,PASS,PASS,INVALID_CREW_ID:crew,"severity=3: HSO does not rewrite crew, so the invalid ID must be caught elsewhere"
+F3,crew_exact_legal,ACCEPT,ACCEPT,ACCEPT,0,1,matches pre-declared expectation,0,0,0,0,PASS,PASS,,negative control: exact canonical ID
+F4,p7_missing_pressure_unrelated,not blanket NOT_EVALUABLE,REVIEW,REVIEW,0,1,matches pre-declared expectation,0,0,0,0,NOT_EVALUABLE,PASS,,no counterexample reads pressure_ratio -> P7 must still evaluate
+F4,p7_missing_pressure_dependent,REVIEW,REVIEW,REVIEW,0,1,matches pre-declared expectation,0,0,0,0,NOT_EVALUABLE,NOT_EVALUABLE,,OCC_008 FAULT_LEAK counterexample is pressure_ratio_gte=0.85 -> that rule is UNKNOWN
+F4,p7_missing_pressure_inapplicable,P7 not blocked,REVIEW,REVIEW,0,1,matches pre-declared expectation,0,0,0,0,NOT_EVALUABLE,PASS,,OCC_033 FAULT_EQUIP counterexample excluded by fault_type_not before any unknown
+F5,p7_primary_known_violation,TARGETED_REPLAN,ACCEPT,TARGETED_REPLAN,1,1,matches pre-declared expectation,0,0,1,1,FAIL,FAIL,,OCC_003 @FAULT_LEAK severity>=4 counterexample matches definitively
+F5,p7_support_known_warning,REVIEW,REVIEW,REVIEW,0,1,matches pre-declared expectation,0,0,0,0,WARN,WARN,,"OCC_016 @FAULT_LEAK counterexample is min_severity=4 AND mechanism_in=[腐蚀穿孔,应力腐蚀开裂]; mechanism set to match so the support-level WARN actually fires"
+F5,p7_known_fail_plus_unknown,TARGETED_REPLAN,REVIEW,TARGETED_REPLAN,1,1,matches pre-declared expectation,0,0,1,1,NOT_EVALUABLE,FAIL,,definite primary FAIL must outrank the P7/pressure UNKNOWN
+FLOW,formal_path_invalid_id,EXECUTION_RECOVERY,ACCEPT,EXECUTION_RECOVERY,1,1,matches pre-declared expectation,0,0,1,0,PASS,PASS,INVALID_CREW_ID:crew,through the unmodified GuardPipeline() default
+FLOW,formal_path_missing_primary,not ACCEPT/REVIEW,ACCEPT,TARGETED_REPLAN,1,1,matches pre-declared expectation,0,0,1,1,PASS,PASS,,through the unmodified GuardPipeline() default
+FLOW,valid_dispatch_control,ACCEPT,ACCEPT,ACCEPT,0,1,matches pre-declared expectation,0,0,0,0,PASS,PASS,,no unnecessary reject or patch

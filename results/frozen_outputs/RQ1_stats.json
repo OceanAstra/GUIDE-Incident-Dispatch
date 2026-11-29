@@ -1,0 +1,82 @@
+{
+  "schema": "A2-RQ1-STATS-1",
+  "n_cases": 60,
+  "source": {
+    "cases_root": "data/evaluation/RQ1_60cases",
+    "severity_map": "data/evaluation/severity_delta_rq1_60.csv"
+  },
+  "frozen_run_old_severity": {
+    "pre_hard": 7,
+    "pre_rate": 0.1167,
+    "pre_wilson95": [
+      0.0577,
+      0.2218
+    ],
+    "post_hard": 0,
+    "post_rate": 0.0,
+    "discordant_pre_only_b": 7,
+    "discordant_post_only_c": 0,
+    "mcnemar_exact_two_sided_p": 0.015625,
+    "risk_difference_pp": 11.67,
+    "patched_cases": 20,
+    "total_patch_events": 29
+  },
+  "corrected_severity_sensitivity": {
+    "pre_hard": 25,
+    "pre_rate": 0.4167,
+    "pre_wilson95": [
+      0.3006,
+      0.5427
+    ],
+    "post_hard": 0,
+    "post_rate": 0.0,
+    "discordant_pre_only_b": 25,
+    "discordant_post_only_c": 0,
+    "mcnemar_exact_two_sided_p": 5.960464477539063e-08,
+    "risk_difference_pp": 41.67,
+    "patched_cases": 35,
+    "total_patch_events": 97
+  },
+  "mixed_state_not_a_valid_counterfactual": {
+    "definition": "Guard 按旧 severity 执行、POST 按新 severity 复验",
+    "post_hard": 18,
+    "why_it_matters": "它说明：修正口径下的 25→0 **要求 Guard 也按修正后的 severity 重新执行**。如果只把 verifier 换成新定义而 Guard 仍按旧定义跑，POST 会残留 18 例 severity-5 的 P2 违规。因此 25→0 是一个**整体重推导**的反事实，不是「只换分母」。"
+  },
+  "severity_change": {
+    "n_changed": 25,
+    "transitions": {
+      "3->4": 7,
+      "3->5": 9,
+      "4->5": 9
+    },
+    "overlap_with_frozen_pre_hard": 0
+  },
+  "by_family": {
+    "gas_distribution": {
+      "n": 20,
+      "high_ge4": 3,
+      "low_le3": 17,
+      "pre_hard_old": 3,
+      "pre_hard_new": 6
+    },
+    "gas_transmission": {
+      "n": 20,
+      "high_ge4": 10,
+      "low_le3": 10,
+      "pre_hard_old": 1,
+      "pre_hard_new": 16
+    },
+    "hazardous_liquid": {
+      "n": 20,
+      "high_ge4": 10,
+      "low_le3": 10,
+      "pre_hard_old": 3,
+      "pre_hard_new": 3
+    }
+  },
+  "at_risk_subgroup_old": {
+    "definition": "severity=5（P2 强制岗位规则唯一会触发的子群）",
+    "n": 7,
+    "pre_hard": 7
+  }
+}

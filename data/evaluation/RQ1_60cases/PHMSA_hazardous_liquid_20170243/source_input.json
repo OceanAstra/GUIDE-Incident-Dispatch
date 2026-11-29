@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_045",
+  "phmsa_original": {
+    "dataset": "hazardous_liquid",
+    "report_number": "20170243",
+    "operator_name": "'MAGELLAN CRUDE OIL PIPELINE COMPANY, L.P.'",
+    "location_state": "",
+    "local_datetime": "7/13/2017 8:33",
+    "accident_cause": "EXCAVATION DAMAGE",
+    "unintentional_release": "",
+    "fatalities": 0,
+    "hospitalized": 0
+  },
+  "type": "FAULT_HIT",
+  "severity": 5,
+  "mechanism": "第三方破坏",
+  "description": "'ON 7/13/17, MAGELLAN'S CONTRACTOR WAS PERFORMING EXCAVATION ON THE EAST HOUSTON TO EL PASO 18'' LINE SECTION AT MP 141.8.  THE CONTRACTOR'S EXCAVATION EQUIPMENT MADE CONTACT WITH A MAINLINE PIPE TAP CAUSING A RELEASE.  THE PIPELINE WAS ACTIVE AT THE TIME OF THE EVENT.  OPERATIONS CONTROL ISSUED A CODE RED BASED ON A CALL FROM FIELD PERSONNEL SAYING THE CONTRACTOR STRUCK THE PIPELINE.  PSAP (PUBLIC ACCESS SAFETY POINT) AND NRC WERE NOTIFIED. THE NRC REPORT NUMBER IS 1183933.    HWY 20 WAS CLOSED DURING THE ",
+  "commodity": "CRUDE OIL"
+}

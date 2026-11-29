@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_052",
+  "phmsa_original": {
+    "dataset": "hazardous_liquid",
+    "report_number": "20220057",
+    "operator_name": "'ROSE ROCK MIDSTREAM OPERATING, LLC'",
+    "location_state": "",
+    "local_datetime": "2/10/2022 8:29",
+    "accident_cause": "EQUIPMENT FAILURE",
+    "unintentional_release": "",
+    "fatalities": 0,
+    "hospitalized": 0
+  },
+  "type": "FAULT_EQUIP",
+  "severity": 3,
+  "mechanism": "设备故障",
+  "description": "'AT 8AM ON THURSDAY, FEBRUARY 10TH, THE STATION OPERATOR ARRIVED AT THE LYONS STATION AND AS HE ENTERED THE FACILITY, HE NOTICED CRUDE OIL ON THE GROUND BY THE METER SAMPLER. THE STATION OPERATOR CALLED THE CONTROL CENTER TO SHUT DOWN THE STATION PUMPS. UPON INVESTIGATING THE SCENE, THE STATION OPERATOR WAS ABLE TO CLOSE A 1/2-INCH BALL VALVE GOING TO THE SAMPLE SOLENOID, WHICH STOPPED THE LEAK. AFTER THE LEAK WAS ISOLATED AND CONTAINED, REMEDIATION EFFORTS SOON COMMENCED WITH ALL CRUDE OIL CONTAMINATED SOI",
+  "commodity": "CRUDE OIL"
+}

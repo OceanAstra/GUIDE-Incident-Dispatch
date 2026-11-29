@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_006",
+  "phmsa_original": {
+    "dataset": "gas_distribution",
+    "report_number": "20260022",
+    "operator_name": "SPIRE MISSOURI INC. EAST",
+    "location_state": "MO",
+    "local_datetime": "3/3/2026 13:27",
+    "accident_cause": "EXCAVATION DAMAGE",
+    "unintentional_release": "44.48",
+    "fatalities": 0,
+    "hospitalized": 0
+  },
+  "type": "FAULT_HIT",
+  "severity": 3,
+  "mechanism": "第三方破坏",
+  "description": "'WHILE DIRECTIONAL BORING, A THIRD-PARTY EXCAVATOR, BLACKWELL CONTRACTING, COMPLETELY SEVERED A 2- INCH PLASTIC MAIN LOCATED AT 5 WHITE HAVEN CT. THE LOCATE TICKET HAD NOT BEEN MARKED AS COMPLETE IN THE 811 REPORTING SYSTEM, AND THE CONTRACTOR BORED WITHOUT CONFIRMING THE REQUIRED POSITIVE RESPONSE OF �MARKED� OR �CLEARED� FOR THE LOCATE REQUEST, OR SUBMITTING AN �INCORRECT LOCATE� TICKET TO THE 811 REPORTING SYSTEM. AFTER THE DAMAGE, BLACKWELL CONTRACTORS NOTIFIED LOCAL FIRST RESPONDERS, WHO PROMPTLY NOTIF",
+  "commodity": "NATURAL GAS"
+}

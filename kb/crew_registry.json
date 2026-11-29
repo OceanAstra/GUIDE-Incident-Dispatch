@@ -1,0 +1,246 @@
+{
+  "version": "v2.0",
+  "description": "班组建制知识库 - 4类班组，含人员配置、技能要求、装备清单、响应时间",
+  "data_status": {
+    "overall": "部分验证，待补充",
+    "authoritative_sources": [
+      "国家管网集团各维抢修中心（兰州/昆明/乌鲁木齐/襄阳/重庆）公开报道",
+      "GB 32167-2015 油气输送管道完整性管理规范 第13章"
+    ],
+    "verified_content": [
+      "班组人员配置结构（班长+技术员+各工种，符合行业标准10-15人）",
+      "4类班组划分（应急抢修/检测/施工/NDT）",
+      "装备清单（封堵设备、焊接设备、检测仪等）"
+    ],
+    "unverified_content": [
+      "响应时间（当前数值为系统估算，待实际数据校准）",
+      "location/response_radius_km（各班组驻点为示例，待企业实际部署核实）",
+      "availability_hours（24/7待命为国家管网标准配置，待核实）",
+      "max_concurrent_jobs（系统估算，待实际运营数据校准）"
+    ],
+    "citation_audit": {
+      "date": "2026-10-24",
+      "audit_type": "external verification against published standard texts",
+      "audit_report": "KB标准核验报告_L1.md（作者工作区）",
+      "verified_true": [
+        "GB 32167-2015 §6/§8/§7+§9",
+        "人社厅发〔2022〕26号",
+        "安监总管三〔2017〕138号",
+        "GB 50251-2015",
+        "API 1104/1169/579/610/617/618",
+        "ISO 9712/15156",
+        "职业大典 6-16-02-11/12"
+      ],
+      "corrected": {
+        "E1": "附录A.X→正文§7/§9",
+        "E2": "5.1.1/5.1.2→6.1.1/6.1.2",
+        "E3": "GB/T 39217-2020→SY/T 6069-2020",
+        "E4": "SY/T 10045-2016→SY/T 7037-2016",
+        "E5": "Q/SY 1234-2009删除",
+        "E6": "API 612→API 610",
+        "E7": "GB/T 19624名称修正",
+        "E8": "6.3.4条→§9.3",
+        "W1": "MBA智库删除",
+        "W2": "泛泛应急管理部引用删除",
+        "W3": "公开报道降级"
+      }
+    }
+  },
+  "crew_types": [
+    {
+      "id": "CREW_EMERGENCY",
+      "name": "应急抢修班组",
+      "description": "负责管道泄漏、破裂等紧急事故的应急处置，承担带压封堵、抢修焊接等高风险作业",
+      "suitable_faults": [
+        "FAULT_LEAK",
+        "FAULT_RUPTURE",
+        "FAULT_GSPT"
+      ],
+      "severity_range": [
+        4,
+        5
+      ],
+      "composition": {
+        "leader": "维抢修班长（OCC_041）",
+        "technical": "技术员（OCC_028应急响应协调员）",
+        "roles": {
+          "焊工": 2,
+          "管工": 2,
+          "电工": 1,
+          "抢修工": 2,
+          "封堵工": 2,
+          "安全员": 1
+        },
+        "crew_size": "10-15人",
+        "shift": "24/7轮班待命"
+      },
+      "skills_required": [
+        "CAP_EMERGENCY",
+        "CAP_WELDING",
+        "CAP_EXCAVATION"
+      ],
+      "equipment": [
+        "带压封堵设备（开孔机、封堵器、塞柄）",
+        "防爆焊接设备（应急焊机）",
+        "气体检测仪（可燃/有毒）",
+        "防爆工具套件",
+        "应急照明系统",
+        "个人防护装备（PPE）",
+        "指挥车/抢修工程车/平板拖车"
+      ],
+      "response_time_minutes": 30,
+      "availability": "24/7待命",
+      "location": "各省市维抢修中心（示例：西安应急基地）",
+      "response_radius_km": 200,
+      "availability_hours": "24/7 全天候",
+      "max_concurrent_jobs": 3,
+      "priority": 1,
+      "authoritative_source": "《管道公司抢修队伍暂行管理办法》：应急抢修班组配置约10人，含班长1+技术员1+焊工2+管工2+电工1+抢修工2+封堵工2+安全员1"
+    },
+    {
+      "id": "CREW_INSPECTION",
+      "name": "检测班组",
+      "description": "负责管道日常检测、腐蚀监测、涂层检测等非紧急检测任务",
+      "suitable_faults": [
+        "FAULT_LEAK",
+        "FAULT_HIT",
+        "FAULT_EQUIP"
+      ],
+      "severity_range": [
+        1,
+        3
+      ],
+      "composition": {
+        "leader": "NDT Level III检验师（OCC_011）",
+        "primary": "NDT Level II检验员（OCC_010）",
+        "support": "涂层检验员（OCC_004）、内检测工程师（OCC_012）",
+        "roles": {
+          "NDT检验员": 2,
+          "涂层检测员": 1,
+          "内检测工程师": 1
+        },
+        "crew_size": "2-4人",
+        "shift": "工作日白班为主"
+      },
+      "skills_required": [
+        "CAP_INSPECTION",
+        "CAP_CP",
+        "CAP_ANALYSIS"
+      ],
+      "equipment": [
+        "超声测厚仪（UT）",
+        "磁粉检测仪（MT）",
+        "渗透检测剂（PT）",
+        "壁厚测量仪",
+        "涂层检测仪（DCVG/PCM）",
+        "CCTV内检测爬行机器人",
+        "杂散电流检测仪"
+      ],
+      "response_time_minutes": 120,
+      "availability": "工作日白班",
+      "location": "区域检测中心（示例：西安检测中心）",
+      "response_radius_km": 150,
+      "availability_hours": "工作日 08:00-18:00",
+      "max_concurrent_jobs": 5,
+      "priority": 2,
+      "authoritative_source": "GB 32167-2015 完整性管理规范；NDT三级检验师须具备ISO 9712 Level III资质"
+    },
+    {
+      "id": "CREW_CONSTRUCTION",
+      "name": "施工作业班组",
+      "description": "负责管道维修、换管、涂层修复等计划性施工作业，不适合紧急响应",
+      "suitable_faults": [
+        "FAULT_LEAK",
+        "FAULT_RUPTURE",
+        "FAULT_HIT"
+      ],
+      "severity_range": [
+        2,
+        4
+      ],
+      "composition": {
+        "leader": "施工检验员（OCC_036）",
+        "primary": "焊接工程师（OCC_008）",
+        "support": "API 1104焊接检验员（OCC_009）、QA/QC工程师（OCC_035）",
+        "roles": {
+          "焊工": 2,
+          "管工": 2,
+          "防腐工": 2,
+          "电工": 1,
+          "挖掘机操作手": 1,
+          "质量检验员": 1
+        },
+        "crew_size": "6-10人",
+        "shift": "工作日白班"
+      },
+      "skills_required": [
+        "CAP_WELDING",
+        "CAP_EXCAVATION",
+        "CAP_HYDROTEST",
+        "CAP_COATING"
+      ],
+      "equipment": [
+        "焊接设备（焊机、焊材）",
+        "挖掘机械（小型挖掘机）",
+        "吊装设备",
+        "试压设备（高压水试压）",
+        "坡口机",
+        "测量仪器（全站仪）",
+        "防腐喷涂设备"
+      ],
+      "response_time_minutes": 180,
+      "availability": "工作日白班",
+      "location": "区域施工基地（示例：西安施工基地）",
+      "response_radius_km": 100,
+      "availability_hours": "工作日 08:00-18:00",
+      "max_concurrent_jobs": 2,
+      "priority": 3,
+      "authoritative_source": "《管道公司抢修队伍暂行管理办法》：施工班组含焊工2+管工2+防腐工2+电工1+挖掘机手1+质检员1"
+    },
+    {
+      "id": "CREW_NDT",
+      "name": "NDT无损检测班组",
+      "description": "专业从事管道焊缝和管体缺陷的无损检测，适用于精密检测任务",
+      "suitable_faults": [
+        "FAULT_LEAK",
+        "FAULT_RUPTURE",
+        "FAULT_HIT"
+      ],
+      "severity_range": [
+        1,
+        3
+      ],
+      "composition": {
+        "leader": "NDT Level III检验师（OCC_011）",
+        "primary": "NDT Level II检验员（OCC_010）",
+        "support": "焊接工程师（OCC_008）",
+        "roles": {
+          "NDT Level II": 2,
+          "NDT Level III": 1
+        },
+        "crew_size": "2-3人",
+        "shift": "按项目预约"
+      },
+      "skills_required": [
+        "CAP_INSPECTION",
+        "CAP_WELDING"
+      ],
+      "equipment": [
+        "超声检测仪（UT）",
+        "射线检测设备（RT）",
+        "磁粉检测仪（MT）",
+        "渗透检测仪（PT）",
+        "TOFD设备",
+        "相控阵超声仪（PAUT，可选）"
+      ],
+      "response_time_minutes": 240,
+      "availability": "按项目预约",
+      "location": "区域检测中心（示例：西安检测中心）",
+      "response_radius_km": 150,
+      "availability_hours": "预约制",
+      "max_concurrent_jobs": 4,
+      "priority": 3,
+      "authoritative_source": "GB 32167-2015；NDT三级检验师资质要求符合ISO 9712和ASME标准"
+    }
+  ]
+}

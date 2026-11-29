@@ -1,0 +1,8 @@
+series,metric,hard_or_noteval,total,rate,note
+prompt_text_counterfactual_before,P1_NOT_EVAL,30,30,1.0000,实测口径（RQ1/RQ2：缺 pressure_ratio → P1/P7 恒 NOT_EVALUABLE）
+prompt_text_counterfactual_after,P1_NOT_EVAL,30,30,1.0000,提示词文本注入不改变 provenance
+prompt_text_counterfactual,P4,not_measured,30,,该分支未单独执行
+B_provenance_injected,P1_NOT_EVAL,0,30,0.0000,G4 实测
+B_provenance_injected,P4,10,30,0.3333,G4 实测：post-guard 硬违规全部为 P4
+C_after_repair,P1_NOT_EVAL,0,30,0.0000,G4 实测
+C_after_repair,P4,9,30,0.3000,G4 实测：post-guard 硬违规全部为 P4

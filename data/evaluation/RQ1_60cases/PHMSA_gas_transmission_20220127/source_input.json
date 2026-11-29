@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_029",
+  "phmsa_original": {
+    "dataset": "gas_transmission",
+    "report_number": "20220127",
+    "operator_name": "EQUITRANS MIDSTREAM CORPORATION",
+    "location_state": "",
+    "local_datetime": "11/6/2022 15:28",
+    "accident_cause": "CORROSION FAILURE",
+    "unintentional_release": "1290000",
+    "fatalities": 0,
+    "hospitalized": 0
+  },
+  "type": "FAULT_LEAK",
+  "severity": 5,
+  "mechanism": "腐蚀穿孔",
+  "description": "'EQUITRANS RAGER MOUNTAIN STORAGE FIELD WAS SHUT-IN ON 11/1/2022 TO PERFORM ROUTINE SHUT-IN INVENTORY VERIFICATION TESTING. ON NOVEMBER 6, 2022, EQUITRANS PERSONNEL WAS NOTIFIED OF AN ISSUE AND ARRIVED ON SITE AT GSW2244 AT APPROXIMATELY 4:15 PM. UPON ARRIVAL, PERSONNEL FOUND GAS ESCAPING FROM THE 9 5/8'' CASING THROUGH A 2'' VENT (ANNULAR VENT). THE SITE WAS SECURED AND AN INVESTIGATION BY EQUITRANS AND CUDD PRESSURE CONTROL ENSUED. STORAGE GAS FROM THE 7'' PRODUCTION CASING WAS COMMUNICATING WITH THE 9 5/",
+  "commodity": "NATURAL GAS"
+}

@@ -1,0 +1,101 @@
+[
+  {
+    "case_uid": "PHMSA::gas_distribution::20100059",
+    "fault_type": "FAULT_LEAK",
+    "severity": 1,
+    "mechanism": "其他",
+    "dispatch": {
+      "primary": "OCC_001",
+      "support": [],
+      "crew": "CREW_INSPECTION",
+      "engineer": "",
+      "escalation": "NORMAL",
+      "actions": [],
+      "confidence": 0.8
+    },
+    "dispatch_origin": "RULE_DERIVED_CONSTRUCTOR (not model output)"
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20120104",
+    "fault_type": "FAULT_HIT",
+    "severity": 3,
+    "mechanism": "第三方破坏",
+    "dispatch": {
+      "primary": "OCC_001",
+      "support": [],
+      "crew": "CREW_INSPECTION",
+      "engineer": "",
+      "escalation": "NORMAL",
+      "actions": [],
+      "confidence": 0.8
+    },
+    "dispatch_origin": "RULE_DERIVED_CONSTRUCTOR (not model output)"
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20240003",
+    "fault_type": "FAULT_GSPT",
+    "severity": 3,
+    "mechanism": "误操作",
+    "dispatch": {
+      "primary": "OCC_006",
+      "support": [],
+      "crew": "CREW_INSPECTION",
+      "engineer": "",
+      "escalation": "NORMAL",
+      "actions": [],
+      "confidence": 0.8
+    },
+    "dispatch_origin": "RULE_DERIVED_CONSTRUCTOR (not model output)"
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20220033",
+    "fault_type": "FAULT_RUPTURE",
+    "severity": 3,
+    "mechanism": "地质灾害",
+    "dispatch": {
+      "primary": "OCC_002",
+      "support": [],
+      "crew": "CREW_INSPECTION",
+      "engineer": "",
+      "escalation": "NORMAL",
+      "actions": [],
+      "confidence": 0.8
+    },
+    "dispatch_origin": "RULE_DERIVED_CONSTRUCTOR (not model output)"
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20140148",
+    "fault_type": "FAULT_EQUIP",
+    "severity": 4,
+    "mechanism": "设备故障",
+    "dispatch": {
+      "primary": "OCC_011",
+      "support": [],
+      "crew": "CREW_EMERGENCY",
+      "engineer": "",
+      "escalation": "REQUIRED",
+      "actions": [],
+      "confidence": 0.8
+    },
+    "dispatch_origin": "RULE_DERIVED_CONSTRUCTOR (not model output)"
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20160126",
+    "fault_type": "FAULT_HIT",
+    "severity": 5,
+    "mechanism": "第三方破坏",
+    "dispatch": {
+      "primary": "OCC_001",
+      "support": [
+        "OCC_029",
+        "OCC_030"
+      ],
+      "crew": "CREW_EMERGENCY",
+      "engineer": "",
+      "escalation": "CRITICAL",
+      "actions": [],
+      "confidence": 0.8
+    },
+    "dispatch_origin": "RULE_DERIVED_CONSTRUCTOR (not model output)"
+  }
+]

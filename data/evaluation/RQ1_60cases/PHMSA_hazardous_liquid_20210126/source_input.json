@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_058",
+  "phmsa_original": {
+    "dataset": "hazardous_liquid",
+    "report_number": "20210126",
+    "operator_name": "'MAGELLAN PIPELINE COMPANY, LP'",
+    "location_state": "",
+    "local_datetime": "3/23/2021 10:00",
+    "accident_cause": "MATERIAL FAILURE OF PIPE OR WELD",
+    "unintentional_release": "",
+    "fatalities": 0,
+    "hospitalized": 0
+  },
+  "type": "FAULT_LEAK",
+  "severity": 3,
+  "mechanism": "材料/焊接缺陷",
+  "description": "'AT 10:00 ON MARCH 23, 2021, MAGELLAN OPERATIONS PERSONNEL WERE CONDUCTING A FACILITY INSPECTION WHEN PRODUCT WAS IDENTIFIED ON THE TANK 1321 3'' PUMP BACK LINE. THE LINE WAS SHUT DOWN AND CLEANUP ACTIVITIES WERE INITIATED.  THE SOURCE OF THE PRODUCT WAS DISCOVERED TO BE A SMALL CRACK IN THE FILLET WELD OF THE 3'' PUMP BACK LINE WHERE THE PIPE SUPPORT HAD FALLEN. THE PIPING WAS REPLACED AND THE PIPE SUPPORT WAS MODIFIED TO BE ADJUSTABLE AND PROPERLY SUPPORT THE LINE.'",
+  "commodity": "REFINED AND/OR PETROLEUM PRODUCT (NON-HVL) WHICH IS A LIQUID AT AMBIENT CONDITIONS"
+}

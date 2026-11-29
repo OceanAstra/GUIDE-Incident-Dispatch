@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_008",
+  "phmsa_original": {
+    "dataset": "gas_distribution",
+    "report_number": "20200035",
+    "operator_name": "WASHINGTON GAS LIGHT CO",
+    "location_state": "VA",
+    "local_datetime": "2/14/2020 18:02",
+    "accident_cause": "EXCAVATION DAMAGE",
+    "unintentional_release": "7593.9",
+    "fatalities": 0,
+    "hospitalized": 0
+  },
+  "type": "FAULT_HIT",
+  "severity": 3,
+  "mechanism": "第三方破坏",
+  "description": "'NRC 48HR UPDATE #1271349 ATLANTIC CONSTRUCTION COMPANY 516 JACK ENDERS BLVD. UNIT A BERRYVILLE, VA 22611 DIRECTIONAL DRILLING HIT A 8'' PLASTIC NATURAL GAS MAIN ON FEBRUARY 14, 2020. WASHINGTON GAS CONTRACT LOCATOR FAILED TO MARK TICKET B002801077 IN ITS ENTIRETY (56-265. 19A) THE EXCAVATOR HAD INITIATED A REMARK ON 2/12/20 A004300525 DUE TO WEATHER. THAT NOTIFICATION HAD NOT BEEN MARKED AND CLEARED THROUGH THE CALL CENTER, AND THEREFORE THE EXCAVATOR DID NOT POSSESS A VALID TICKET (56-265.17 D). PIPELINE ",
+  "commodity": "NATURAL GAS"
+}

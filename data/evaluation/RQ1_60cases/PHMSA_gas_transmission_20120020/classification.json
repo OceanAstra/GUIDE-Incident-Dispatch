@@ -1,0 +1,4 @@
+{
+  "category": "G3_REVIEW_ONLY",
+  "reason": "requires_review=True; no GuardPatch; no hard violations"
+}

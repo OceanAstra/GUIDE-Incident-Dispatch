@@ -1,0 +1,4 @@
+{
+  "status": "EMBEDDED_IN_GUARD",
+  "note": "Ontology integrity is checked inside GuardPipeline.apply() Stage 5"
+}

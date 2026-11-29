@@ -1,0 +1,1 @@
+{"action":"FINAL","final_dispatch":{"primary":"OCC_020","support":["OCC_044"],"crew":"CREW_EMERGENCY","engineer":"","escalation":"REQUIRED","actions":["现场警戒与可燃气体浓度检测","开挖暴露并确认夹具及垫片泄漏位置","评估管道更换方案与成本","上报NRC并启动报告阈值评估流程","通知受影响农户并协调施工区域隔离","准备管道更换所需材料与机具","安排NDT检测队伍对更换段进行焊缝与防腐质量验证"],"confidence":0.78}}

@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_010",
+  "phmsa_original": {
+    "dataset": "gas_distribution",
+    "report_number": "20150077",
+    "operator_name": "BAY CITY MUNICIPAL GAS SYSTEM",
+    "location_state": "TX",
+    "local_datetime": "7/25/2015 15:05",
+    "accident_cause": "EXCAVATION DAMAGE",
+    "unintentional_release": "0.1",
+    "fatalities": 0,
+    "hospitalized": 0
+  },
+  "type": "FAULT_HIT",
+  "severity": 3,
+  "mechanism": "第三方破坏",
+  "description": "'LAWN SPRINKLER SYSTEM BEING INSTALLED AT PRIVATE RESIDENCE. LOCATE REQUESTS WERE RECEIVED, KNOWN LINES WERE MARKED. INSTALLER USING WALK-BEHIND TRENCH HIT AND CUT AN UNKNOWN SERVICE LINE AT APPROXIMATELY 11 INCHES OF DEPTH. INSTALLER EVACUATED PERSONNEL AND TRENCHER LATER IGNITED ESCAPING GAS, DESTROYING TRENCHER. NO OTHER PROPERTY DAMAGES, NO INJURIES. LINE WAS SQUEEZED OFF BY GAS COMPANY PERSONNEL AND LATER REPAIRED TO RESTORE SERVICE TO RESIDENCE.'",
+  "commodity": "NATURAL GAS"
+}

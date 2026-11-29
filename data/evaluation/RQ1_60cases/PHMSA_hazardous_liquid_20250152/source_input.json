@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_048",
+  "phmsa_original": {
+    "dataset": "hazardous_liquid",
+    "report_number": "20250152",
+    "operator_name": "CAPTUREPOINT LLC",
+    "location_state": "",
+    "local_datetime": "5/21/2025 19:58",
+    "accident_cause": "CORROSION FAILURE",
+    "unintentional_release": "",
+    "fatalities": 0,
+    "hospitalized": 0
+  },
+  "type": "FAULT_LEAK",
+  "severity": 4,
+  "mechanism": "腐蚀穿孔",
+  "description": "'ON MAY 21, 2025, EAGLE SKY PATROL NOTIFIED AUSTEN PITTS THAT THERE WAS AN ANOMALY ON OUR PIPELINE ROW.  HE PROCEEDED TO THE LOCATION INDICATED BY THE SKY PATROL TO CONFIRM THE LINE FAILURE.  THE AREA SUPERVISOR, JOSH BURKHART, WAS CONTACTED. AN OPERATIONAL PLAN WAS DISCUSSED TO SHUT-IN MLV6 AND MLV7 TO CONTAIN AND BLOWDOWN THE PIPELINE.  SHORTLY AFTER, MLV5 AND MLV8 WOULD BE SHUT-IN TO COMPLETE ISOLATION OF THE AREA. THE STATE BIOLOGIST WAS NOTIFIED THAT AUSTEN WOULD BE ENTERING THE BEAVER RIVER WILDLIFE M",
+  "commodity": "CO2 (CARBON DIOXIDE)"
+}

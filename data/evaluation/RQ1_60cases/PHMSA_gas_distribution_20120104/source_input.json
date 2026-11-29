@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_011",
+  "phmsa_original": {
+    "dataset": "gas_distribution",
+    "report_number": "20120104",
+    "operator_name": "AVISTA CORP",
+    "location_state": "ID",
+    "local_datetime": "11/19/2012 13:31",
+    "accident_cause": "EXCAVATION DAMAGE",
+    "unintentional_release": "411",
+    "fatalities": 0,
+    "hospitalized": 0
+  },
+  "type": "FAULT_HIT",
+  "severity": 3,
+  "mechanism": "第三方破坏",
+  "description": "'ON 11/19/2012 AT APPROXIMATELY 1331-HOURS (PACIFIC STANDARD TIME) ML ALBRIGHT & SONS CONSTRUCTION DUG INTO AND SEVERED A 4-INCH STEEL HIGH-PRESSURE NATURAL GAS PIPE WITHIN 5TH STREET, BETWEEN THE INTERSECTIONS OF BEACHEY AND DIKE BYPASS, IN LEWISTON, ID. THE MAINLINE, OWNED AND OPERATED BY AVISTA UTILITIES, WAS OPERATING AT 289 PSIG (300 PSIG - SYSTEM MAOP) AT THE TIME OF THE INCIDENT. THE EXCAVATOR DIG-IN RESULTED IN BLOWING GAS THAT IGNITED IN EXPLOSION, WHICH IS BELIEVED TO HAVE BEEN CAUSED BY AN EXCAVA",
+  "commodity": "NATURAL GAS"
+}

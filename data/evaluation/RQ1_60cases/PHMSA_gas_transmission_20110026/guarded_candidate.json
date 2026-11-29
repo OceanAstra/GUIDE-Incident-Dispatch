@@ -1,0 +1,19 @@
+{
+  "primary": "OCC_033",
+  "support": [
+    "OCC_006",
+    "OCC_029"
+  ],
+  "crew": "CREW_EMERGENCY",
+  "engineer": "",
+  "escalation": "REQUIRED",
+  "actions": [
+    "立即关闭受影响管段上下游阀门并隔离",
+    "疏散McKaig Road破裂点附近居民并设置警戒区",
+    "现场可燃气体浓度持续监测并强制通风",
+    "待压力降至安全水平后由OCC_008/OCC_009进场评估焊接修复方案",
+    "对Line 4破裂管段及相邻焊缝执行CAP_NDT无损检测",
+    "评估是否需要在修复后执行压力试验复测"
+  ],
+  "confidence": 0.82
+}

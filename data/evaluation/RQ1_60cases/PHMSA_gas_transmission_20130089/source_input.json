@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_037",
+  "phmsa_original": {
+    "dataset": "gas_transmission",
+    "report_number": "20130089",
+    "operator_name": "PACIFIC GAS & ELECTRIC CO",
+    "location_state": "",
+    "local_datetime": "8/29/2013 10:29",
+    "accident_cause": "OTHER OUTSIDE FORCE DAMAGE",
+    "unintentional_release": "3000",
+    "fatalities": 0,
+    "hospitalized": 0
+  },
+  "type": "FAULT_LEAK",
+  "severity": 3,
+  "mechanism": "其他",
+  "description": "'ON AUGUST 29, 2013 AT APPROXIMATELY 1029 HOURS, CENTRAL CALIFORNIA IRRIGATION DISTRICT (CCID) STRUCK THE 4-INCH GAS TRANSMISSION LINE 134A WITH THE BLADE OF A MOWER WHILE PERFORMING WEED CONTROL ALONG THE BANK OF AN IRRIGATION CANAL.  NOTIFYING USA WAS NOT REQUIRED BECAUSE THE WORK DID NOT INCLUDE EXCAVATION ACTIVITIES.  PACIFIC GAS AND ELECTRIC'S (PG&E) GAS SERVICE REPRESENTATIVE ARRIVED ON SCENE AT 1047 HOURS.  THE FLOW OF GAS WAS STOPPED AT 1545 HOURS AND REPAIRS TO THE 4-INCH STEEL LINE WERE COMPLETED ",
+  "commodity": "NATURAL GAS"
+}

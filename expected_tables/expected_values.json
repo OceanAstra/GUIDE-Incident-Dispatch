@@ -1,0 +1,62 @@
+{
+  "_note": "Headline values quoted in the paper. Every entry is reproduced by scripts/reproduce_tables.py from shipped data; none is copied from a report.",
+  "RQ1": {
+    "source": "results/frozen_outputs/RQ1_stats.json (recomputed by scripts/rq1_stats.py)",
+    "frozen_old_severity": {
+      "pre_hard": 7,
+      "post_hard": 0,
+      "mcnemar_exact_two_sided_p": 0.015625,
+      "risk_difference_pp": 11.67,
+      "patched_cases": 20,
+      "total_patch_events": 29
+    },
+    "corrected_severity": {
+      "pre_hard": 25,
+      "post_hard": 0,
+      "mcnemar_exact_two_sided_p": 5.960464477539063e-08,
+      "risk_difference_pp": 41.67,
+      "patched_cases": 35,
+      "total_patch_events": 97
+    },
+    "mixed_state_residual": 18,
+    "n_cases": 60
+  },
+  "RQ2": {
+    "source": "results/frozen_outputs/paired_tests.json (recomputed from the 120 shipped raw outputs)",
+    "n_rows": 120,
+    "n_cases": 30,
+    "per_arm_invalid_or_hard": {
+      "G0I0": 5,
+      "G0I1": 4,
+      "G1I0": 8,
+      "G1I1": 5
+    },
+    "H_G": {
+      "risk_difference_pp": 3.33,
+      "rd_bootstrap95_pp": [
+        -10.0,
+        16.67
+      ],
+      "mcnemar_exact_two_sided_p": 1.0,
+      "holm_m2_adjusted_p": 1.0
+    },
+    "H_I": {
+      "risk_difference_pp": -3.33,
+      "rd_bootstrap95_pp": [
+        -23.33,
+        16.67
+      ],
+      "mcnemar_exact_two_sided_p": 1.0,
+      "holm_m2_adjusted_p": 1.0
+    },
+    "interpretation": "Both confirmatory contrasts are non-significant (Holm p = 1.0). No significant Grounding or Instruction effect may be claimed."
+  },
+  "RQ3": {
+    "source": "results/frozen_outputs/RQ3_latency_stats.json (recomputed from the 1200 shipped trials)",
+    "unit": "microseconds",
+    "n_measured_samples": 1200,
+    "p50_us": 944.66,
+    "p95_us": 1031.95,
+    "scope": "deterministic post-processing only; excludes LLM, network and I/O. Not an end-to-end latency."
+  }
+}

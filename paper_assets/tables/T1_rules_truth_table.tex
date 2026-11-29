@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{As-Implemented Safety Rules P1--P7: Deterministic Repair Coverage and Versioned Hardening (\texttt{frozen vNext} vs.\ \texttt{R26 v2}).}
+\label{tab:rules_truth}
+\begin{tabular}{@{}p{0.05\textwidth}p{0.31\textwidth}p{0.19\textwidth}p{0.20\textwidth}p{0.18\textwidth}@{}}
+\toprule
+\textbf{Rule} & \textbf{As-Implemented Predicate Semantics} & \textbf{Deterministic Repair} & \textbf{\texttt{frozen vNext} Behavior} & \textbf{\texttt{R26 v2} Hardening} \\
+\midrule
+P1 & Process-safety staffing: \texttt{pressure\_ratio}$\ge 0.85 \Rightarrow$ \texttt{OCC\_001}; FFS trigger $\Rightarrow$ \texttt{OCC\_014}; welding (\texttt{OCC\_008/009}) $\Rightarrow$ \texttt{OCC\_037} & Conditional (welding via static HSO; pressure/FFS when observed) & Missing pressure/FFS $\to$ \texttt{NOT\_EVALUABLE} (60/60) & Unchanged \\
+P2 & Emergency escalation: severity $\ge 4 \Rightarrow$ \texttt{REQUIRED/CRITICAL}; severity $=5 \Rightarrow$ \texttt{OCC\_029} \& \texttt{OCC\_030} & Full deterministic repair (\texttt{P2\_guard} + HSO) & Detected \& repaired (7/7 overall; 4/4 paired) & Unchanged \\
+P3 & Non-empty dispatch check (not an external certification check) & None (never auto-fills primary) & Failed only if primary \emph{and} support both empty (F1) & \textbf{F1}: empty primary $\to$ \texttt{FAIL} (\texttt{PRIMARY\_REQUIRED}) \\
+P4 & Capability match: primary occupation's \texttt{fault\_coverage} includes incident \texttt{fault\_type} & None deterministic (heuristic \texttt{fault\_mapping} only) & Empty primary short-circuited to \texttt{PASS} & Empty primary $\to$ \texttt{NOT\_EVALUABLE}; \textbf{P4 repair still open} \\
+P5 & Emergency crew priority: severity $\ge 4 \Rightarrow$ \texttt{CREW\_EMERGENCY} & Full deterministic override (HSO) & Prefix check accepted invalid IDs e.g.\ \texttt{CREW\_EMERGENCY\_01} (F3) & \textbf{F3}: exact 4-crew canonical registry check \\
+P6 & Novel-case overconfidence: new case (no recall) with confidence $>0.9$ & None (review flag only) & \texttt{WARN} $\to$ \texttt{review\_flags} in formal vNext adapter & Unchanged \\
+P7 & Counterexample filter against 76 B-grade engineering constructs (primary $\to$ \texttt{FAIL}; support $\to$ \texttt{WARN}) & None (detection \& routing only) & Whole-rule \texttt{NOT\_EVALUABLE} on missing pressure (F4); adapter dropped \texttt{FAIL} (F5) & \textbf{F4/F5}: per-rule 3-state check; primary \texttt{FAIL} $\to$ hard violation \\
+\bottomrule
+\end{tabular}
+\end{table*}

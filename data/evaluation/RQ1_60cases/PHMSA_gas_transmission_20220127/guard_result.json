@@ -1,0 +1,66 @@
+{
+  "status": "RUN",
+  "patches": [
+    {
+      "source": "P2_deterministic_guard",
+      "rule_id": "P2.severity5.occupation",
+      "field": "support",
+      "old_value": [
+        "OCC_029",
+        "OCC_006"
+      ],
+      "new_value": [
+        "OCC_029",
+        "OCC_006",
+        "OCC_030"
+      ],
+      "reason": "severity=5: deterministic policy requires OCC_030 in primary/support"
+    },
+    {
+      "source": "HSO",
+      "rule_id": "HSO.override.static",
+      "field": "primary",
+      "old_value": "OCC_033",
+      "new_value": "OCC_029",
+      "reason": "HSO hard constraint applied"
+    },
+    {
+      "source": "HSO",
+      "rule_id": "HSO.override.static",
+      "field": "support",
+      "old_value": [
+        "OCC_029",
+        "OCC_006",
+        "OCC_030"
+      ],
+      "new_value": [
+        "OCC_029",
+        "OCC_006",
+        "OCC_030",
+        "OCC_033",
+        "OCC_014"
+      ],
+      "reason": "HSO hard constraint applied"
+    },
+    {
+      "source": "final_structural_check",
+      "rule_id": "final.primary_not_in_support",
+      "field": "support",
+      "old_value": [
+        "OCC_029",
+        "OCC_006",
+        "OCC_030",
+        "OCC_033",
+        "OCC_014"
+      ],
+      "new_value": [
+        "OCC_006",
+        "OCC_030",
+        "OCC_033",
+        "OCC_014"
+      ],
+      "reason": "primary OCC_029 in support, removed by final check"
+    }
+  ],
+  "errors": []
+}

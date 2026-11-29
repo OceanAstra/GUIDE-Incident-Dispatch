@@ -1,0 +1,1620 @@
+{
+  "version": "v3.0",
+  "description": "故障→岗位→班组映射矩阵 - 命中条件→派工方案→actions→hso_overrides→confidence_base",
+  "mapping_rules": [
+    {
+      "rule_id": "RULE_LK_5_EXT_CORR",
+      "description": "外部腐蚀穿孔泄漏-危急（severity=5）",
+      "authoritative_source": "GB 32167-2015 §9.5 腐蚀风险控制（外腐蚀）+ §7 风险评价；职业大典6-16-02-12",
+      "conditions": {
+        "fault_type": "FAULT_LEAK",
+        "severity": 5,
+        "mechanism": [
+          "外部腐蚀",
+          "腐蚀穿孔"
+        ]
+      },
+      "primary_occupation": "OCC_029",
+      "support_occupations": [
+        "OCC_028",
+        "OCC_033",
+        "OCC_030",
+        "OCC_031",
+        "OCC_041"
+      ],
+      "crew": "CREW_EMERGENCY",
+      "engineer": "OCC_013",
+      "actions": [
+        "启动应急预案",
+        "压力隔离",
+        "泄漏点精确定位",
+        "封堵准备",
+        "人员疏散评估"
+      ],
+      "hso_overrides": [
+        "现场应急指挥(OCC_029)必须到场",
+        "HSE工程师(OCC_030)必须到场"
+      ],
+      "confidence_base": 0.95,
+      "typical_time_minutes": "估算值30min（待实测数据）"
+    },
+    {
+      "rule_id": "RULE_LK_4_EXT_CORR",
+      "description": "外部腐蚀穿孔泄漏-严重（severity=4）",
+      "authoritative_source": "GB 32167-2015 §9.5 腐蚀风险控制（外腐蚀）+ §7 风险评价",
+      "conditions": {
+        "fault_type": "FAULT_LEAK",
+        "severity": 4,
+        "mechanism": [
+          "外部腐蚀",
+          "腐蚀穿孔"
+        ]
+      },
+      "primary_occupation": "OCC_033",
+      "support_occupations": [
+        "OCC_028",
+        "OCC_030",
+        "OCC_041",
+        "OCC_024"
+      ],
+      "crew": "CREW_EMERGENCY",
+      "engineer": "OCC_013",
+      "actions": [
+        "SCADA压力分析",
+        "阴极保护检测",
+        "泄漏点定位",
+        "封堵评估"
+      ],
+      "hso_overrides": [
+        "泄漏应急工程师(OCC_033)必须主导",
+        "HSE工程师(OCC_030)建议到场"
+      ],
+      "confidence_base": 0.85,
+      "typical_time_minutes": "估算值30min"
+    },
+    {
+      "rule_id": "RULE_LK_3_EXT_CORR",
+      "description": "外部腐蚀泄漏-较重（severity=3，计划性维修）",
+      "authoritative_source": "GB 32167-2015 §9.5 腐蚀风险控制（外腐蚀）+ §7 风险评价",
+      "conditions": {
+        "fault_type": "FAULT_LEAK",
+        "severity": 3,
+        "mechanism": [
+          "外部腐蚀"
+        ]
+      },
+      "primary_occupation": "OCC_002",
+      "support_occupations": [
+        "OCC_001",
+        "OCC_003",
+        "OCC_004"
+      ],
+      "crew": "CREW_CONSTRUCTION",
+      "engineer": "OCC_024",
+      "actions": [
+        "阴极保护系统检测",
+        "防腐层状况评估（DCVG/PCM）",
+        "制定修复计划"
+      ],
+      "hso_overrides": [
+        "阴极保护工程师(OCC_024)参与评估"
+      ],
+      "confidence_base": 0.75,
+      "typical_time_minutes": "估算值120min"
+    },
+    {
+      "rule_id": "RULE_LK_4_INT_CORR",
+      "description": "内腐蚀泄漏-严重（severity=4）",
+      "authoritative_source": "GB 32167-2015 §8.2 内检测 + §9.5 腐蚀风险控制（内腐蚀）；API 1169",
+      "conditions": {
+        "fault_type": "FAULT_LEAK",
+        "severity": 4,
+        "mechanism": [
+          "内腐蚀",
+          "微生物腐蚀",
+          "水腐蚀"
+        ]
+      },
+      "primary_occupation": "OCC_033",
+      "support_occupations": [
+        "OCC_012",
+        "OCC_013",
+        "OCC_030"
+      ],
+      "crew": "CREW_EMERGENCY",
+      "engineer": "OCC_013",
+      "actions": [
+        "内腐蚀分析",
+        "清管器数据分析",
+        "腐蚀速率评估",
+        "封堵准备"
+      ],
+      "hso_overrides": [
+        "内检测工程师(OCC_012)参与",
+        "管道完整性工程师(OCC_013)参与"
+      ],
+      "confidence_base": 0.8,
+      "typical_time_minutes": "估算值60min"
+    },
+    {
+      "rule_id": "RULE_LK_2_INT_CORR",
+      "description": "内腐蚀泄漏-一般/轻微（severity=1-2）安排内检测",
+      "authoritative_source": "GB 32167-2015 §8.2 内检测 + §9.5 腐蚀风险控制（内腐蚀）；GB 32167-2015 第8章完整性评价",
+      "conditions": {
+        "fault_type": "FAULT_LEAK",
+        "severity": [
+          1,
+          2
+        ],
+        "mechanism": [
+          "内腐蚀",
+          "微生物腐蚀"
+        ]
+      },
+      "primary_occupation": "OCC_012",
+      "support_occupations": [
+        "OCC_001",
+        "OCC_002",
+        "OCC_004"
+      ],
+      "crew": "CREW_INSPECTION",
+      "engineer": "OCC_013",
+      "actions": [
+        "内检测工具选型（智能球/漏磁/超声）",
+        "检测窗口安排",
+        "腐蚀数据分析",
+        "剩余强度评估"
+      ],
+      "hso_overrides": [],
+      "confidence_base": 0.7,
+      "typical_time_minutes": "估算值240min（需预约内检测）"
+    },
+    {
+      "rule_id": "RULE_LK_4_SCC",
+      "description": "应力腐蚀开裂(SCC)泄漏-严重（severity=4）",
+      "authoritative_source": "GB 32167-2015 §7 风险评价（应力腐蚀开裂/氢致损伤）；ISO 15156材料认证",
+      "conditions": {
+        "fault_type": "FAULT_LEAK",
+        "severity": 4,
+        "mechanism": [
+          "应力腐蚀开裂",
+          "氢致开裂",
+          "SCC"
+        ]
+      },
+      "primary_occupation": "OCC_033",
+      "support_occupations": [
+        "OCC_013",
+        "OCC_014",
+        "OCC_030",
+        "OCC_008"
+      ],
+      "crew": "CREW_EMERGENCY",
+      "engineer": "OCC_014",
+      "actions": [
+        "SCC失效分析",
+        "应力评价",
+        "环境因素评估（pH/温度）",
+        "应急封堵"
+      ],
+      "hso_overrides": [
+        "应力分析工程师(OCC_014)必须参与",
+        "焊接工程师(OCC_008)参与评估"
+      ],
+      "confidence_base": 0.8,
+      "typical_time_minutes": "估算值60min"
+    },
+    {
+      "rule_id": "RULE_LK_3_SCC",
+      "description": "应力腐蚀开裂(SCC)-较重（severity=3）",
+      "authoritative_source": "GB 32167-2015 §7 风险评价（SCC）；ISO 15156",
+      "conditions": {
+        "fault_type": "FAULT_LEAK",
+        "severity": 3,
+        "mechanism": [
+          "应力腐蚀开裂",
+          "氢致开裂"
+        ]
+      },
+      "primary_occupation": "OCC_014",
+      "support_occupations": [
+        "OCC_013",
+        "OCC_015"
+      ],
+      "crew": "CREW_CONSTRUCTION",
+      "engineer": "OCC_014",
+      "actions": [
+        "SCC裂纹深度检测",
+        "应力分析",
+        "FFS评估",
+        "修复方案制定"
+      ],
+      "hso_overrides": [
+        "应力分析工程师(OCC_014)主导"
+      ],
+      "confidence_base": 0.75,
+      "typical_time_minutes": "估算值180min"
+    },
+    {
+      "rule_id": "RULE_RUPTURE_5_TPD",
+      "description": "第三方破坏导致管道破裂-危急（severity=5）",
+      "authoritative_source": "GB 32167-2015 §9.3 第三方损坏风险控制",
+      "conditions": {
+        "fault_type": "FAULT_RUPTURE",
+        "severity": 5,
+        "mechanism": [
+          "外力撞击",
+          "第三方破坏",
+          "挖掘破坏",
+          "重车碾压"
+        ]
+      },
+      "primary_occupation": "OCC_029",
+      "support_occupations": [
+        "OCC_028",
+        "OCC_033",
+        "OCC_030",
+        "OCC_031",
+        "OCC_041",
+        "OCC_008"
+      ],
+      "crew": "CREW_EMERGENCY",
+      "engineer": "OCC_013",
+      "actions": [
+        "启动应急预案",
+        "压力隔离",
+        "人员疏散",
+        "封堵",
+        "消防联动",
+        "通知政府"
+      ],
+      "hso_overrides": [
+        "现场应急指挥(OCC_029)必须到场",
+        "应急响应协调员(OCC_028)必须到场",
+        "HSE工程师(OCC_030)必须到场"
+      ],
+      "confidence_base": 0.95,
+      "typical_time_minutes": "估算值15min"
+    },
+    {
+      "rule_id": "RULE_RUPTURE_4_TPD",
+      "description": "第三方破坏导致管道破裂-严重（severity=4）",
+      "authoritative_source": "GB 32167-2015 §9.3 第三方损坏风险控制",
+      "conditions": {
+        "fault_type": "FAULT_RUPTURE",
+        "severity": 4,
+        "mechanism": [
+          "外力撞击",
+          "第三方破坏",
+          "挖掘破坏",
+          "重车碾压"
+        ]
+      },
+      "primary_occupation": "OCC_029",
+      "support_occupations": [
+        "OCC_028",
+        "OCC_033",
+        "OCC_036",
+        "OCC_008"
+      ],
+      "crew": "CREW_EMERGENCY",
+      "engineer": "OCC_013",
+      "actions": [
+        "启动应急预案",
+        "警戒设立",
+        "封堵",
+        "焊接准备",
+        "现场取证"
+      ],
+      "hso_overrides": [
+        "现场应急指挥(OCC_029)必须到场",
+        "施工检验员(OCC_036)参与"
+      ],
+      "confidence_base": 0.9,
+      "typical_time_minutes": "估算值20min"
+    },
+    {
+      "rule_id": "RULE_HIT_3_EXCAV",
+      "description": "挖掘破坏涂层-较重（severity=3）",
+      "authoritative_source": "GB 32167-2015 §9.3 第三方损坏风险控制",
+      "conditions": {
+        "fault_type": "FAULT_HIT",
+        "severity": 3,
+        "mechanism": [
+          "挖掘破坏",
+          "机械刮伤"
+        ]
+      },
+      "primary_occupation": "OCC_003",
+      "support_occupations": [
+        "OCC_010",
+        "OCC_036",
+        "OCC_001"
+      ],
+      "crew": "CREW_CONSTRUCTION",
+      "engineer": "OCC_024",
+      "actions": [
+        "涂层损伤评估（DCVG）",
+        "壁厚测量（UT）",
+        "防腐层修复",
+        "开挖验证"
+      ],
+      "hso_overrides": [
+        "涂层防腐工(OCC_003)主导"
+      ],
+      "confidence_base": 0.7,
+      "typical_time_minutes": "估算值180min"
+    },
+    {
+      "rule_id": "RULE_HIT_2_EXCAV",
+      "description": "挖掘破坏涂层-一般（severity=2）计划修复",
+      "authoritative_source": "GB 32167-2015 §9.3 第三方损坏风险控制",
+      "conditions": {
+        "fault_type": "FAULT_HIT",
+        "severity": 2,
+        "mechanism": [
+          "挖掘破坏",
+          "机械刮伤",
+          "重车碾压"
+        ]
+      },
+      "primary_occupation": "OCC_001",
+      "support_occupations": [
+        "OCC_004",
+        "OCC_003"
+      ],
+      "crew": "CREW_CONSTRUCTION",
+      "engineer": "OCC_024",
+      "actions": [
+        "涂层破损记录",
+        "壁厚初测",
+        "安排防腐层修复计划"
+      ],
+      "hso_overrides": [],
+      "confidence_base": 0.65,
+      "typical_time_minutes": "估算值90min"
+    },
+    {
+      "rule_id": "RULE_HIT_4_SABOTAGE",
+      "description": "打孔盗油（故意破坏）导致泄漏-严重",
+      "authoritative_source": "GB 32167-2015 §9.3 第三方损坏风险控制（故意破坏）",
+      "conditions": {
+        "fault_type": "FAULT_LEAK",
+        "severity": 4,
+        "mechanism": [
+          "故意破坏",
+          "打孔盗油",
+          "第三方蓄意破坏"
+        ]
+      },
+      "primary_occupation": "OCC_033",
+      "support_occupations": [
+        "OCC_029",
+        "OCC_028",
+        "OCC_041",
+        "OCC_042"
+      ],
+      "crew": "CREW_EMERGENCY",
+      "engineer": "OCC_013",
+      "actions": [
+        "启动应急预案",
+        "压力隔离",
+        "封堵",
+        "现场警戒",
+        "通知公安"
+      ],
+      "hso_overrides": [
+        "现场应急指挥(OCC_029)必须到场",
+        "HSE工程师(OCC_030)到场",
+        "抢修焊工(OCC_042)参与"
+      ],
+      "confidence_base": 0.9,
+      "typical_time_minutes": "估算值30min"
+    },
+    {
+      "rule_id": "RULE_RUPTURE_5_GEO",
+      "description": "地质灾害（滑坡/塌陷/地震）导致管道破裂-危急",
+      "authoritative_source": "GB 32167-2015 §9.4 自然与地质灾害风险控制",
+      "conditions": {
+        "fault_type": "FAULT_RUPTURE",
+        "severity": 5,
+        "mechanism": [
+          "地质灾害",
+          "滑坡",
+          "塌陷",
+          "地震",
+          "冲刷",
+          "泥石流"
+        ]
+      },
+      "primary_occupation": "OCC_029",
+      "support_occupations": [
+        "OCC_028",
+        "OCC_033",
+        "OCC_030",
+        "OCC_031",
+        "OCC_047",
+        "OCC_013"
+      ],
+      "crew": "CREW_EMERGENCY",
+      "engineer": "OCC_013",
+      "actions": [
+        "启动地质灾害应急预案",
+        "地形变化监测",
+        "管道变形评估",
+        "应急支护",
+        "人员疏散"
+      ],
+      "hso_overrides": [
+        "现场应急指挥(OCC_029)必须到场",
+        "水工保护工程师(OCC_047)必须参与评估"
+      ],
+      "confidence_base": 0.95,
+      "typical_time_minutes": "估算值15min"
+    },
+    {
+      "rule_id": "RULE_RUPTURE_4_GEO",
+      "description": "地质灾害导致管道变形/破裂风险-严重（severity=4）",
+      "authoritative_source": "GB 32167-2015 §9.4 自然与地质灾害风险控制",
+      "conditions": {
+        "fault_type": "FAULT_RUPTURE",
+        "severity": 4,
+        "mechanism": [
+          "地质灾害",
+          "滑坡",
+          "塌陷",
+          "冲刷"
+        ]
+      },
+      "primary_occupation": "OCC_047",
+      "support_occupations": [
+        "OCC_013",
+        "OCC_024",
+        "OCC_033"
+      ],
+      "crew": "CREW_CONSTRUCTION",
+      "engineer": "OCC_013",
+      "actions": [
+        "边坡稳定性评估",
+        "地质勘察",
+        "管道变形监测",
+        "加固方案制定"
+      ],
+      "hso_overrides": [
+        "水工保护工程师(OCC_047)主导",
+        "管道完整性工程师(OCC_013)参与"
+      ],
+      "confidence_base": 0.8,
+      "typical_time_minutes": "估算值120min"
+    },
+    {
+      "rule_id": "RULE_LEAK_3_GEO",
+      "description": "地质灾害导致管道泄漏-较重（severity=3）",
+      "authoritative_source": "GB 32167-2015 §9.4 自然与地质灾害风险控制",
+      "conditions": {
+        "fault_type": "FAULT_LEAK",
+        "severity": 3,
+        "mechanism": [
+          "地质灾害",
+          "滑坡",
+          "冲刷"
+        ]
+      },
+      "primary_occupation": "OCC_047",
+      "support_occupations": [
+        "OCC_024",
+        "OCC_013",
+        "OCC_033"
+      ],
+      "crew": "CREW_CONSTRUCTION",
+      "engineer": "OCC_013",
+      "actions": [
+        "管道变形检测",
+        "水工保护评估",
+        "临时支护",
+        "制定永久加固方案"
+      ],
+      "hso_overrides": [
+        "水工保护工程师(OCC_047)主导"
+      ],
+      "confidence_base": 0.75,
+      "typical_time_minutes": "估算值120min"
+    },
+    {
+      "rule_id": "RULE_LEAK_4_WELD",
+      "description": "焊接缺陷导致泄漏-严重（severity=4）",
+      "authoritative_source": "GB 32167-2015 附录J 缺陷类型与评价标准适用性对照表（焊接有关缺陷）；API 1104",
+      "conditions": {
+        "fault_type": "FAULT_LEAK",
+        "severity": 4,
+        "mechanism": [
+          "焊接缺陷",
+          "焊缝缺陷",
+          "制管缺陷",
+          "材料失效"
+        ]
+      },
+      "primary_occupation": "OCC_033",
+      "support_occupations": [
+        "OCC_008",
+        "OCC_009",
+        "OCC_010",
+        "OCC_014"
+      ],
+      "crew": "CREW_EMERGENCY",
+      "engineer": "OCC_008",
+      "actions": [
+        "焊缝NDT检测（MT/PT/UT）",
+        "缺陷分析",
+        "焊接修复方案",
+        "FFS评估"
+      ],
+      "hso_overrides": [
+        "焊接工程师(OCC_008)主导",
+        "API 1104检验员(OCC_009)参与",
+        "NDT二级检验员(OCC_010)参与"
+      ],
+      "confidence_base": 0.85,
+      "typical_time_minutes": "估算值60min"
+    },
+    {
+      "rule_id": "RULE_LEAK_3_WELD",
+      "description": "焊接缺陷泄漏-较重（severity=3，计划性修复）",
+      "authoritative_source": "GB 32167-2015 附录J 缺陷类型与评价标准适用性对照表（焊接有关缺陷）；API 1104",
+      "conditions": {
+        "fault_type": "FAULT_LEAK",
+        "severity": 3,
+        "mechanism": [
+          "焊接缺陷",
+          "制管缺陷",
+          "材料失效"
+        ]
+      },
+      "primary_occupation": "OCC_008",
+      "support_occupations": [
+        "OCC_009",
+        "OCC_035",
+        "OCC_010"
+      ],
+      "crew": "CREW_CONSTRUCTION",
+      "engineer": "OCC_008",
+      "actions": [
+        "焊缝NDT检测",
+        "缺陷评级",
+        "焊接修复方案制定",
+        "焊接工艺评定"
+      ],
+      "hso_overrides": [
+        "焊接工程师(OCC_008)主导",
+        "QA/QC工程师(OCC_035)参与"
+      ],
+      "confidence_base": 0.8,
+      "typical_time_minutes": "估算值180min"
+    },
+    {
+      "rule_id": "RULE_RUPTURE_5_WELD",
+      "description": "制管/焊接严重缺陷导致管道破裂-危急",
+      "authoritative_source": "GB 32167-2015 附录K 不同类型缺陷修复方法（制管/焊接缺陷）；API 1104",
+      "conditions": {
+        "fault_type": "FAULT_RUPTURE",
+        "severity": 5,
+        "mechanism": [
+          "制管缺陷",
+          "焊接缺陷",
+          "材料失效"
+        ]
+      },
+      "primary_occupation": "OCC_029",
+      "support_occupations": [
+        "OCC_008",
+        "OCC_009",
+        "OCC_010",
+        "OCC_013",
+        "OCC_014"
+      ],
+      "crew": "CREW_EMERGENCY",
+      "engineer": "OCC_008",
+      "actions": [
+        "启动应急预案",
+        "压力隔离",
+        "失效分析",
+        "焊接修复",
+        "FFS评估"
+      ],
+      "hso_overrides": [
+        "现场应急指挥(OCC_029)必须到场",
+        "焊接工程师(OCC_008)主导",
+        "FFS工程师(OCC_014)参与"
+      ],
+      "confidence_base": 0.9,
+      "typical_time_minutes": "估算值20min"
+    },
+    {
+      "rule_id": "RULE_LEAK_4_FATIGUE",
+      "description": "疲劳裂纹扩展导致泄漏-严重（severity=4）",
+      "authoritative_source": "GB 32167-2015 §8.6 适用性评价（疲劳裂纹扩展）；ISO 15156",
+      "conditions": {
+        "fault_type": "FAULT_LEAK",
+        "severity": 4,
+        "mechanism": [
+          "疲劳裂纹扩展",
+          "凹陷疲劳",
+          "循环载荷"
+        ]
+      },
+      "primary_occupation": "OCC_033",
+      "support_occupations": [
+        "OCC_014",
+        "OCC_015",
+        "OCC_013",
+        "OCC_008"
+      ],
+      "crew": "CREW_EMERGENCY",
+      "engineer": "OCC_015",
+      "actions": [
+        "疲劳裂纹检测",
+        "应力分析",
+        "FFS评估",
+        "应急修复"
+      ],
+      "hso_overrides": [
+        "疲劳分析工程师(OCC_015)主导",
+        "应力分析工程师(OCC_014)参与"
+      ],
+      "confidence_base": 0.8,
+      "typical_time_minutes": "估算值60min"
+    },
+    {
+      "rule_id": "RULE_LEAK_3_FATIGUE",
+      "description": "疲劳裂纹或凹陷疲劳-较重（severity=3）",
+      "authoritative_source": "GB 32167-2015 §8.6 适用性评价（凹陷疲劳损伤）；ISO 15156",
+      "conditions": {
+        "fault_type": "FAULT_LEAK",
+        "severity": 3,
+        "mechanism": [
+          "疲劳裂纹",
+          "疲劳裂纹扩展",
+          "凹陷疲劳"
+        ]
+      },
+      "primary_occupation": "OCC_015",
+      "support_occupations": [
+        "OCC_014",
+        "OCC_013"
+      ],
+      "crew": "CREW_CONSTRUCTION",
+      "engineer": "OCC_015",
+      "actions": [
+        "裂纹检测（MT/PT）",
+        "疲劳寿命评估",
+        "FFS评估",
+        "修复方案"
+      ],
+      "hso_overrides": [
+        "疲劳分析工程师(OCC_015)主导"
+      ],
+      "confidence_base": 0.75,
+      "typical_time_minutes": "估算值180min"
+    },
+    {
+      "rule_id": "RULE_RUPTURE_5_OVERPRESSURE",
+      "description": "超压运行/水击导致管道破裂-危急（severity=5）",
+      "authoritative_source": "GB 32167-2015 §9.1 日常管理与巡护 + §7 风险评价（误操作）；GB 50251输气管道设计规范",
+      "conditions": {
+        "fault_type": "FAULT_RUPTURE",
+        "severity": 5,
+        "mechanism": [
+          "超压",
+          "水击",
+          "误操作"
+        ]
+      },
+      "primary_occupation": "OCC_029",
+      "support_occupations": [
+        "OCC_028",
+        "OCC_031",
+        "OCC_030",
+        "OCC_033",
+        "OCC_018"
+      ],
+      "crew": "CREW_EMERGENCY",
+      "engineer": "OCC_031",
+      "actions": [
+        "压力隔离",
+        "超压原因排查",
+        "管道完整性快速评估",
+        "人员疏散"
+      ],
+      "hso_overrides": [
+        "现场应急指挥(OCC_029)必须到场",
+        "工艺安全工程师(OCC_031)主导排查"
+      ],
+      "confidence_base": 0.9,
+      "typical_time_minutes": "估算值15min"
+    },
+    {
+      "rule_id": "RULE_LEAK_3_OVERPRESSURE",
+      "description": "超压/水击导致泄漏-较重（severity=3）",
+      "authoritative_source": "GB 32167-2015 §9.1 日常管理与巡护",
+      "conditions": {
+        "fault_type": "FAULT_LEAK",
+        "severity": 3,
+        "mechanism": [
+          "超压",
+          "水击",
+          "误操作"
+        ]
+      },
+      "primary_occupation": "OCC_031",
+      "support_occupations": [
+        "OCC_018",
+        "OCC_021",
+        "OCC_033"
+      ],
+      "crew": "CREW_CONSTRUCTION",
+      "engineer": "OCC_031",
+      "actions": [
+        "压力工况分析",
+        "SCADA历史数据调取",
+        "水击分析",
+        "管道应力评估"
+      ],
+      "hso_overrides": [
+        "工艺安全工程师(OCC_031)主导"
+      ],
+      "confidence_base": 0.75,
+      "typical_time_minutes": "估算值90min"
+    },
+    {
+      "rule_id": "RULE_EQUIP_PUMP",
+      "description": "泵失效（离心泵/容积泵）- 严重故障",
+      "authoritative_source": "SY/T 6069-2020 油气管道仪表及自动化系统运行技术规范；GB 32167-2015",
+      "conditions": {
+        "fault_type": "FAULT_EQUIP",
+        "severity": [
+          3,
+          4
+        ],
+        "component_type": "泵"
+      },
+      "primary_occupation": "OCC_019",
+      "support_occupations": [
+        "OCC_022",
+        "OCC_020",
+        "OCC_023"
+      ],
+      "crew": "CREW_CONSTRUCTION",
+      "engineer": "OCC_019",
+      "actions": [
+        "泵运行状态诊断",
+        "振动分析",
+        "密封检查",
+        "备用泵切换"
+      ],
+      "hso_overrides": [
+        "压力容器工程师(OCC_019)主导"
+      ],
+      "confidence_base": 0.8,
+      "typical_time_minutes": "估算值120min"
+    },
+    {
+      "rule_id": "RULE_EQUIP_PUMP_MINOR",
+      "description": "泵故障-一般/轻微（severity=1-2）",
+      "authoritative_source": "SY/T 6069-2020",
+      "conditions": {
+        "fault_type": "FAULT_EQUIP",
+        "severity": [
+          1,
+          2
+        ],
+        "component_type": "泵"
+      },
+      "primary_occupation": "OCC_020",
+      "support_occupations": [
+        "OCC_022",
+        "OCC_023"
+      ],
+      "crew": "CREW_CONSTRUCTION",
+      "engineer": "OCC_020",
+      "actions": [
+        "泵运行参数检测",
+        "故障诊断",
+        "维修计划制定"
+      ],
+      "hso_overrides": [],
+      "confidence_base": 0.75,
+      "typical_time_minutes": "估算值60min"
+    },
+    {
+      "rule_id": "RULE_EQUIP_VALVE",
+      "description": "阀门失效（截断阀/调节阀）",
+      "authoritative_source": "SY/T 6069-2020",
+      "conditions": {
+        "fault_type": "FAULT_EQUIP",
+        "component_type": "阀门"
+      },
+      "primary_occupation": "OCC_020",
+      "support_occupations": [
+        "OCC_021",
+        "OCC_019",
+        "OCC_022"
+      ],
+      "crew": "CREW_CONSTRUCTION",
+      "engineer": "OCC_020",
+      "actions": [
+        "阀门内漏检测",
+        "执行机构检查",
+        "密封件更换评估"
+      ],
+      "hso_overrides": [],
+      "confidence_base": 0.75,
+      "typical_time_minutes": "估算值90min"
+    },
+    {
+      "rule_id": "RULE_EQUIP_SCADA",
+      "description": "SCADA系统/通信故障",
+      "authoritative_source": "SY/T 7037-2016 油气输送管道监控与数据采集(SCADA)系统安全防护规范",
+      "conditions": {
+        "fault_type": "FAULT_EQUIP",
+        "component_type": "SCADA"
+      },
+      "primary_occupation": "OCC_021",
+      "support_occupations": [
+        "OCC_022",
+        "OCC_049",
+        "OCC_016"
+      ],
+      "crew": "CREW_INSPECTION",
+      "engineer": "OCC_021",
+      "actions": [
+        "SCADA报警分析",
+        "通信链路诊断",
+        "RTU/PLC检查",
+        "数据传输验证"
+      ],
+      "hso_overrides": [],
+      "confidence_base": 0.85,
+      "typical_time_minutes": "估算值60min"
+    },
+    {
+      "rule_id": "RULE_EQUIP_ELEC",
+      "description": "电气系统故障（电机/电缆/变频器）",
+      "authoritative_source": "SY/T 6069-2020；国家特种作业目录（电工类）",
+      "conditions": {
+        "fault_type": "FAULT_EQUIP",
+        "component_type": "电气"
+      },
+      "primary_occupation": "OCC_022",
+      "support_occupations": [
+        "OCC_020",
+        "OCC_021",
+        "OCC_044"
+      ],
+      "crew": "CREW_CONSTRUCTION",
+      "engineer": "OCC_022",
+      "actions": [
+        "电机绝缘测试",
+        "电缆故障定位",
+        "变频器诊断",
+        "备用电源切换"
+      ],
+      "hso_overrides": [],
+      "confidence_base": 0.8,
+      "typical_time_minutes": "估算值90min"
+    },
+    {
+      "rule_id": "RULE_EQUIP_COMP",
+      "description": "压缩机故障",
+      "authoritative_source": "SY/T 6069-2020；SY/T 7037-2016",
+      "conditions": {
+        "fault_type": "FAULT_EQUIP",
+        "component_type": "压缩机"
+      },
+      "primary_occupation": "OCC_019",
+      "support_occupations": [
+        "OCC_022",
+        "OCC_023",
+        "OCC_031"
+      ],
+      "crew": "CREW_CONSTRUCTION",
+      "engineer": "OCC_019",
+      "actions": [
+        "压缩机运行分析",
+        "振动/温度监测",
+        "喘振分析",
+        "备机切换"
+      ],
+      "hso_overrides": [
+        "压力容器工程师(OCC_019)主导"
+      ],
+      "confidence_base": 0.8,
+      "typical_time_minutes": "估算值120min"
+    },
+    {
+      "rule_id": "RULE_GSPT_5",
+      "description": "危险物质释放-危急（severity=5），人员需立即疏散",
+      "authoritative_source": "GB 32167-2015 第6章高后果区识别 + 第9章应急响应",
+      "conditions": {
+        "fault_type": "FAULT_GSPT",
+        "severity": 5
+      },
+      "primary_occupation": "OCC_029",
+      "support_occupations": [
+        "OCC_028",
+        "OCC_030",
+        "OCC_031",
+        "OCC_033",
+        "OCC_048"
+      ],
+      "crew": "CREW_EMERGENCY",
+      "engineer": "OCC_031",
+      "actions": [
+        "启动应急预案",
+        "人员疏散",
+        "气体检测（LEL/有毒气体）",
+        "区域警戒",
+        "消防联动",
+        "环境监测"
+      ],
+      "hso_overrides": [
+        "现场应急指挥(OCC_029)必须到场",
+        "HSE工程师(OCC_030)必须到场",
+        "工艺安全工程师(OCC_031)必须到场",
+        "气体分析工程师(OCC_048)必须参与"
+      ],
+      "confidence_base": 0.98,
+      "typical_time_minutes": "估算值10min（首要是疏散）"
+    },
+    {
+      "rule_id": "RULE_GSPT_4",
+      "description": "危险物质释放-严重（severity=4）",
+      "authoritative_source": "GB 32167-2015 第6章高后果区",
+      "conditions": {
+        "fault_type": "FAULT_GSPT",
+        "severity": 4
+      },
+      "primary_occupation": "OCC_031",
+      "support_occupations": [
+        "OCC_030",
+        "OCC_033",
+        "OCC_028",
+        "OCC_048"
+      ],
+      "crew": "CREW_EMERGENCY",
+      "engineer": "OCC_031",
+      "actions": [
+        "气体检测",
+        "泄漏源隔离",
+        "区域警戒",
+        "环境监测",
+        "人员疏散评估"
+      ],
+      "hso_overrides": [
+        "工艺安全工程师(OCC_031)主导",
+        "HSE工程师(OCC_030)参与",
+        "气体分析工程师(OCC_048)参与"
+      ],
+      "confidence_base": 0.9,
+      "typical_time_minutes": "估算值20min"
+    },
+    {
+      "rule_id": "RULE_HCA_RIVER",
+      "description": "穿河流段/大中型水库管道失效-自动升级至最高响应",
+      "authoritative_source": "GB 32167-2015 第6章高后果区识别（管道两侧各200m内有水源即为Ⅲ级高后果区）",
+      "conditions": {
+        "fault_type": [
+          "FAULT_LEAK",
+          "FAULT_RUPTURE"
+        ],
+        "severity": [
+          4,
+          5
+        ],
+        "high_consequence_area": "穿河流段"
+      },
+      "primary_occupation": "OCC_029",
+      "support_occupations": [
+        "OCC_028",
+        "OCC_030",
+        "OCC_031",
+        "OCC_033",
+        "OCC_045",
+        "OCC_041"
+      ],
+      "crew": "CREW_EMERGENCY",
+      "engineer": "OCC_013",
+      "actions": [
+        "启动河流污染应急预案",
+        "围油栏布放准备",
+        "泄漏点定位",
+        "封堵",
+        "环境监测（OCC_045环保工程师）"
+      ],
+      "hso_overrides": [
+        "现场应急指挥(OCC_029)必须到场",
+        "HSE工程师(OCC_030)必须到场",
+        "环保工程师(OCC_045)必须参与"
+      ],
+      "confidence_base": 0.95,
+      "typical_time_minutes": "估算值15min"
+    },
+    {
+      "rule_id": "RULE_HCA_POPULATION",
+      "description": "人口密集区（乡镇/商业区）管道失效-升级响应",
+      "authoritative_source": "GB 32167-2015 第6章（户数100户以上区段为Ⅱ级，50户以上村庄为Ⅱ级，四层以上楼房集中区为Ⅲ级）",
+      "conditions": {
+        "fault_type": [
+          "FAULT_LEAK",
+          "FAULT_RUPTURE"
+        ],
+        "severity": [
+          4,
+          5
+        ],
+        "high_consequence_area": "人口密集区"
+      },
+      "primary_occupation": "OCC_029",
+      "support_occupations": [
+        "OCC_028",
+        "OCC_030",
+        "OCC_033",
+        "OCC_031"
+      ],
+      "crew": "CREW_EMERGENCY",
+      "engineer": "OCC_031",
+      "actions": [
+        "启动人口密集区应急预案",
+        "人员疏散",
+        "警戒设立",
+        "通知地方政府",
+        "应急响应协调"
+      ],
+      "hso_overrides": [
+        "现场应急指挥(OCC_029)必须到场",
+        "HSE工程师(OCC_030)必须到场",
+        "工艺安全工程师(OCC_031)必须参与"
+      ],
+      "confidence_base": 0.95,
+      "typical_time_minutes": "估算值10min"
+    },
+    {
+      "rule_id": "RULE_FFS_MANDATORY",
+      "description": "严重缺陷（severity≥4）必须进行合于使用评价（FFS）",
+      "authoritative_source": "GB 32167-2015 第8章完整性评价；API 579/ASME FFS-1",
+      "conditions": {
+        "fault_type": [
+          "FAULT_LEAK",
+          "FAULT_RUPTURE"
+        ],
+        "severity": [
+          4,
+          5
+        ],
+        "has_ffs_trigger": true
+      },
+      "primary_occupation": "OCC_014",
+      "support_occupations": [
+        "OCC_013",
+        "OCC_015",
+        "OCC_032"
+      ],
+      "crew": "CREW_CONSTRUCTION",
+      "engineer": "OCC_014",
+      "actions": [
+        "FFS评估（API 579）",
+        "剩余强度计算",
+        "修复方案制定",
+        "再评估周期确定"
+      ],
+      "hso_overrides": [
+        "应力分析工程师(OCC_014)必须主导",
+        "FFS工程师(OCC_032)参与"
+      ],
+      "confidence_base": 0.9,
+      "typical_time_minutes": "估算值180min"
+    },
+    {
+      "rule_id": "RULE_HYDROTEST_MANDATORY",
+      "description": "焊接修复后必须进行水压试验验证",
+      "authoritative_source": "GB 32167-2015 第8章完整性评价；GB 50251输气管道设计规范",
+      "conditions": {
+        "fault_type": [
+          "FAULT_LEAK",
+          "FAULT_RUPTURE"
+        ],
+        "severity": [
+          3,
+          4,
+          5
+        ],
+        "repair_type": "焊接修复"
+      },
+      "primary_occupation": "OCC_034",
+      "support_occupations": [
+        "OCC_008",
+        "OCC_035",
+        "OCC_013"
+      ],
+      "crew": "CREW_CONSTRUCTION",
+      "engineer": "OCC_034",
+      "actions": [
+        "试压方案制定（依据GB 50251）",
+        "水压试验",
+        "保压检查",
+        "验收记录"
+      ],
+      "hso_overrides": [
+        "管道维护工(OCC_034)主导试压操作",
+        "焊接工程师(OCC_008)确认焊接质量"
+      ],
+      "confidence_base": 0.95,
+      "typical_time_minutes": "估算值240min（含注水、升压、保压、泄压）"
+    },
+    {
+      "rule_id": "RULE_NDT_VERIFY",
+      "description": "管道缺陷修复后必须进行NDT验证",
+      "authoritative_source": "GB 32167-2015；API 1104；ISO 15156",
+      "conditions": {
+        "fault_type": [
+          "FAULT_LEAK",
+          "FAULT_RUPTURE"
+        ],
+        "repair_type": "焊接修复",
+        "severity": [
+          3,
+          4,
+          5
+        ]
+      },
+      "primary_occupation": "OCC_010",
+      "support_occupations": [
+        "OCC_011",
+        "OCC_009"
+      ],
+      "crew": "CREW_NDT",
+      "engineer": "OCC_011",
+      "actions": [
+        "焊缝NDT检测（MT/PT/UT/RT）",
+        "缺陷复检",
+        "质量评定"
+      ],
+      "hso_overrides": [
+        "NDT二级检验员(OCC_010)执行",
+        "NDT三级检验师(OCC_011)审核"
+      ],
+      "confidence_base": 0.9,
+      "typical_time_minutes": "估算值180min"
+    },
+    {
+      "rule_id": "RULE_HCA_GAS_Ⅲ",
+      "description": "输气管道Ⅲ级高后果区：四层及以上楼房普遍集中、交通频繁、地下设施多的区域",
+      "authoritative_source": "GB 32167-2015 §6.1.2 输气管道高后果区识别",
+      "conditions": {
+        "fault_type": [
+          "FAULT_LEAK",
+          "FAULT_RUPTURE",
+          "FAULT_GSPT"
+        ],
+        "severity": [
+          4,
+          5
+        ],
+        "high_consequence_area": "Ⅲ级_输气_人口密集"
+      },
+      "primary_occupation": "OCC_029",
+      "support_occupations": [
+        "OCC_028",
+        "OCC_030",
+        "OCC_031",
+        "OCC_033",
+        "OCC_048"
+      ],
+      "crew": "CREW_EMERGENCY",
+      "engineer": "OCC_031",
+      "actions": [
+        "启动Ⅲ级高后果区应急预案",
+        "政府联动（疏散+交通管控）",
+        "无人机甲烷扩散范围监测",
+        "周边消防力量联动",
+        "医疗救援待命",
+        "实时视频监控",
+        "人员疏散范围确定（按潜在影响半径）"
+      ],
+      "hso_overrides": [
+        "HSE工程师(OCC_030)必须到场",
+        "工艺安全工程师(OCC_031)必须到场",
+        "气体分析工程师(OCC_048)必须到场",
+        "政府应急部门联动"
+      ],
+      "confidence_base": 0.97,
+      "typical_time_minutes": "估算60min"
+    },
+    {
+      "rule_id": "RULE_HCA_OIL_Ⅲ_RIVER",
+      "description": "输油管道Ⅲ级高后果区：管道两侧200m内有水源、河流、大中型水库",
+      "authoritative_source": "GB 32167-2015 §6.1.1 输油管道高后果区识别",
+      "conditions": {
+        "fault_type": [
+          "FAULT_LEAK",
+          "FAULT_RUPTURE"
+        ],
+        "severity": [
+          4,
+          5
+        ],
+        "high_consequence_area": "Ⅲ级_输油_穿河流"
+      },
+      "primary_occupation": "OCC_029",
+      "support_occupations": [
+        "OCC_028",
+        "OCC_033",
+        "OCC_045",
+        "OCC_047"
+      ],
+      "crew": "CREW_EMERGENCY",
+      "engineer": "OCC_013",
+      "actions": [
+        "启动Ⅲ级高后果区应急预案",
+        "通知地方政府和环保部门",
+        "围油栏布放（河流上下游）",
+        "油品回收设备准备",
+        "水质实时监测",
+        "河流拦截导流"
+      ],
+      "hso_overrides": [
+        "环保工程师(OCC_045)必须到场",
+        "水工保护工程师(OCC_047)必须到场"
+      ],
+      "confidence_base": 0.97,
+      "typical_time_minutes": "估算90min"
+    },
+    {
+      "rule_id": "RULE_TPD_POPULATION",
+      "description": "第三方破坏+人口密集区：severity直接升至最高级",
+      "authoritative_source": "GB 32167-2015 §9.3 第三方损坏风险控制；安监总管三〔2017〕138号",
+      "conditions": {
+        "fault_type": [
+          "FAULT_HIT",
+          "FAULT_LEAK"
+        ],
+        "severity": [
+          3,
+          4,
+          5
+        ],
+        "mechanism": [
+          "第三方破坏",
+          "挖掘破坏",
+          "打孔盗油",
+          "重车碾压"
+        ],
+        "high_consequence_area": "人口密集区"
+      },
+      "primary_occupation": "OCC_029",
+      "support_occupations": [
+        "OCC_028",
+        "OCC_030",
+        "OCC_033",
+        "OCC_041"
+      ],
+      "crew": "CREW_EMERGENCY",
+      "engineer": "OCC_013",
+      "actions": [
+        "叫停第三方施工",
+        "警戒设立",
+        "管道位置精确定位",
+        "涂层破损评估（DCVG）",
+        "壁厚测量（UT）",
+        "防腐层修复",
+        "公安联动调查"
+      ],
+      "hso_overrides": [
+        "HSE工程师(OCC_030)建议到场",
+        "公安机关联动"
+      ],
+      "confidence_base": 0.9,
+      "typical_time_minutes": "估算180min"
+    },
+    {
+      "rule_id": "RULE_GEO_SPECIAL_DESERT",
+      "description": "沙漠地区管道泄漏：进场道路和作业条件特殊，需要额外准备",
+      "authoritative_source": "国家油气管道应急救援乌鲁木齐队公开报道（辅助参考）",
+      "conditions": {
+        "fault_type": [
+          "FAULT_LEAK",
+          "FAULT_RUPTURE"
+        ],
+        "severity": [
+          4,
+          5
+        ],
+        "mechanism": [
+          "腐蚀穿孔",
+          "地质灾害"
+        ],
+        "geographic_context": "沙漠无人区"
+      },
+      "primary_occupation": "OCC_029",
+      "support_occupations": [
+        "OCC_047",
+        "OCC_041",
+        "OCC_042",
+        "OCC_043",
+        "OCC_049"
+      ],
+      "crew": "CREW_EMERGENCY",
+      "engineer": "OCC_047",
+      "actions": [
+        "沙漠道路评估（钢板+复合材料铺设）",
+        "沉箱法作业坑支护",
+        "卫星通信保障",
+        "无人机进场道路侦察",
+        "清沙设备准备（无损开挖+抽沙机）",
+        "3D扫描下料",
+        "管道修复"
+      ],
+      "hso_overrides": [
+        "水工保护工程师(OCC_047)必须主导进场道路方案",
+        "通信工程师(OCC_049)保障卫星通信"
+      ],
+      "confidence_base": 0.88,
+      "typical_time_minutes": "估算360min"
+    },
+    {
+      "rule_id": "RULE_GEO_SW_RIVER_ECO",
+      "description": "西南山区河流生态敏感区：水陆空立体保障+三级拦截",
+      "authoritative_source": "国家管网集团2025年西南演练公开报道（辅助参考）",
+      "conditions": {
+        "fault_type": [
+          "FAULT_LEAK",
+          "FAULT_RUPTURE"
+        ],
+        "severity": [
+          4,
+          5
+        ],
+        "mechanism": [
+          "地质灾害",
+          "地震"
+        ],
+        "high_consequence_area": "穿河流段_生态敏感",
+        "geographic_context": "西南山区"
+      },
+      "primary_occupation": "OCC_029",
+      "support_occupations": [
+        "OCC_028",
+        "OCC_033",
+        "OCC_045",
+        "OCC_047",
+        "OCC_049"
+      ],
+      "crew": "CREW_EMERGENCY",
+      "engineer": "OCC_013",
+      "actions": [
+        "三级指挥体系启动",
+        "应急通信保障车构建指挥网络",
+        "系留无人机全域照明+夜间监测",
+        "重载无人机物资投送",
+        "泄漏点3D扫描精准定位",
+        "陆地导流+河流三级拦截",
+        "水面收油+临时储油囊",
+        "永久锚固点设置",
+        "全自动焊接修复",
+        "环境监测达标后终止"
+      ],
+      "hso_overrides": [
+        "环保工程师(OCC_045)全程主导",
+        "水工保护工程师(OCC_047)主导水生境保护",
+        "通信工程师(OCC_049)保障应急通信"
+      ],
+      "confidence_base": 0.92,
+      "typical_time_minutes": "估算480min"
+    },
+    {
+      "rule_id": "RULE_GEO_FLOOD_EQ",
+      "description": "汛期+地震叠加：边坡失稳+油品泄漏，动力舟桥快速架设",
+      "authoritative_source": "国家管网集团2025年西南演练（重庆大足）（辅助参考）",
+      "conditions": {
+        "fault_type": [
+          "FAULT_RUPTURE"
+        ],
+        "severity": 5,
+        "mechanism": [
+          "地质灾害",
+          "地震"
+        ],
+        "geographic_context": "汛期山区",
+        "high_consequence_area": "穿河流段"
+      },
+      "primary_occupation": "OCC_029",
+      "support_occupations": [
+        "OCC_028",
+        "OCC_033",
+        "OCC_045",
+        "OCC_047",
+        "OCC_041"
+      ],
+      "crew": "CREW_EMERGENCY",
+      "engineer": "OCC_047",
+      "actions": [
+        "动力舟桥架设（3m/s流速水域5.7米宽通道）",
+        "激光位移雷达边坡监测（亚毫米级）",
+        "沱江三级拦截体系",
+        "油品回收",
+        "B型套筒焊接",
+        "边坡永久支护",
+        "水质实时监测",
+        "水面油污清零（1小时内目标）"
+      ],
+      "hso_overrides": [
+        "环保工程师(OCC_045)主导油品回收",
+        "水工保护工程师(OCC_047)主导边坡处置"
+      ],
+      "confidence_base": 0.93,
+      "typical_time_minutes": "估算<120min"
+    },
+    {
+      "rule_id": "RULE_LK_3_INT_CORR",
+      "description": "内腐蚀泄漏-较重（severity=3）",
+      "authoritative_source": "GB 32167-2015 §8.2 内检测 + §9.5 腐蚀风险控制（内腐蚀）；API 1169",
+      "conditions": {
+        "fault_type": "FAULT_LEAK",
+        "severity": 3,
+        "mechanism": [
+          "内腐蚀",
+          "微生物腐蚀",
+          "水腐蚀"
+        ]
+      },
+      "primary_occupation": "OCC_033",
+      "support_occupations": [
+        "OCC_012",
+        "OCC_013",
+        "OCC_016"
+      ],
+      "crew": "CREW_EMERGENCY",
+      "engineer": "OCC_013",
+      "actions": [
+        "内腐蚀分析",
+        "清管器数据分析",
+        "腐蚀速率评估",
+        "NDT配合"
+      ],
+      "hso_overrides": [
+        "内检测工程师(OCC_012)参与",
+        "管道完整性工程师(OCC_013)参与",
+        "管道巡线工(OCC_016)参与"
+      ],
+      "confidence_base": 0.78,
+      "typical_time_minutes": "估算值60min"
+    },
+    {
+      "rule_id": "RULE_LEAK_2_GIRTH_WELD",
+      "description": "环焊缝缺陷泄漏-一般（severity=2）",
+      "authoritative_source": "GB 32167-2015 附录J 缺陷类型与评价标准适用性对照表 + 附录K 缺陷修复方法；API 1104",
+      "conditions": {
+        "fault_type": "FAULT_LEAK",
+        "severity": 2,
+        "mechanism": [
+          "环焊缝缺陷",
+          "焊缝缺陷"
+        ]
+      },
+      "primary_occupation": "OCC_011",
+      "support_occupations": [
+        "OCC_010",
+        "OCC_037"
+      ],
+      "crew": "CREW_NDT",
+      "engineer": "OCC_011",
+      "actions": [
+        "NDT检测（TOFD/UT）",
+        "缺陷尺寸测量",
+        "安全评估",
+        "修复方案制定"
+      ],
+      "hso_overrides": [
+        "NDT三级检验师(OCC_011)主导",
+        "NDT二级检验师(OCC_010)配合",
+        "试压工程师(OCC_037)参与"
+      ],
+      "confidence_base": 0.82,
+      "typical_time_minutes": "估算值90min"
+    },
+    {
+      "rule_id": "RULE_LK_5_SCC",
+      "description": "应力腐蚀开裂(SCC)泄漏-危急（severity=5）",
+      "authoritative_source": "GB 32167-2015 §7 风险评价（SCC）；ISO 15156",
+      "conditions": {
+        "fault_type": "FAULT_LEAK",
+        "severity": 5,
+        "mechanism": [
+          "应力腐蚀开裂",
+          "氢致开裂",
+          "SCC",
+          "应力腐蚀裂纹"
+        ]
+      },
+      "primary_occupation": "OCC_029",
+      "support_occupations": [
+        "OCC_014",
+        "OCC_033",
+        "OCC_030",
+        "OCC_008",
+        "OCC_013"
+      ],
+      "crew": "CREW_EMERGENCY",
+      "engineer": "OCC_014",
+      "actions": [
+        "SCC失效分析",
+        "应力评价",
+        "FFS评估",
+        "应急封堵",
+        "全线停输决策"
+      ],
+      "hso_overrides": [
+        "现场应急指挥(OCC_029)必须主导",
+        "应力分析工程师(OCC_014)必须参与",
+        "焊接工程师(OCC_008)参与评估",
+        "FFS工程师(OCC_014)主导适用性评价"
+      ],
+      "confidence_base": 0.88,
+      "typical_time_minutes": "估算值30min"
+    }
+  ],
+  "data_status": {
+    "overall": "大幅扩充，待持续验证",
+    "authoritative_sources": [
+      "GB 32167-2015 油气输送管道完整性管理规范（§7 风险评价 + §9 风险消减失效机制管理 + 第6章高后果区识别 + 第8章完整性评价）",
+      "SY/T 6069-2020 油气管道仪表及自动化系统运行技术规范",
+      "SY/T 7037-2016 油气输送管道监控与数据采集(SCADA)系统安全防护规范",
+      "API 1104/1169/579 国际标准",
+      "人社部职业分类大典 6-16-02 系列"
+    ],
+    "verified_content": [
+      "失效机制分类（腐蚀/第三方破坏/地质灾害/固有缺陷/疲劳/误操作）与GB 32167-2015 §7 风险评价及 §9 风险消减分类对齐",
+      "高后果区规则（穿河流段/人口密集区）与GB 32167-2015第6章对齐",
+      "FFS/试压/NDT验证规则与GB 32167-2015第8章对齐",
+      "设备故障分类（泵/压缩机/阀门/电气/SCADA）与SY/T 6069-2020对齐"
+    ],
+    "unverified_content": [
+      "typical_time_minutes（所有时间为估算值，待实测数据校准）",
+      "confidence_base（系统估算，待有真实派工数据后统计）",
+      "部分support_occupations组合在实际中可能需要调整"
+    ],
+    "gaps_remaining": [
+      "缺少内检测发现缺陷后的精确派工规则（内检测数据解读后）",
+      "缺少阴极保护失效的特殊派工规则",
+      "缺少多失效机制叠加场景（如腐蚀+第三方破坏同时存在）的规则"
+    ],
+    "citation_audit": {
+      "date": "2026-10-24",
+      "audit_type": "external verification against published standard texts",
+      "audit_report": "KB标准核验报告_L1.md（作者工作区）",
+      "verified_true": [
+        "GB 32167-2015 §6/§8/§7+§9",
+        "人社厅发〔2022〕26号",
+        "安监总管三〔2017〕138号",
+        "GB 50251-2015",
+        "API 1104/1169/579/610/617/618",
+        "ISO 9712/15156",
+        "职业大典 6-16-02-11/12"
+      ],
+      "corrected": {
+        "E1": "附录A.X→正文§7/§9",
+        "E2": "5.1.1/5.1.2→6.1.1/6.1.2",
+        "E3": "GB/T 39217-2020→SY/T 6069-2020",
+        "E4": "SY/T 10045-2016→SY/T 7037-2016",
+        "E5": "Q/SY 1234-2009删除",
+        "E6": "API 612→API 610",
+        "E7": "GB/T 19624名称修正",
+        "E8": "6.3.4条→§9.3",
+        "W1": "MBA智库删除",
+        "W2": "泛泛应急管理部引用删除",
+        "W3": "公开报道降级"
+      }
+    }
+  },
+  "last_updated": "2026-08-28",
+  "last_authoritative_review": "2026-08-28"
+}

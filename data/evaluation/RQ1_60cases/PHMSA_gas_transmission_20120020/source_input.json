@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_040",
+  "phmsa_original": {
+    "dataset": "gas_transmission",
+    "report_number": "20120020",
+    "operator_name": "TENNESSEE GAS PIPELINE CO (EL PASO)",
+    "location_state": "",
+    "local_datetime": "2/8/2012 15:17",
+    "accident_cause": "CORROSION FAILURE",
+    "unintentional_release": "368",
+    "fatalities": 0,
+    "hospitalized": 0
+  },
+  "type": "FAULT_LEAK",
+  "severity": 3,
+  "mechanism": "腐蚀穿孔",
+  "description": "LOCAL PRODUCTION PLATFORM PERSONNEL OBSERVED BUBBLES IN THE VICINITY OF TENNESSEE GAS PIPELINE'S (TGP'S) 524J-100 PIPELINE AND SENT A TEXT MESSAGE TO A TGP TECHNICIAN.  THIS TECHNICIAN REPORTED TO HIS MANAGER AND A TGP HELICOPTER WAS DISPATCHED TO CONFIRM THE BUBBLES AND THE PIPELINE COORDINATES.  TGP COMMISSIONED A DIVER TO THE SITE WHO CONFIRMED A PINHOLE LEAK AND INSTALLED A CLAMP.  THE PIPELINE REMAINS OUT OF SERVICE PENDING TGP'S OPERATIONAL DECISION TO RE-ROUTE GAS FLOW AND ABANDON THIS PIPELINE.",
+  "commodity": "NATURAL GAS"
+}

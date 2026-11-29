@@ -1,0 +1,20 @@
+{
+  "primary": "OCC_041",
+  "support": [
+    "OCC_037",
+    "OCC_046"
+  ],
+  "crew": "CREW_EMERGENCY",
+  "engineer": "",
+  "escalation": "REQUIRED",
+  "actions": [
+    "立即现场警戒，疏散周边人员，封锁施工区域",
+    "评估8寸塑料燃气主管道的破损程度和泄漏情况",
+    "对损坏管段进行紧急抢修或隔离封堵",
+    "协调Washington Gas及承包商确认管线走向和标记缺失责任",
+    "对修复后管段进行压力测试和泄漏检测",
+    "收集施工方remark ticket信息，更新定位流程记录",
+    "上报NRC事件后续处理进展至调度中心"
+  ],
+  "confidence": 0.88
+}

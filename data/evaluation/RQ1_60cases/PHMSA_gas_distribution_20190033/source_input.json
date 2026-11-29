@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_014",
+  "phmsa_original": {
+    "dataset": "gas_distribution",
+    "report_number": "20190033",
+    "operator_name": "SOUTHWEST GAS CORP",
+    "location_state": "CA",
+    "local_datetime": "2/28/2019 15:40",
+    "accident_cause": "OTHER OUTSIDE FORCE DAMAGE",
+    "unintentional_release": "4",
+    "fatalities": 0,
+    "hospitalized": 0
+  },
+  "type": "FAULT_LEAK",
+  "severity": 3,
+  "mechanism": "其他",
+  "description": "'SOUTHWEST GAS WAS NOTIFIED OF A STRUCTURE FIRE AT 3281 SOUTH UPPER TRUCKEE ROAD IN SOUTH LAKE TAHOE, CA.  ONCE CREWS WERE ON SCENE, IT WAS DETERMINED THAT NATURAL GAS WAS BLOWING FROM THE METER SET ASSEMBLY.  THE LAKE VALLEY FIRE DEPARTMENT WAS ALREADY ON SCENE AND FIRE DEPARTMENT PERSONNEL WERE ABLE TO SECURE THE FLOW OF GAS UTILIZING THE VALVE ON THE RISER (STOPCOCK).  SOUTHWEST GAS PERSONNEL ON SCENE CONDUCTED A LEAK SURVEY AND FOUND NO INDICATION OF BELOW GROUND NATURAL GAS READS.  ONCE THE FIRE WAS EX",
+  "commodity": "NATURAL GAS"
+}

@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_038",
+  "phmsa_original": {
+    "dataset": "gas_transmission",
+    "report_number": "20140049",
+    "operator_name": "'ONEOK WESTEX TRANSMISSION, LLC'",
+    "location_state": "",
+    "local_datetime": "4/10/2014 4:45",
+    "accident_cause": "MATERIAL FAILURE OF PIPE OR WELD",
+    "unintentional_release": "45792",
+    "fatalities": 0,
+    "hospitalized": 0
+  },
+  "type": "FAULT_LEAK",
+  "severity": 3,
+  "mechanism": "材料/焊接缺陷",
+  "description": "'AT APPROXIMATELY 0450 HOURS ON APRIL 10, 2014, ONEOK WESTEX TRANSMISSION (OWT) GAS CONTROL NOTICED A DROP IN LINE PRESSURE AT THE DORA ROBERTS COMPRESSOR STATION.  OPERATIONS PERSONNEL WERE DISPATCHED AT 0500 HOURS TO LOCATE THE POSSIBLE LEAK.  GAS CONTROL DID RECEIVE A CALL AT 0630 HOURS FROM THE PUBLIC REPORTING BLOWING GAS IN A RURAL AREA APPROXIMATELY 6 MILES SOUTH OF PENWELL, TX AND 1/2 MILE EAST OF ROAD FM 1601 IN ECTOR COUNTY. OWT PERSONNEL WERE DIRECTED TO THIS SITE AND WERE ABLE TO IDENTIFY THE SO",
+  "commodity": "NATURAL GAS"
+}

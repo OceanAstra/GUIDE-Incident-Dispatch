@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_023",
+  "phmsa_original": {
+    "dataset": "gas_transmission",
+    "report_number": "20140148",
+    "operator_name": "PACIFIC GAS & ELECTRIC CO",
+    "location_state": "",
+    "local_datetime": "11/22/2014 16:52",
+    "accident_cause": "EQUIPMENT FAILURE",
+    "unintentional_release": "119000",
+    "fatalities": 0,
+    "hospitalized": 0
+  },
+  "type": "FAULT_EQUIP",
+  "severity": 4,
+  "mechanism": "设备故障",
+  "description": "'ON NOVEMBER 22, 2014 AT 1652 HOURS AN 8-INCH PRESSURE RELIEF VALVE ON PG&E'S 34-INCH TRANSMISSION LINE L-300B AT PRESSURE LIMITING STATION 4-PLS MALFUNCTIONED RESULTING IN AN UNINTENTIONAL RELEASE OF NATURAL GAS TO THE ATMOSPHERE.  PG&E PERSONNEL ARRIVED ON SCENE AT 1741 HOURS AND THE RELEASE OF GAS WAS STOPPED AT 1948 HOURS BY CLOSING TWO BRIDAL VALVES, WHICH ISOLATED THE RELIEF VALVE, ALLOWING GAS TO BYPASS THE RELIEF VALVE THROUGH A MAINLINE VALVE ON THE TRANSMISSION LINE.  NO CUSTOMERS EXPERIENCED GAS ",
+  "commodity": "NATURAL GAS"
+}

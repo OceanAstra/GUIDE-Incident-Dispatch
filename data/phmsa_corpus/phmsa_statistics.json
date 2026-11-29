@@ -1,0 +1,30 @@
+{
+  "total_cases": 9616,
+  "by_dataset": {
+    "gas_distribution": 1589,
+    "gas_transmission": 2039,
+    "hazardous_liquid": 5988
+  },
+  "by_fault_type": {
+    "FAULT_LEAK": 3554,
+    "FAULT_HIT": 965,
+    "FAULT_GSPT": 1080,
+    "FAULT_RUPTURE": 527,
+    "FAULT_EQUIP": 3490
+  },
+  "by_severity": {
+    "3": 8412,
+    "1": 271,
+    "5": 246,
+    "4": 687
+  },
+  "by_mechanism": {
+    "其他": 1073,
+    "第三方破坏": 965,
+    "误操作": 1080,
+    "腐蚀穿孔": 1755,
+    "地质灾害": 527,
+    "设备故障": 3490,
+    "材料/焊接缺陷": 726
+  }
+}

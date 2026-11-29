@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_033",
+  "phmsa_original": {
+    "dataset": "gas_transmission",
+    "report_number": "20180032",
+    "operator_name": "TENNESSEE GAS PIPELINE COMPANY",
+    "location_state": "",
+    "local_datetime": "2/22/2018 16:57",
+    "accident_cause": "EQUIPMENT FAILURE",
+    "unintentional_release": "11720",
+    "fatalities": 0,
+    "hospitalized": 0
+  },
+  "type": "FAULT_EQUIP",
+  "severity": 3,
+  "mechanism": "设备故障",
+  "description": "'02/22/2018;  STORM WEATHER CAUSED A LOSS OF COMMERCIAL ELECTRICAL POWER AND COMMUNICATIONS AT TGP STATION 315 AT 16:25 EST OR LATER.  WITH LOSS OF COMMERCIAL POWER, THE STATION ESD SYSTEM FUNCTIONED AS DESIGNED.  16:35 EST, GAS CONTROL NOTIFIED OPERATORS AT MANNED STATION 313 OF STATION 315 COMPRESSOR UNITS FALLING OFF-LINE.  TECHNICIANS WERE IMMEDIATELY DISPATCHED AND ARRIVED AT STATION 315 AT 18:00 EST AND FOUND NATURAL GAS VENTING TO ATMOSPHERE FROM THE STATION BLOW DOWN.  TECHNICIANS FOUND VALVE AS-2 H",
+  "commodity": "NATURAL GAS"
+}

@@ -1,0 +1,224 @@
+{
+  "raw_files": {
+    "gas_distribution": {
+      "n_rows": 1589,
+      "n_columns": 468
+    },
+    "gas_transmission": {
+      "n_rows": 2039,
+      "n_columns": 624
+    },
+    "hazardous_liquid": {
+      "n_rows": 5988,
+      "n_columns": 648
+    },
+    "total_rows": 9616
+  },
+  "jsonl_counts": {
+    "phmsa_test_set": 9616,
+    "matched": 9616
+  },
+  "raw_jsonl_join": {
+    "join_hits": 9616,
+    "join_missing": 0,
+    "duplicate_keys_in_jsonl": 0
+  },
+  "identity": {
+    "unique_dataset_report_number": 9616,
+    "unique_order_id": 8203,
+    "colliding_order_ids": 1413,
+    "records_with_colliding_order_id": 2826,
+    "note": "order_id = PHMSA_{dataset[:3].upper()}_{report_number}; gas_distribution and gas_transmission share the GAS prefix"
+  },
+  "fault_type_mapping": {
+    "distinct_causes": 10,
+    "distinct_unmapped_causes": 6,
+    "records_with_unmapped_cause": 3554,
+    "unmapped_cause_detail": {
+      "CORROSION FAILURE": 1755,
+      "OTHER OUTSIDE FORCE DAMAGE": 719,
+      "MATERIAL FAILURE OF PIPE OR WELD": 624,
+      "OTHER INCIDENT CAUSE": 221,
+      "OTHER ACCIDENT CAUSE": 133,
+      "'PIPE, WELD, OR JOINT FAILURE'": 102
+    },
+    "all_unmapped_default_to": "FAULT_LEAK",
+    "type_distribution": {
+      "FAULT_LEAK": 3554,
+      "FAULT_HIT": 965,
+      "FAULT_GSPT": 1080,
+      "FAULT_RUPTURE": 527,
+      "FAULT_EQUIP": 3490
+    }
+  },
+  "type_mechanism_crosstab": {
+    "FAULT_EQUIP|设备故障": 3490,
+    "FAULT_LEAK|腐蚀穿孔": 1755,
+    "FAULT_GSPT|误操作": 1080,
+    "FAULT_LEAK|其他": 1073,
+    "FAULT_HIT|第三方破坏": 965,
+    "FAULT_LEAK|材料/焊接缺陷": 726,
+    "FAULT_RUPTURE|地质灾害": 527
+  },
+  "severity": {
+    "archived_distribution": {
+      "3": 8412,
+      "1": 271,
+      "5": 246,
+      "4": 687
+    },
+    "coded_recompute_equals_archived": true,
+    "changed_by_5column_rule": 107,
+    "changed_rate": 0.011127,
+    "fatality_ind_yes": 135,
+    "records_with_any_of_5_fatality_columns": 135,
+    "fatality_ind_and_columns_same_count": true,
+    "transition_matrix": {
+      "3->5": 88,
+      "1->5": 14,
+      "4->5": 5
+    },
+    "changed_by_family": {
+      "gas_distribution": 90,
+      "gas_transmission": 15,
+      "hazardous_liquid": 2
+    },
+    "corrected_distribution": {
+      "3": 8324,
+      "5": 353,
+      "1": 257,
+      "4": 682
+    }
+  },
+  "labels": {
+    "total": 9616,
+    "with_expected_primary": 8386,
+    "coverage": 0.872088,
+    "without_expected_primary": 1230,
+    "unmatched_by_family": {
+      "gas_distribution": 245,
+      "gas_transmission": 172,
+      "hazardous_liquid": 813
+    },
+    "unmatched_by_type": {
+      "FAULT_GSPT": 992,
+      "FAULT_LEAK": 151,
+      "FAULT_EQUIP": 47,
+      "FAULT_HIT": 14,
+      "FAULT_RUPTURE": 26
+    },
+    "unmatched_by_severity": {
+      "3": 942,
+      "1": 241,
+      "5": 47
+    },
+    "rule_distribution": {
+      "RULE_EQUIP_PUMP": 3413,
+      "RULE_HYDROTEST_MANDATORY": 2836,
+      "RULE_TPD_POPULATION": 951,
+      "RULE_LEAK_3_WELD": 582,
+      "RULE_LK_4_EXT_CORR": 183,
+      "RULE_HCA_RIVER": 117,
+      "RULE_LEAK_4_WELD": 80,
+      "RULE_GSPT_4": 64,
+      "RULE_RUPTURE_4_GEO": 51,
+      "RULE_LK_5_EXT_CORR": 40,
+      "RULE_EQUIP_PUMP_MINOR": 30,
+      "RULE_GSPT_5": 24,
+      "RULE_RUPTURE_5_GEO": 15
+    },
+    "primary_occupation_distribution": {
+      "OCC_019": 3413,
+      "OCC_034": 2836,
+      "OCC_029": 1147,
+      "OCC_008": 582,
+      "OCC_033": 263,
+      "OCC_031": 64,
+      "OCC_047": 51,
+      "OCC_020": 30
+    },
+    "unmatched_by_type_severity": {
+      "FAULT_GSPT|3": 942,
+      "FAULT_LEAK|1": 151,
+      "FAULT_GSPT|1": 50,
+      "FAULT_EQUIP|5": 47,
+      "FAULT_RUPTURE|1": 26,
+      "FAULT_HIT|1": 14
+    }
+  },
+  "case_sets": {
+    "RQ1_60": {
+      "n": 60,
+      "found_in_corpus": 60,
+      "by_family": {
+        "gas_distribution": 20,
+        "gas_transmission": 20,
+        "hazardous_liquid": 20
+      },
+      "by_severity": {
+        "5": 7,
+        "3": 34,
+        "1": 3,
+        "4": 16
+      },
+      "with_label": 52,
+      "severity_changed_by_correction": 0
+    },
+    "RQ2_30": {
+      "n": 30,
+      "found_in_corpus": 30,
+      "by_family": {
+        "gas_distribution": 10,
+        "gas_transmission": 10,
+        "hazardous_liquid": 10
+      },
+      "by_severity": {
+        "5": 4,
+        "3": 16,
+        "1": 1,
+        "4": 9
+      },
+      "with_label": 28,
+      "severity_changed_by_correction": 0
+    },
+    "RQ3_24": {
+      "n": 24,
+      "found_in_corpus": 24,
+      "by_family": {
+        "gas_distribution": 8,
+        "gas_transmission": 8,
+        "hazardous_liquid": 8
+      },
+      "by_severity": {
+        "5": 4,
+        "3": 12,
+        "1": 1,
+        "4": 7
+      },
+      "with_label": 23,
+      "severity_changed_by_correction": 0
+    },
+    "RQ2_subset_of_RQ1": true,
+    "RQ3_subset_of_RQ2": true,
+    "RQ1_duplicates": 0,
+    "RQ2_duplicates": 0
+  },
+  "hashes": {
+    "PHMSA数据/phmsa_test_set.jsonl": {
+      "sha256": "2bfba755b6088678b27711c03430773a6ae22681bfb2022d88e230a70dfca7e7",
+      "bytes": 9370166
+    },
+    "PHMSA数据/phmsa_test_set_matched.jsonl": {
+      "sha256": "69086b8dd31276d374872664344ce4ccbe3999c6476402c1151d23db37079ccf",
+      "bytes": 10535568
+    },
+    "KB/fault_mapping.json": {
+      "sha256": "1d15a8afd61c4ebba70633d84005e75a675d61d2ce4b405a7930c501b67fa563",
+      "bytes": 47638
+    },
+    "PHMSA数据/phmsa_statistics.json": {
+      "sha256": "ae830f7e1963b2d3d7aaaed4e8a7f8e0f3b2db993b2f82af5411d26a3ac766ac",
+      "bytes": 567
+    }
+  }
+}

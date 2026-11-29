@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_025",
+  "phmsa_original": {
+    "dataset": "gas_transmission",
+    "report_number": "20140126",
+    "operator_name": "PACIFIC GAS & ELECTRIC CO",
+    "location_state": "",
+    "local_datetime": "10/24/2014 7:28",
+    "accident_cause": "EXCAVATION DAMAGE",
+    "unintentional_release": "92000",
+    "fatalities": 0,
+    "hospitalized": 0
+  },
+  "type": "FAULT_HIT",
+  "severity": 4,
+  "mechanism": "第三方破坏",
+  "description": "'AT 0732 HOURS ON OCT. 24, 2014, PG&E WAS INFORMED OF A THIRD-PARTY DIG IN NEAR WIBLE ROAD AND HOUGHTON ROAD  IN BAKERSFIELD. A THIRD PARTY FURROWING A FIELD STRUCK TRANSMISSION LINE L-300A CAUSING AN UNINTENTIONAL RELEASE OF NATURAL GAS. L-300A IS A 34-INCH LINE LOCATED DOWNSTREAM OF MILE POINT 270.85, DURING THE INCIDENT, VALVES AT MP 270.85 AND MP278.70 WERE CLOSED AND THE BLOWOFF VALVES (AT BOTH LOCATIONS) WERE OPENED TO EXPEDITE DEPRESSURIZING OF APPROXIMATELY 8 MILES OF THE PIPE. THE FLOW OF GAS STOPP",
+  "commodity": "NATURAL GAS"
+}

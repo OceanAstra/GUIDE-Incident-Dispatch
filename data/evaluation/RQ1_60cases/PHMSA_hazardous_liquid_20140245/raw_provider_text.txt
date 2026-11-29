@@ -1,0 +1,1 @@
+{"action":"FINAL","final_dispatch":{"primary":"OCC_033","support":["OCC_006","OCC_008"],"crew":"CREW_EMERGENCY","engineer":"","escalation":"REQUIRED","actions":["隔离已执行，确认管线排空置换状态","开挖暴露Tank 876 Line 22阀门区域泄漏点","评估腐蚀穿孔范围，制定补焊/换管方案","NDT检测周边管段腐蚀状况","持续回收残余油品，监测土壤污染范围"],"confidence":0.88}}

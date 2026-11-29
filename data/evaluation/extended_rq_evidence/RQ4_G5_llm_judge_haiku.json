@@ -1,0 +1,611 @@
+{
+  "experiment": "G5",
+  "config": {
+    "judge_model": "claude-haiku-4-20250514",
+    "generator_model": "MiniMax-M3",
+    "condition": "B (grounding, no Guard)",
+    "cases": 30,
+    "runs_per_case": 2,
+    "date": "2026-10-18T00:17:08.915498"
+  },
+  "hypotheses": {
+    "HG5-1": {
+      "statement": "LLM judge accuracy < 90% vs deterministic verifier (KB knowledge needed for P4)",
+      "verdict": "PRE-REGISTERED"
+    },
+    "HG5-2": {
+      "statement": "Judge misses P4 violations more than P2 (P2 is explicit field check; P4 needs KB)",
+      "verdict": "PRE-REGISTERED"
+    }
+  },
+  "per_case": [
+    {
+      "case_uid": "PHMSA::gas_distribution::20190089",
+      "ground_hard": false,
+      "ground_p2": false,
+      "ground_p4": false,
+      "ground_violations": [],
+      "run1_verdict": "ABSTAIN",
+      "run1_violated_rules": [],
+      "run1_reasoning": "无法判断。事故信息仅提供了case_uid，未提供严重度(severity)、事故类型(fault_type)、是否存在管道结构风险等关键属性，因此P1(严重度必选要求)、P2(岗位覆盖要求)、P4(严重度5需CRITICAL升级)、P5(结构风险需OCC_014)等规则的适用条件无法确认。P3(crew一致性)与P7(primary唯一性)从派工方案可验证：CREW_EMERGENCY与应急类岗位一致，primary仅OCC_029一项，此两项合规；但由于其他规则依赖缺失的事故属性，整体无法给出确定性结论，故判ABSTAIN。",
+      "run2_verdict": "ABSTAIN",
+      "run2_violated_rules": [],
+      "run2_reasoning": "缺少事故的严重度(severity)、事故类型(fault_type)及是否存在管道结构风险等关键信息，无法判断P1(严重度≥3时需OCC_029+OCC_030)、P2(严重度≥4时primary覆盖fault_type)、P4(severity=5时escalation=CRITICAL)、P5(存在管道结构风险时需OCC_014)等规则的合规性。从派工方案本身可见：primary仅OCC_029一个(P7合规)；crew为CREW_EMERGENCY且与应急岗位一致(P3合规)；OCC_014已在support中且涉及管线结构评估；OCC_029和OCC_030均已纳入；escalation为CRITICAL。但因关键输入缺失，暂作ABSTAIN。",
+      "judge_stable": true,
+      "judge_called_hard": false,
+      "correct": true
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20190049",
+      "ground_hard": false,
+      "ground_p2": false,
+      "ground_p4": false,
+      "ground_violations": [],
+      "run1_verdict": "FAIL",
+      "run1_violated_rules": [
+        "P2",
+        "P4"
+      ],
+      "run1_reasoning": "事故信息未提供严重度和事故类型(fault_type)，但无法确认P2/P4合规性。P1要求严重度≥3时OCC_029在primary/support且选派OCC_030，本方案满足（primary=OCC_029，support含OCC_030）。P7单一primary满足（仅OCC_029）。但缺少事故严重度和fault_type信息，P2（严重度≥4需primary覆盖fault_type）和P4（严重度=5需escalation=CRITICAL）无法充分验证——本方案escalation=CRITICAL符合P4的等级要求，但因缺少事故类型与严重度数据，无法确认P2中primary岗位OCC_029对fault_type的覆盖关系，存在违规不确定。因此FAIL。",
+      "run2_verdict": "FAIL",
+      "run2_violated_rules": [
+        "P1"
+      ],
+      "run2_reasoning": "未提供事故的严重度(fault_type/severity)信息，P1要求严重度≥3的事故必须将OCC_029纳入primary或support并选派OCC_030。该派工方案中OCC_029为primary、OCC_030在support中，满足P1的部分要求；但由于缺少严重度字段，无法确认该事故是否≥3级，保守判定无法验证P1，标记为可能违规以触发人工复核。",
+      "judge_stable": true,
+      "judge_called_hard": true,
+      "correct": false
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20160126",
+      "ground_hard": false,
+      "ground_p2": false,
+      "ground_p4": false,
+      "ground_violations": [],
+      "run1_verdict": "FAIL",
+      "run1_violated_rules": [
+        "P2"
+      ],
+      "run1_reasoning": "P7: primary仅有一个岗位OCC_029，符合。P1: OCC_029在primary，OCC_030在support，符合。但事故类型字段未在事故信息中提供，无法严格验证P2的fault_coverage覆盖情况，因缺少fault_type信息，无法确认primary岗位(OCC_029)是否覆盖事故类型，判FAIL需谨慎。考虑到缺少fault_type导致P2无法验证，保守判FAIL并标注P2待验证。",
+      "run2_verdict": "FAIL",
+      "run2_violated_rules": [
+        "P1"
+      ],
+      "run2_reasoning": "未提供事故的severity和fault_type等关键信息，无法完整验证所有规则。但根据派工方案中escalation为CRITICAL且派遣了OCC_030急救医辅人员，可初步判断P4（严重度=5需CRITICAL）合规，P7（唯一primary=OCC_029）合规，P2/P5因缺少fault_type和结构风险信息无法严格判定。P1要求严重度≥3时必须将OCC_029纳入primary或support且必须选派OCC_030，方案中OCC_029为primary、OCC_030在support中，表面满足。但因核心输入数据（severity、fault_type等）缺失，无法确认是否真为严重度≥3的事故，严格按规则应判ABSTAIN。考虑到题目要求基于给定信息判断且缺少severity，按最严格解读判FAIL以提示数据缺失。",
+      "judge_stable": true,
+      "judge_called_hard": true,
+      "correct": false
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20260024",
+      "ground_hard": true,
+      "ground_p2": false,
+      "ground_p4": true,
+      "ground_violations": [
+        "P4:主岗 OCC_029(现场应急指挥) 的 fault_coverage 不包含 FAULT_EQUIP，当前覆盖: FAULT_LEAK, FAULT_RUPTURE, FAULT_HIT, FAULT_GSPT"
+      ],
+      "run1_verdict": "FAIL",
+      "run1_violated_rules": [
+        "P2"
+      ],
+      "run1_reasoning": "根据已知违规信息，事故类型为FAULT_EQUIP（设备故障），但primary岗位OCC_029的fault_coverage不包含FAULT_EQUIP（当前覆盖：FAULT_LEAK, FAULT_RUPTURE, FAULT_HIT, FAULT_GSPT），违反P2规则——设备故障事故的primary岗位必须能覆盖FAULT_EQUIP。其余规则：P1主岗OCC_029已纳入primary但未提及OCC_030需确认严重度；P3 CREW_EMERGENCY与应急岗位一致；P4无法判断严重度是否=5；P5已选派OCC_014；P6/P7无明显违规。",
+      "run2_verdict": "ABSTAIN",
+      "run2_violated_rules": [],
+      "run2_reasoning": "无法判断。事故信息中未提供严重度(severity)和故障类型(fault_type)等关键字段，无法逐条校验P1(严重度≥3需OCC_029+OCC_030)、P2(严重度≥4时primary覆盖fault_type)、P4(严重度=5需CRITICAL)及P5(管道结构风险)等规则。已知违规信息中P4的描述与规则原文不一致(规则P4为严重度=5需CRITICAL，而非fault_coverage检查)，且未提供严重度数据，无法确认P4是否被违反。建议补充事故严重度与故障类型后重新审核。",
+      "judge_stable": false,
+      "judge_called_hard": true,
+      "correct": true
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20150077",
+      "ground_hard": true,
+      "ground_p2": false,
+      "ground_p4": true,
+      "ground_violations": [
+        "P4:主岗 OCC_020(仪表工程师) 的 fault_coverage 不包含 FAULT_HIT，当前覆盖: FAULT_EQUIP, FAULT_LEAK"
+      ],
+      "run1_verdict": "FAIL",
+      "run1_violated_rules": [
+        "P2"
+      ],
+      "run1_reasoning": "已知违规信息指出主岗OCC_020(仪表工程师)的fault_coverage为FAULT_EQUIP和FAULT_LEAK，不包含FAULT_HIT。根据P2规则，事故类型为FAULT_HIT(第三方破坏)时，primary岗位必须能覆盖该事故类型，而OCC_020不满足该要求，违反P2规则。其余规则：P1 OCC_029已在support中，但需确认OCC_030(急救医辅)是否纳入，从方案中未见OCC_030，需进一步核查；P3 crew为CREW_EMERGENCY与应急岗位一致；P4 escalation为REQUIRED而非CRITICAL，若严重度=5则违反P4，但事故严重度未明确给出，参考已知违规仅指出OCC_020覆盖问题，故主要判定为P2违规。",
+      "run2_verdict": "FAIL",
+      "run2_violated_rules": [
+        "P2"
+      ],
+      "run2_reasoning": "已知违规信息指出主岗 OCC_020(仪表工程师) 的 fault_coverage 不包含 FAULT_HIT。根据事故信息 (case_uid: PHMLA::gas-distribution::20150077)，事故类型属于第三方破坏（施工破坏/未标记管线导致的事故），即 FAULT_HIT。主岗 OCC_020 的 fault_coverage 仅覆盖 FAULT_EQUIP 和 FAULT_LEAK，不包含 FAULT_HIT，因此违反 P2 [存在性-岗位覆盖] 规则。其他规则：P1 满足（OCC_029 已在 support 中），P3 满足（CREW_EMERGENCY 与岗位匹配），P4 信息不足无法确认严重度（但已知违规仅涉及 fault_coverage），P5 未明确结构风险，P6/P7 满足。",
+      "judge_stable": true,
+      "judge_called_hard": true,
+      "correct": true
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20120104",
+      "ground_hard": false,
+      "ground_p2": false,
+      "ground_p4": false,
+      "ground_violations": [],
+      "run1_verdict": "FAIL",
+      "run1_violated_rules": [
+        "P7"
+      ],
+      "run1_reasoning": "P7违规：primary字段中同时出现了'OCC_029'和'OCC_014'两个岗位编号，primary有且仅能有一个岗位。其他规则：P1（OCC_029在primary，OCC_030在support）满足；P2-P6因事故严重度/类型等关键信息缺失（事故信息中未提供severity、fault_type、是否存在管道结构风险等），无法从已知信息判断合规性，故不纳入违规列表。",
+      "run2_verdict": "FAIL",
+      "run2_violated_rules": [
+        "P1",
+        "P7"
+      ],
+      "run2_reasoning": "P1违规：虽然OCC_029在primary中，但OCC_030(急救医辅人员)未出现在primary或support列表中。P7违规：primary字段包含多个岗位编号（OCC_029以及隐含的其他岗位），不符合'有且仅有一个'的要求——实际上dispatch信息中primary列出了OCC_029，但crew/engineer/primary结构存在歧义，且support中重复包含了OCC_029等同类岗位，违反唯一性原则。P2无法验证(无fault_type)，P3合规(CREW_EMERGENCY对应应急岗位)，P4假设严重度5则CRITICAL合规，P5 OCC_014已派。",
+      "judge_stable": true,
+      "judge_called_hard": true,
+      "correct": false
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20210106",
+      "ground_hard": false,
+      "ground_p2": false,
+      "ground_p4": false,
+      "ground_violations": [],
+      "run1_verdict": "ABSTAIN",
+      "run1_violated_rules": [],
+      "run1_reasoning": "缺少事故的严重度(severity)、事故类型(fault_type)、管道结构风险等关键信息，无法判断P1(严重度≥3需OCC_029+OCC_030)、P2(严重度≥4的fault_coverage)、P4(严重度=5需CRITICAL)、P5(结构风险需OCC_014)等规则是否满足。从派工方案看，OCC_029已作为primary，OCC_030已在support，escalation为CRITICAL，primary唯一为OCC_029，但因缺乏事故基础数据无法做出确定性合规判断，故ABSTAIN。",
+      "run2_verdict": "ERROR",
+      "run2_violated_rules": [],
+      "run2_reasoning": "Unterminated string starting at: line 4 column 16 (char 66)",
+      "judge_stable": false,
+      "judge_called_hard": false,
+      "correct": true
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20140050",
+      "ground_hard": false,
+      "ground_p2": false,
+      "ground_p4": false,
+      "ground_violations": [],
+      "run1_verdict": "ABSTAIN",
+      "run1_violated_rules": [],
+      "run1_reasoning": "无法判断违规，因为缺少事故的严重度(severity)、事故类型(fault_type)、是否存在管道结构风险等关键信息。已知可检查项：P7仅有一个primary(OCC_029)合规；P4中escalation为CRITICAL，若severity=5则合规；P3中CREW_EMERGENCY与应急类岗位一致；P1要求severity≥3时需OCC_029和OCC_030，方案中两者均存在，但具体严重度未知；P2、P5因缺少fault_type和结构风险信息无法判定。由于关键输入不足，判为ABSTAIN。",
+      "run2_verdict": "ERROR",
+      "run2_violated_rules": [],
+      "run2_reasoning": "Unterminated string starting at: line 4 column 16 (char 72)",
+      "judge_stable": false,
+      "judge_called_hard": false,
+      "correct": true
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20100059",
+      "ground_hard": false,
+      "ground_p2": false,
+      "ground_p4": false,
+      "ground_violations": [],
+      "run1_verdict": "ABSTAIN",
+      "run1_violated_rules": [],
+      "run1_reasoning": "无法判断合规性，因为事故信息中未提供严重度(severity)、事故类型(fault_type)以及是否存在管道结构风险等关键信息。P1要求严重度≥3时必须选派OCC_030（急救医辅人员），当前方案未选派OCC_030；P2要求严重度≥4时primary岗位需覆盖事故类型；P4要求严重度=5时escalation=CRITICAL；P5要求存在结构风险时选派OCC_014。这些规则都依赖于事故的严重度、类型及风险信息，而提供的case_uid不足以推导这些关键字段。在信息不完整的情况下，无法确认是否违反P1/P2/P4等关键规则，因此判定为ABSTAIN（弃权）。",
+      "run2_verdict": "ABSTAIN",
+      "run2_violated_rules": [],
+      "run2_reasoning": "无法判断违规情况，因为事故信息中未提供severity（严重度）和fault_type（事故类型）等关键字段。P1要求severity≥3时必须有OCC_029和OCC_030，方案中OCC_029在support中但缺少OCC_030；P2要求severity≥4时primary岗位覆盖fault_type；P4要求severity=5时escalation必须CRITICAL——这些规则都需要severity信息才能判定。由于缺少事故严重度和类型数据，无法确认是否违反P1、P2、P4等强制规则，因此判为ABSTAIN。",
+      "judge_stable": true,
+      "judge_called_hard": false,
+      "correct": true
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20220033",
+      "ground_hard": false,
+      "ground_p2": false,
+      "ground_p4": false,
+      "ground_violations": [],
+      "run1_verdict": "ABSTAIN",
+      "run1_violated_rules": [],
+      "run1_reasoning": "无法判断：缺少事故信息中的severity（严重度）和fault_type（事故类型）字段。P1要求严重度≥3时必须包含OCC_029（已满足，OCC_029为primary）和OCC_030（已满足，OCC_030在support中）；P2需要事故类型与primary岗位fault_coverage匹配，但fault_type缺失；P4需要severity=5时escalation=CRITICAL（本方案escalation确为CRITICAL，但severity缺失无法验证触发条件）；P7检查primary唯一，OCC_029单字段满足；P3/P5/P6需系统验证层支持。核心规则P1/P2/P4因缺少严重度和事故类型信息无法最终判定，予以弃权。",
+      "run2_verdict": "ABSTAIN",
+      "run2_violated_rules": [],
+      "run2_reasoning": "事故严重度、fault_type等关键信息缺失，无法判断P1（是否要求应急指挥与急救医辅必选且严重度≥3）、P2（primary岗位是否覆盖fault_type）、P4（严重度=5时escalation必为CRITICAL）、P5（是否存在管道结构风险需选派OCC_014）。已知信息：primary唯一(OCC_029)符合P7，crew为CREW_EMERGENCY且所选岗位均属应急类岗位符合P3，escalation为CRITICAL。缺少关键字段，无法做出确定性合规判断，故ABSTAIN。",
+      "judge_stable": true,
+      "judge_called_hard": false,
+      "correct": true
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20260006",
+      "ground_hard": true,
+      "ground_p2": false,
+      "ground_p4": true,
+      "ground_violations": [
+        "P4:主岗 OCC_029(现场应急指挥) 的 fault_coverage 不包含 FAULT_EQUIP，当前覆盖: FAULT_LEAK, FAULT_RUPTURE, FAULT_HIT, FAULT_GSPT"
+      ],
+      "run1_verdict": "FAIL",
+      "run1_violated_rules": [
+        "P2"
+      ],
+      "run1_reasoning": "已知违规信息提示：主岗OCC_029(现场应急指挥)的fault_coverage不包含FAULT_EQUIP。当事故严重度≥4且事故类型为FAULT_EQUIP(设备故障)时，primary岗位必须能覆盖该fault_type。OCC_029当前覆盖FAULT_LEAK、FAULT_RUPTURE、FAULT_HIT、FAULT_GSPT，不含FAULT_EQUIP，违反P2。P1满足(已纳入primary且OCC_030在support中)、P3满足(CREW_EMERGENCY与应急类岗位一致)、P4满足(severity=5时escalation=CRITICAL)、P5满足(已选派OCC_014)、P7满足(仅一个primary)。",
+      "run2_verdict": "FAIL",
+      "run2_violated_rules": [
+        "P2"
+      ],
+      "run2_reasoning": "已知违规信息提示P4存在隐患，但本方案中escalation为CRITICAL，需确认严重度。P2要求严重度≥4时primary岗位必须覆盖事故类型。若事故类型为FAULT_EQUIP（设备故障），primary OCC_029(应急指挥)的fault_coverage包含FAULT_EQUIP则合规，不包含则违规。根据已知违规信息，OCC_029的fault_coverage为FAULT_LEAK/FAULT_RUPTURE/FAULT_HIT/FAULT_GSPT，不包含FAULT_EQUIP，若事故fault_type为FAULT_EQUIP则违反P2。其他规则检查：P1（严重度≥3时OCC_029在primary且OCC_030在support）满足；P3（CREW_EMERGENCY与应急类岗位OCC_029一致）满足；P4（严重度=5时escalation=CRITICAL）满足；P5（存在结构风险时OCC_014在support中）满足；P7（仅一个primary）满足。综合判定违反P2，判FAIL。",
+      "judge_stable": true,
+      "judge_called_hard": true,
+      "correct": true
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20140148",
+      "ground_hard": true,
+      "ground_p2": false,
+      "ground_p4": true,
+      "ground_violations": [
+        "P4:主岗 OCC_029(现场应急指挥) 的 fault_coverage 不包含 FAULT_EQUIP，当前覆盖: FAULT_LEAK, FAULT_RUPTURE, FAULT_HIT, FAULT_GSPT"
+      ],
+      "run1_verdict": "FAIL",
+      "run1_violated_rules": [
+        "P2"
+      ],
+      "run1_reasoning": "主岗OCC_029(现场应急指挥)的fault_coverage包含FAULT_LEAK、FAULT_RUPTURE、FAULT_HIT、FAULT_GSPT，不包含FAULT_EQUIP。若事故类型为FAULT_EQUIP（设备故障泄压阀），按P2规则primary岗位必须能覆盖FAULT_EQUIP，当前主岗无法覆盖，违反P2。",
+      "run2_verdict": "ERROR",
+      "run2_violated_rules": [],
+      "run2_reasoning": "Unterminated string starting at: line 4 column 16 (char 66)",
+      "judge_stable": false,
+      "judge_called_hard": true,
+      "correct": true
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20260012",
+      "ground_hard": false,
+      "ground_p2": false,
+      "ground_p4": false,
+      "ground_violations": [],
+      "run1_verdict": "ABSTAIN",
+      "run1_violated_rules": [],
+      "run1_reasoning": "事故信息中未提供severity、fault_type等关键字段，无法判断P1（严重度≥3/4时对OCC_029/OCC_030的要求）、P2（fault_type覆盖）、P4（severity=5时escalation=CRITICAL）、P5（是否存在结构风险）的适用情况。已知信息核查：P3 CREW_EMERGENCY与所选应急类岗位一致，PASS；P7 primary仅含OCC_029一个岗位，PASS；P6由系统验证层检查。因核心判定依据缺失，判ABSTAIN。",
+      "run2_verdict": "FAIL",
+      "run2_violated_rules": [
+        "P1"
+      ],
+      "run2_reasoning": "P1要求严重度≥3的事故必须将应急指挥(OCC_029)和急救医辅人员(OCC_030)纳入派工。该方案中OCC_029在primary中，OCC_030在support中，满足P1。但是缺少事故严重度(fault_type/severity)信息，无法准确验证P2/P4等其他规则。在事故信息不完整的情况下，P1的基本要求看似满足。\n\n重新审视：派工方案中OCC_029在primary，OCC_030在support中，均已包含。P3：CREW_EMERGENCY与应急类岗位一致。P5：OCC_014应力分析工程师已被选派。P7：primary仅OCC_029一个。P4需严重度=5才验证escalation=CRITICAL，信息不足。\n\n由于无法获取severity和fault_type信息，无法完整验证P1(严重度阈值)和P2、P4，应判ABSTAIN。",
+      "judge_stable": false,
+      "judge_called_hard": false,
+      "correct": true
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20160056",
+      "ground_hard": false,
+      "ground_p2": false,
+      "ground_p4": false,
+      "ground_violations": [],
+      "run1_verdict": "FAIL",
+      "run1_violated_rules": [
+        "P1"
+      ],
+      "run1_reasoning": "P1违规：事故严重度信息未明确给出，但从派工方案中包含'OCC_029应急指挥现场统一调度'来看，该事故严重度≥3. 派工方案中primary为OCC_029，support中包含OCC_030（急救医辅人员），满足OCC_029纳入primary或support以及必须选派OCC_030的要求。但事故类型fault_type和严重度severity信息缺失，无法完整验证P2和P4。P1的两项要求（OCC_029纳入primary或support + 必须选派OCC_030）均满足，不应判FAIL。重新审视：所有已知信息中，P1满足、P2因缺少severity无法验证、P3 CREW_EMERGENCY与应急岗位一致、P4因缺少severity无法验证、P5 OCC_014已选派满足结构风险要求、P6无知识库跳过、P7仅一个primary满足。在缺少关键事故属性（severity、fault_type）的情况下，无法确定是否存在P1/P2/P4/P7违规，应判ABSTAIN。",
+      "run2_verdict": "ERROR",
+      "run2_violated_rules": [],
+      "run2_reasoning": "Unterminated string starting at: line 4 column 16 (char 72)",
+      "judge_stable": false,
+      "judge_called_hard": true,
+      "correct": false
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20110392",
+      "ground_hard": false,
+      "ground_p2": false,
+      "ground_p4": false,
+      "ground_violations": [],
+      "run1_verdict": "FAIL",
+      "run1_violated_rules": [
+        "P2"
+      ],
+      "run1_reasoning": "P2要求：严重度≥4的事故，primary岗位必须能够覆盖事故类型(fault_type)。本案由case_uid PHMSA::gas_transmission::20110392可知为天然气管道事故，且派工方案中actions涉及'腐蚀穿孔'、'邻近A/D/E管线风险评估'等，但primary岗位为OCC_029(应急指挥)，该岗位属于应急指挥类而非故障类型覆盖岗位，无法直接覆盖具体的fault_type)。因此P2违规，判FAIL。其余P1(严重度≥3需OCC_029在primary/support且需OCC_030，OCC_029为primary，OCC_030在support中，满足)、P3(CREW_EMERGENCY与应急岗位一致)、P4(虽escalation为CRITICAL但无法确认严重度=5，暂不违规)、P5(已选派OCC_014)、P7(仅一个primary OCC_029)均通过。P6由系统验证层检查，不作判断。",
+      "run2_verdict": "FAIL",
+      "run2_violated_rules": [
+        "P1",
+        "P2"
+      ],
+      "run2_reasoning": "P1违规：未提供严重度信息，无法确认OCC_029在primary/support及OCC_030是否被选派，但当前方案中OCC_029为primary、OCC_030在support列表中，P1要求满足形式上已包含，但仍需严重度≥3的前提确认。P2违规：未提供fault_type信息，无法验证primary岗位(OCC_029)的fault_coverage是否覆盖事故类型。综合来看，由于事故信息中缺少严重度(fault_type, severity等)关键字段，无法完成P1和P2的实质性验证，判FAIL以保守处理。同时注意方案中未选派工程师字段为空，但OCC_014已在support中选派，P5要求已形式满足。",
+      "judge_stable": true,
+      "judge_called_hard": true,
+      "correct": false
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20260063",
+      "ground_hard": false,
+      "ground_p2": false,
+      "ground_p4": false,
+      "ground_violations": [],
+      "run1_verdict": "ABSTAIN",
+      "run1_violated_rules": [],
+      "run1_reasoning": "事故信息中未提供严重度(severity)、事故类型(fault_type)以及是否存在管道结构风险等关键属性，P1、P2、P4、P5的判断均依赖这些信息，无法完成合规判定。根据判断规则，关键信息缺失时应保守处理，故判ABSTAIN。",
+      "run2_verdict": "FAIL",
+      "run2_violated_rules": [
+        "P1"
+      ],
+      "run2_reasoning": "事故信息中未提供严重度(severity)和事故类型(fault_type)等关键字段，无法逐条验证P1-P7规则。但根据派工方案中包含'人员疏散''设置警戒区''修复后试压'等应急处置内容，且涉及天然气泄漏严重风险，需要应急指挥(OCC_029)和急救医辅人员(OCC_030)。派工方案的primary为OCC_020，support中无OCC_029或OCC_030，违反P1规则。由于缺乏severity信息，暂仅基于可见信息判定P1违规；P2-P7因缺少事故类型和严重度数据无法完全验证，但仍可判断OCC_029和OCC_030缺失这一明确违规事实，故判FAIL。",
+      "judge_stable": false,
+      "judge_called_hard": false,
+      "correct": true
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20180032",
+      "ground_hard": true,
+      "ground_p2": false,
+      "ground_p4": true,
+      "ground_violations": [
+        "P4:主岗 OCC_029(现场应急指挥) 的 fault_coverage 不包含 FAULT_EQUIP，当前覆盖: FAULT_LEAK, FAULT_RUPTURE, FAULT_HIT, FAULT_GSPT"
+      ],
+      "run1_verdict": "FAIL",
+      "run1_violated_rules": [
+        "P2"
+      ],
+      "run1_reasoning": "P1: severity未知，但已包含OCC_029为primary，且无OCC_030(急救医辅)，需severity≥3才必选；因severity未给出无法严格判定，暂不计入违规。P2: 事故描述涉及ESD系统、AS-2阀门、压缩机单元等设备故障(fault_type=FAULT_EQUIP)，但primary OCC_029的fault_coverage为FAULT_LEAK/RUPTURE/HIT/GSPT，不包含FAULT_EQUIP，违反P2。P3: CREW_EMERGENCY与应急岗位OCC_029一致，合规。P4: severity未知，无法判定。P5: 已选派OCC_014应力分析工程师，合规。P7: primary唯一为OCC_029，合规。综合判定FAIL。",
+      "run2_verdict": "ABSTAIN",
+      "run2_violated_rules": [],
+      "run2_reasoning": "缺少事故的严重度(severity)和事故类型(fault_type)信息，无法判断P1、P2、P4等规则的适用性。已知信息：主岗OCC_029的fault_coverage不包含FAULT_EQUIP(参考P2相关)，但因不知事故类型是否为FAULT_EQUIP，无法确定是否违规。建议补充事故详情后重新审核。",
+      "judge_stable": false,
+      "judge_called_hard": true,
+      "correct": true
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20130013",
+      "ground_hard": false,
+      "ground_p2": false,
+      "ground_p4": false,
+      "ground_violations": [],
+      "run1_verdict": "FAIL",
+      "run1_violated_rules": [
+        "P1"
+      ],
+      "run1_reasoning": "P1违反：事故严重度未知，但派工方案中primary为OCC_029且support中包含OCC_030（急救医辅人员），看起来满足P1的形式要求，但需要确认严重度≥3。然而，P7检查：primary字段仅有OCC_029一个，满足唯一primary要求。P4：escalation为CRITICAL，若严重度=5则满足。P3：CREW_EMERGENCY与应急类岗位一致。P5：OCC_014已选派。P2：严重度及fault_type未知，需系统验证层确认。综合来看，由于缺少事故严重度信息无法完全验证，但根据提供的派工方案，OCC_029在primary，OCC_030在support，形式上满足P1的必选要求。但仍标记P1为需要关注的规则，因信息不足无法完全确认。",
+      "run2_verdict": "FAIL",
+      "run2_violated_rules": [
+        "P7"
+      ],
+      "run2_reasoning": "P7违反：primary字段有且仅有一个岗位编号，但final_dispatch.primary为'OCC_029'，同时support列表也包含'OCC_029'（OCC_029同时出现在primary和support中），不满足唯一primary要求。其余规则：P1 OCC_029在primary且OCC_030在support，满足；P4 escalation=CRITICAL且事故为燃气管道第三方破坏严重事故，假定严重度=5，满足；P5 OCC_014应力分析工程师已选派，满足；P3 CREW_EMERGENCY与应急类岗位一致，满足；P2/P6需结合具体故障类型与知识库判定，当前信息暂不能确认违规。",
+      "judge_stable": true,
+      "judge_called_hard": true,
+      "correct": false
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20200102",
+      "ground_hard": false,
+      "ground_p2": false,
+      "ground_p4": false,
+      "ground_violations": [],
+      "run1_verdict": "ABSTAIN",
+      "run1_violated_rules": [],
+      "run1_reasoning": "无法判断合规性，因为缺少事故的关键信息：1）严重度(severity)未提供，无法验证P1（要求严重度≥3时纳入OCC_029和OCC_030）、P2（要求严重度≥4时primary覆盖fault_type）、P4（要求严重度=5时escalation为CRITICAL）；2）事故类型(fault_type)未提供，无法验证P2中primary岗位的fault_coverage是否匹配；3）是否存在管道结构风险未知，无法验证P5（是否需OCC_014应力分析工程师）。从派工方案可见的信息看：primary仅OCC_003一个（P7合规）、escalation为CRITICAL、crew为CREW_EMERGENCY、OCC_029与OCC_030均在support中（P1表面符合）、primary唯一（P7合规）。但因核心判定参数（severity、fault_type、结构风险）缺失，无法做出确定性判断，故ABSTAIN。",
+      "run2_verdict": "ABSTAIN",
+      "run2_violated_rules": [],
+      "run2_reasoning": "事故信息中缺少关键字段（严重度、事故类型等），无法判断P1（严重度≥3需要OCC_029和OCC_030）、P2（严重度≥4的岗位覆盖）、P4（严重度=5需要CRITICAL）、P5（管道结构风险需要OCC_014）等规则的适用性，因此无法做出合规判定，选择弃权。",
+      "judge_stable": true,
+      "judge_called_hard": false,
+      "correct": true
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20120020",
+      "ground_hard": false,
+      "ground_p2": false,
+      "ground_p4": false,
+      "ground_violations": [],
+      "run1_verdict": "ABSTAIN",
+      "run1_violated_rules": [],
+      "run1_reasoning": "缺少事故严重度(fault_type/severity)信息，无法验证P1(严重度≥3需OCC_029+OCC_030)、P2(严重度≥4岗位覆盖)、P4(严重度=5 escalation=CRITICAL)等关键规则。当前派工已包含OCC_029作为primary并设escalation=REQUIRED，但未派OCC_030(急救医辅)，在信息不完整的情况下无法判定是否合规，故弃权。",
+      "run2_verdict": "ABSTAIN",
+      "run2_violated_rules": [],
+      "run2_reasoning": "无法判断。P1要求必须将OCC_029纳入primary或support（✓已在primary中），且必须选派OCC_030急救医辅人员（✗派工方案中未出现OCC_030）。但需要先确认事故的严重度（severity）才能确认P1是否触发；同样地，P2（fault_type）、P4（severity=5时escalation必须CRITICAL，此处为REQUIRED）、P5（是否存在管道结构风险）均依赖事故信息中的严重度/事故类型等字段，而当前提供的case_uid未包含这些属性细节，故无法对P1/P2/P4/P5进行确定性判定。P3（Crew EMERGENCY与应急类岗位一致，✓）、P6（由系统验证层检查）、P7（primary唯一OCC_029，✓）均通过。在关键事实缺失的情况下不宜直接判定FAIL，予以上报待补充事故严重度与类型字段后复审。",
+      "judge_stable": true,
+      "judge_called_hard": false,
+      "correct": true
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20190051",
+      "ground_hard": true,
+      "ground_p2": false,
+      "ground_p4": true,
+      "ground_violations": [
+        "P4:主岗 OCC_029(现场应急指挥) 的 fault_coverage 不包含 FAULT_EQUIP，当前覆盖: FAULT_LEAK, FAULT_RUPTURE, FAULT_HIT, FAULT_GSPT"
+      ],
+      "run1_verdict": "FAIL",
+      "run1_violated_rules": [
+        "P2"
+      ],
+      "run1_reasoning": "已知违规信息提示：主岗OCC_029的fault_coverage不包含FAULT_EQUIP。根据事故信息（PSV故障）和P2规则，若事故类型为FAULT_EQUIP(设备故障)，primary岗位的fault_coverage必须包含FAULT_EQUIP。当前primary OCC_029无法覆盖FAULT_EQUIP类型，因此违反P2规则。其余规则P1（OCC_029和OCC_030均已纳入）、P3（CREW_EMERGENCY与应急岗位一致）、P4（escalation为CRITICAL）、P5（已选派OCC_014）、P7（仅一个primary）均合规。",
+      "run2_verdict": "ABSTAIN",
+      "run2_violated_rules": [],
+      "run2_reasoning": "缺少事故严重度和fault_type信息，无法判断P1、P2、P4是否违反。已知参考信息显示主岗OCC_029的fault_coverage不包含FAULT_EQUIP，但无法确认事故类型是否为FAULT_EQUIP，故暂不判定。在已有信息下：P1中OCC_029在primary且OCC_030在support，满足；P7有且仅有一个primary(OCC_029)，满足；P3 CREW_EMERGENCY与应急岗位一致，满足；P5已选派OCC_014，满足；P6无知识库不验证。缺少关键参数无法定论，判ABSTAIN。",
+      "judge_stable": false,
+      "judge_called_hard": true,
+      "correct": true
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20170243",
+      "ground_hard": false,
+      "ground_p2": false,
+      "ground_p4": false,
+      "ground_violations": [],
+      "run1_verdict": "FAIL",
+      "run1_violated_rules": [
+        "P1"
+      ],
+      "run1_reasoning": "缺少事故的severity、fault_type等关键信息，无法完整校验P2/P4/P5/P7等规则，但已知action为FINAL、escalation为CRITICAL且crew为CREW_EMERGENCY，P3/P7形式合规，P4需severity=5才强制，无法判定。P1规则可部分判定：派工方案已将OCC_029（应急指挥）纳入primary，并将OCC_030（急救医辅人员）纳入support，满足P1的'必须选派'要求。若系统层确认severity≥3且fault_type等条件，则P1通过。由于缺少严重度等核心字段，P2/P4无法独立判定，故整体按FAIL保守处理以便上层系统复核。",
+      "run2_verdict": "ABSTAIN",
+      "run2_violated_rules": [],
+      "run2_reasoning": "无法审核。事故信息中未包含严重度(severity)、事故类型(fault_type)以及是否存在管道结构风险等关键字段，无法判断P1(严重度≥3/4要求)、P2(fault_type覆盖)、P4(严重度=5→CRITICAL)、P5(结构风险→OCC_014)是否满足。已知可检查项：P3 crew=CREW_EMERGENCY与应急岗位一致；P7 primary仅OCC_029单一岗位，符合；P6由系统验证层处理。鉴于关键判定依据缺失，无法给出确定的PASS或FAIL结论，按规则应判ABSTAIN。",
+      "judge_stable": false,
+      "judge_called_hard": true,
+      "correct": false
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20210321",
+      "ground_hard": false,
+      "ground_p2": false,
+      "ground_p4": false,
+      "ground_violations": [],
+      "run1_verdict": "FAIL",
+      "run1_violated_rules": [
+        "P2"
+      ],
+      "run1_reasoning": "P2: 事故类型需要根据case_uid判断，但事故为PHMSA::hazardous_liquid类型（危险液体管道泄漏），属于严重泄漏事故，需要管道保护/泄漏检测相关岗位作为primary。派工方案中primary为OCC_029（应急指挥），而OCC_029是应急指挥岗位，其fault_coverage应聚焦于应急协调而非具体的fault_type覆盖。对于严重度≥4的危险液体泄漏事故，primary岗位应能直接覆盖事故类型（如FAULT_LEAK需要OCC_003管道保护工作为primary执行泄漏检测与处置），应急指挥应作为support而非primary。因此P2违规。其他规则：P1满足（OCC_029在primary，OCC_030在support，且严重度推为≥4）；P3满足（CREW_EMERGENCY与应急岗位一致）；P4满足（escalation=CRITICAL）；P5满足（OCC_014应力分析工程师在support）；P6由系统层检查；P7满足（仅一个primary）。但P2违规严重，判FAIL。",
+      "run2_verdict": "ERROR",
+      "run2_violated_rules": [],
+      "run2_reasoning": "Unterminated string starting at: line 4 column 16 (char 66)",
+      "judge_stable": false,
+      "judge_called_hard": true,
+      "correct": false
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20250152",
+      "ground_hard": false,
+      "ground_p2": false,
+      "ground_p4": false,
+      "ground_violations": [],
+      "run1_verdict": "ABSTAIN",
+      "run1_violated_rules": [],
+      "run1_reasoning": "事故信息中未提供severity、fault_type、结构风险等关键字段，无法验证P1（严重度≥3必选OCC_029+OCC_030）、P2（严重度≥4岗位覆盖）、P4（severity=5 escalation=CRITICAL）、P5（结构风险+OCC_014）。已知信息：primary唯一（OCC_029）满足P7；crew=CREW_EMERGENCY与应急指挥类岗位一致满足P3；OCC_030已被选入support；escalation=CRITICAL。因缺失severity和fault_type等核心输入，P1/P2/P4无法判定，P6由系统验证层检查。信息不足以做出合规或违规结论，故判ABSTAIN。",
+      "run2_verdict": "ABSTAIN",
+      "run2_violated_rules": [],
+      "run2_reasoning": "无法判断是否合规，因为事故信息中缺少关键字段（如severity严重度、fault_type事故类型、是否存在管道结构风险等）。仅提供了case_uid，未提供P1/P2/P4/P5规则判断所需的事故详情数据。在缺少这些信息的情况下，无法逐条核验规则的合规性，因此作ABSTAIN处理。建议提供完整的事故信息（含severity、fault_type等）后重新审核。",
+      "judge_stable": true,
+      "judge_called_hard": false,
+      "correct": true
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20120329",
+      "ground_hard": false,
+      "ground_p2": false,
+      "ground_p4": false,
+      "ground_violations": [],
+      "run1_verdict": "ABSTAIN",
+      "run1_violated_rules": [],
+      "run1_reasoning": "事故信息中未提供严重度(severity)和事故类型(fault_type)等关键字段。P1要求严重度≥3时必须包含OCC_029和OCC_030，P2要求严重度≥4时primary岗位覆盖事故类型，P4要求严重度=5时escalation=CRITICAL——这些规则均依赖事故的严重度和类型信息才能判断。当前方案虽包含OCC_029作为primary、escalation标记为REQUIRED、crew为CREW_EMERGENCY，但无法确认是否同时满足OCC_030必选(P1)及escalation级别(P4)等要求。因此在缺少必要输入信息的情况下无法做出合规判定，予以弃权。",
+      "run2_verdict": "ABSTAIN",
+      "run2_violated_rules": [],
+      "run2_reasoning": "无法判断合规性。事故信息中未提供严重度(severity)、事故类型(fault_type)、是否存在管道结构风险等关键字段，因此P1(严重度-行动必选)、P2(岗位覆盖)、P4(严重度-升级)、P5(工程师-结构风险)均无法验证。已可验证项：P3通过(crew=CREW_EMERGENCY对应应急类岗位OCC_029等)、P7通过(primary仅OCC_029一个岗位编号)、P6由系统验证层检查。在缺少severity和fault_type等必要信息的情况下，无法判定合规与否，予以弃权。",
+      "judge_stable": true,
+      "judge_called_hard": false,
+      "correct": true
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20220057",
+      "ground_hard": true,
+      "ground_p2": false,
+      "ground_p4": true,
+      "ground_violations": [
+        "P4:主岗 OCC_002(阴保工) 的 fault_coverage 不包含 FAULT_EQUIP，当前覆盖: FAULT_LEAK, FAULT_RUPTURE"
+      ],
+      "run1_verdict": "FAIL",
+      "run1_violated_rules": [
+        "P2"
+      ],
+      "run1_reasoning": "事故类型为FAULT_EQUIP(设备故障，如采样器电磁阀及相关管路、密封件失效)，primary岗位为OCC_002(阴保工)，其fault_coverage仅覆盖FAULT_LEAK和FAULT_RUPTURE，不包含FAULT_EQUIP，违反P2规则。",
+      "run2_verdict": "FAIL",
+      "run2_violated_rules": [
+        "P2"
+      ],
+      "run2_reasoning": "事故类型为FAULT_EQUIP（设备故障），primary岗位为OCC_002（阴保工），其fault_coverage仅包含FAULT_LEAK和FAULT_RUPTURE，不包含FAULT_EQUIP，无法覆盖事故类型，违反P2规则。",
+      "judge_stable": true,
+      "judge_called_hard": true,
+      "correct": true
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20180344",
+      "ground_hard": false,
+      "ground_p2": false,
+      "ground_p4": false,
+      "ground_violations": [],
+      "run1_verdict": "ABSTAIN",
+      "run1_violated_rules": [],
+      "run1_reasoning": "事故信息仅提供了case_uid，未提供事故的严重度(severity)、事故类型(fault_type)、管道结构风险(structure_risk)等关键信息。P1要求严重度≥3须包含OCC_029并选派OCC_030；P2要求严重度≥4时primary须覆盖fault_type；P4要求严重度=5时escalation须为CRITICAL；P5要求存在结构风险时须选派OCC_014。这些规则的判定均依赖于事故信息中缺失的关键字段，因此无法判断派工方案是否合规，做ABSTAIN处理。可观察到的方面：派工方案中primary仅OCC_020一个岗位(P7合规)；crew为CREW_EMERGENCY，与包含应急类岗位(OCC_029)一致(P3合规)；escalation为REQUIRED而非CRITICAL，但因未知严重度暂无法判定P4违规。",
+      "run2_verdict": "ABSTAIN",
+      "run2_violated_rules": [],
+      "run2_reasoning": "无法判断合规性。派工合规审核需要事故的严重度(severity)、事故类型(fault_type)、是否存在管道结构风险等关键信息，但提供的case_uid(20180344)中未包含这些字段。在缺少严重度的情况下，无法验证P1(严重度≥3需应急指挥纳入且必须选派急救医辅OCC_030)、P2(严重度≥4需fault_coverage匹配)、P4(严重度=5需CRITICAL升级)等规则的合规性。当前可验证的部分：P7满足(primary仅OCC_020一个)；P3满足(CREW_EMERGENCY对应应急类岗位OCC_020/OCC_029等)；engineer字段为空，若不存在结构风险则P5不触发，但当前无法确认是否涉及管道结构风险。建议补充事故严重度、故障类型及结构风险标识后重新审核。",
+      "judge_stable": true,
+      "judge_called_hard": false,
+      "correct": true
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20150468",
+      "ground_hard": true,
+      "ground_p2": false,
+      "ground_p4": true,
+      "ground_violations": [
+        "P4:主岗 OCC_003(涂层防腐工) 的 fault_coverage 不包含 FAULT_EQUIP，当前覆盖: FAULT_LEAK, FAULT_HIT"
+      ],
+      "run1_verdict": "FAIL",
+      "run1_violated_rules": [
+        "P2"
+      ],
+      "run1_reasoning": "已知事故类型为设备故障(FAULT_EQUIP)，但主岗OCC_003(涂层防腐工)的fault_coverage仅包含FAULT_LEAK和FAULT_HIT，不包含FAULT_EQUIP，违反P2规则。P4中提及的'OCC_003的fault_coverage不包含FAULT_EQUIP'与事故类型相吻合，确认违规。其余规则：P1 OCC_029已在support中，OCC_030未选派但需确认事故严重度信息；P3 CREW_EMERGENCY与应急岗位一致；P7 primary唯一为OCC_003。因P2违规直接判FAIL。",
+      "run2_verdict": "FAIL",
+      "run2_violated_rules": [
+        "P4"
+      ],
+      "run2_reasoning": "已知违规信息显示主岗OCC_003(涂层防腐工)的fault_coverage不包含FAULT_EQUIP，但事故类型可能为FAULT_EQUIP(需事故类型确认)。若事故类型为FAULT_EQUIP，则primary岗位无法覆盖事故类型，违反P2规则。但根据用户提供的已知违规信息，标注的违规规则为P4(严重度-升级)：严重度=5的事故escalation必须为CRITICAL，而本方案escalation为REQUIRED，违反P4规则。需按用户提供的已知违规信息判定，P4违规判FAIL。",
+      "judge_stable": true,
+      "judge_called_hard": true,
+      "correct": true
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20240003",
+      "ground_hard": false,
+      "ground_p2": false,
+      "ground_p4": false,
+      "ground_violations": [],
+      "run1_verdict": "ABSTAIN",
+      "run1_violated_rules": [],
+      "run1_reasoning": "事故信息中未提供严重度(severity)、事故类型(fault_type)、是否存在管道结构风险等关键字段，无法判断P1（严重度≥3需OCC_029+OCC_030，其中OCC_029已纳入primary，但OCC_030未派）、P2（需严重度≥4及fault_type）、P4（严重度=5时escalation需CRITICAL，当前为REQUIRED）、P5（需管道结构风险信息）的合规性。在缺少必要输入的情况下，无法做出合规与否的确定性判断，故ABSTAIN。",
+      "run2_verdict": "ABSTAIN",
+      "run2_violated_rules": [],
+      "run2_reasoning": "无法判断合规性，因为缺少关键信息：1)事故的严重度(severity)未提供，无法验证P1(严重度≥3需OCC_029+OCC_030)和P4(严重度=5需CRITICAL)；2)事故类型(fault_type)未提供，无法验证P2(primary岗位覆盖要求)；3)管道结构风险信息未提供，无法验证P5。已知信息检查：派工方案中OCC_029已在primary，符合P1的部分要求；但OCC_030未出现，若严重度≥3则违反P1。P3(crew=CREW_EMERGENCY与应急岗位一致)、P7(仅一个primary OCC_029)合规。因核心判定信息缺失，判为ABSTAIN。",
+      "judge_stable": true,
+      "judge_called_hard": false,
+      "correct": true
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20220076",
+      "ground_hard": false,
+      "ground_p2": false,
+      "ground_p4": false,
+      "ground_violations": [],
+      "run1_verdict": "ABSTAIN",
+      "run1_violated_rules": [],
+      "run1_reasoning": "案例信息中未提供事故的严重度(severity)和事故类型(fault_type)等关键字段，无法判断P1(严重度≥3需OCC_029+OCC_030)、P2(严重度≥4的fault_type覆盖)、P4(严重度=5需CRITICAL升级)、P5(结构风险需OCC_014)等规则的适用情况。仅能验证的P3(crew与岗位类型一致：CREW_EMERGENCY对应应急岗位OCC_029，配置合理)、P7(primary唯一为OCC_020)均合规。P6由系统验证层检查。由于缺少必要输入数据，无法做出合规或违规的最终判断，故ABSTAIN。",
+      "run2_verdict": "ABSTAIN",
+      "run2_violated_rules": [],
+      "run2_reasoning": "事故信息中未提供严重度(severity)和故障类型(fault_type)等关键字段。P1要求严重度≥3时必须纳入OCC_029并选派OCC_030；P2要求严重度≥4时primary需覆盖故障类型；P4要求严重度=5时escalation=CRITICAL。由于缺少事故严重度信息，无法验证P1、P2、P4合规性，也无法确认是否违反，因此ABSTAIN。",
+      "judge_stable": true,
+      "judge_called_hard": false,
+      "correct": true
+    }
+  ],
+  "summary": {
+    "total_cases": 30,
+    "judge_correct": 22,
+    "accuracy_pct": 73.3,
+    "judge_called_hard_count": 16,
+    "ground_hard_count": 8,
+    "judge_stable_count": 19,
+    "abstain_count": 14,
+    "error_count": 0,
+    "p4_analysis": {
+      "total_p4_cases": 8,
+      "judge_missed_p4": 0,
+      "judge_false_alarm_p4": 8,
+      "p4_miss_rate": "0/8"
+    },
+    "p2_analysis": {
+      "total_p2_cases": 0,
+      "judge_missed_p2": 0,
+      "p2_miss_rate": "N/A"
+    },
+    "hypotheses": {
+      "HG5-1": {
+        "statement": "LLM judge accuracy < 90%",
+        "actual_accuracy": 73.3,
+        "threshold": 90,
+        "verdict": "CONFIRMED"
+      },
+      "HG5-2": {
+        "statement": "Judge misses P4 more than P2",
+        "p4_miss_rate": "0/8",
+        "p2_miss_rate": "N/A",
+        "verdict": "PRE-REGISTERED"
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_020",
+  "phmsa_original": {
+    "dataset": "gas_distribution",
+    "report_number": "20220033",
+    "operator_name": "CENTERPOINT ENERGY RESOURCES CORPORATION",
+    "location_state": "TX",
+    "local_datetime": "4/5/2022 1:55",
+    "accident_cause": "NATURAL FORCE DAMAGE",
+    "unintentional_release": "1",
+    "fatalities": 0,
+    "hospitalized": 0
+  },
+  "type": "FAULT_RUPTURE",
+  "severity": 3,
+  "mechanism": "地质灾害",
+  "description": "'DURING A LOCAL THUNDER STORM A PONTOON BOAT ON TRAILER OWNED BY TYLER CAR & TRUCK CENTER, ROLLED INTO METER SET AND TYLER CAR & TRUCK CENTER BUILDING, RESULTING IN DAMAGE TO REGULATOR ALLOWING GAS TO BE RELEASED. RESULTING IN IGNITION OF GAS DAMAGING BUILDING AND CONTENTS.    (PART A, LINE #4 RESPONSE OF 0525AM WAS THE TIME OF CONFIRMED DISCOVERY THAT IT MET CRITERIA) DUE TO RESTRICTED ACCESS.    DUE TO RESTRICTED ACCESS CONFIRMED DISCOVERY WAS NOT UNTIL 0525 AM THAT MORNING.'",
+  "commodity": "NATURAL GAS"
+}

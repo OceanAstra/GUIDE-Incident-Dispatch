@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_059",
+  "phmsa_original": {
+    "dataset": "hazardous_liquid",
+    "report_number": "20220076",
+    "operator_name": "'PLAINS PIPELINE, L.P.'",
+    "location_state": "",
+    "local_datetime": "3/9/2022 15:30",
+    "accident_cause": "CORROSION FAILURE",
+    "unintentional_release": "",
+    "fatalities": 0,
+    "hospitalized": 0
+  },
+  "type": "FAULT_LEAK",
+  "severity": 3,
+  "mechanism": "腐蚀穿孔",
+  "description": "'APPROXIMATELY 13.2 BARRELS OF CRUDE OIL WERE RELEASED FROM THE TANK LINE OF T47840 AT SALT CREEK STATION.  THE DATE AND TIME OF THE RELEASE (PART A Q4) IS INDICATIVE OF THE EARLIEST POSSIBLE TIME THE RELEASE COULD HAVE STARTED AS IT WAS THE LAST TIME THE INCIDENT LOCATION HAS BEEN VISITED AND CONFIRMED TO BE NO RELEASE OF CRUDE OIL. THE CAUSE OF THE RELEASE IS ATTRIBUTED TO EXTERNAL CORROSION DUE TO GALVANIC CORROSION.  POSSIBLE CONTRIBUTING FACTORS INCLUDE WELD FAILURE ASSOCIATED WITH ORIGINAL CONSTRUCTIO",
+  "commodity": "CRUDE OIL"
+}

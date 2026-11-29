@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_039",
+  "phmsa_original": {
+    "dataset": "gas_transmission",
+    "report_number": "20200102",
+    "operator_name": "ACADIAN GAS PIPELINE SYSTEM",
+    "location_state": "",
+    "local_datetime": "9/6/2020 18:18",
+    "accident_cause": "CORROSION FAILURE",
+    "unintentional_release": "12000",
+    "fatalities": 0,
+    "hospitalized": 0
+  },
+  "type": "FAULT_LEAK",
+  "severity": 3,
+  "mechanism": "腐蚀穿孔",
+  "description": "'ON SEPTEMBER 6 AT 18:18, HOUSTON CONTROL CENTER (HCC) RECEIVED A LOW-PRESSURE ALARM AT THE ELM HALL REGULATOR STATION AND A PRESSURE DROP AT THE CHAPARRAL OAKLEY STATION.  THE PIPELINE WAS NOT FLOWING AT THE TIME OF THE INCIDENT.  HCC CONTACTED THE OPERATIONS SUPERVISOR WHO DISPATCHED TECHNICIANS TO CLOSE THE MANUAL VALVES AT THE ENDS OF THE PIPELINE.  AT APPROXIMATELY 18:33, LOCAL EMERGENCY RESPONDERS WERE NOTIFIED OF THE INCIDENT.  AT APPROXIMATELY 18:57, TECHNICIANS ARRIVED ONSITE AND FOUND THE PIPELINE",
+  "commodity": "NATURAL GAS"
+}

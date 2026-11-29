@@ -1,0 +1,580 @@
+--- a/vnext_source/guard_pipeline.py
++++ b/vnext_source/guard_pipeline.py
+@@ -268,6 +268,13 @@
+ from core.hso_override import HSO_MANDATORY_STATIC
+ 
+ 
++# R26 F3: canonical crew registry — exact match only (mirrors
++# vnext_source/ontology_integrity.py::VALID_CREW_IDS).
++VALID_CREW_IDS = frozenset([
++    "CREW_EMERGENCY", "CREW_INSPECTION", "CREW_CONSTRUCTION", "CREW_NDT",
++])
++
++
+ class StaticHSOAdapter:
+     def __init__(self, static_rules: dict | None = None):
+         self._rules = static_rules if static_rules is not None else dict(HSO_MANDATORY_STATIC)
+@@ -290,9 +297,14 @@
+         if severity >= 4:
+             if not dispatch.get("escalation"):
+                 dispatch["escalation"] = {4: "WARN", 5: "CRITICAL"}.get(severity, "WARN")
+-            if not dispatch.get("crew", "").startswith("CREW_EMERGENCY"):
++            # R26 F3: exact registry membership. A prefix match would accept
++            # "CREW_EMERGENCY_01" as a legal emergency crew; the raw value is kept.
++            raw_crew = dispatch.get("crew", "")
++            if raw_crew not in VALID_CREW_IDS:
++                dispatch.setdefault("_invalid_crew_raw", raw_crew)
+                 dispatch["crew"] = "CREW_EMERGENCY"
+-                override_reasons.append("HSO强制: severity≥4 → CREW_EMERGENCY")
++                override_reasons.append(
++                    f"HSO强制: severity≥4 → CREW_EMERGENCY（原值 {raw_crew!r} 非合法班组ID）")
+ 
+         mandatory_key = (fault_type, severity)
+         if mandatory_key in self._rules:
+@@ -551,21 +563,62 @@
+         "final_structural_check",
+     ]
+ 
++    # R26 F2: the ontology-integrity stage is now ACTIVE by default.
++    # Historically `integrity_result=None` made stage 5 a no-op, so the formal
++    # runner (which never passed a validator) could not detect an invalid ID at
++    # all and invalid IDs reached ACCEPT/REVIEW. Two boundaries are validated:
++    #   PRE_RAW     — the candidate exactly as produced by the model, before any
++    #                 stage rewrites a field. An illegal ID must never be silently
++    #                 repaired away; it is recorded here.
++    #   POST_GUARD  — the final candidate. A field changed by a later stage cannot
++    #                 escape validation.
++    # Passing `integrity_result=` still works and takes precedence for PRE_RAW,
++    # so existing callers keep their behaviour; POST_GUARD always runs.
+     def __init__(self, fault_mapping_result: dict | None = None,
+-                 integrity_result=None):
++                 integrity_result=None, validate_integrity: bool = True):
+         self.fault_mapping_result = fault_mapping_result
+-        self.integrity_result = integrity_result  # IntegrityResult from validator
++        # Explicit injection. Read-only inside apply(): an instance reused across
++        # cases must never carry one case's result into the next.
++        self.integrity_result = integrity_result
++        self.validate_integrity = validate_integrity
++        self._integrity_boundaries = {}
++
++    def _resolve_integrity(self, candidate: CandidateDispatch):
++        """PRE_RAW integrity check. Explicit injection wins; otherwise self-validate.
++
++        R26 F2b (state isolation): this method only READS `self.integrity_result`.
++        `apply()` never writes it, so an instance that processed a case with an
++        injected result cannot later treat that result as if it had been injected
++        for a different candidate.
++        """
++        if not self.validate_integrity:
++            return None, "disabled"
++        if self.integrity_result is not None:
++            return self.integrity_result, "injected"
++        from vnext_source.ontology_integrity import OntologyIntegrityValidator
++        return OntologyIntegrityValidator().validate(candidate), "self_validated_PRE_RAW"
+ 
+     def apply(
+         self, candidate: CandidateDispatch, fault: dict
+     ) -> GuardedCandidate:
+         original = candidate
+ 
++        # Per-call state. Nothing below is stored on `self` except this record,
++        # which is overwritten at the top of every call so a reader can never see
++        # a previous case's boundaries.
++        integrity_pre, integrity_mode = self._resolve_integrity(candidate)
++        self._integrity_boundaries = {
++            "pre_raw_mode": integrity_mode,
++            "pre_raw_valid": integrity_pre.valid if integrity_pre is not None else None,
++            "post_guard_valid": None,
++            "short_circuited_on_fatal": None,
++        }
++
+         stages = [
+             ("escalation_normalization", _apply_escalation_normalization),
+             ("p2_deterministic_guard", _apply_p2_deterministic_guard),
+             ("structural_normalization", _apply_structural_normalization),
+-            ("ontology_integrity", lambda c, f: _apply_ontology_integrity(c, f, self.integrity_result)),
++            ("ontology_integrity", lambda c, f: _apply_ontology_integrity(c, f, integrity_pre)),
+             ("fault_mapping", lambda c, f: _apply_fault_mapping(c, f, self.fault_mapping_result)),
+             ("hso", _apply_hso),
+             ("final_structural_check", _apply_final_structural_check),
+@@ -583,6 +636,15 @@
+             # Gate-0B: short-circuit on FATAL GuardError only
+             fatal = [e for e in stage_errors if e.code in _FATAL_GUARD_ERROR_CODES]
+             if fatal:
++                # Per-call state only: record that the fatal branch ran, so a
++                # caller reading _integrity_boundaries cannot mistake a
++                # short-circuited call for one where the POST check ran.
++                self._integrity_boundaries = {
++                    "pre_raw_mode": integrity_mode,
++                    "pre_raw_valid": integrity_pre.valid if integrity_pre is not None else None,
++                    "post_guard_valid": None,
++                    "short_circuited_on_fatal": True,
++                }
+                 return GuardedCandidate(
+                     candidate=current,
+                     patches=tuple(all_patches),
+@@ -593,6 +655,31 @@
+             if new_c is not current:
+                 current = new_c
+ 
++        # R26 F2: POST_GUARD integrity check on the FINAL candidate, so an ID
++        # rewritten or introduced by a stage cannot slip through unevaluated.
++        if self.validate_integrity:
++            from vnext_source.ontology_integrity import OntologyIntegrityValidator
++            post_int = OntologyIntegrityValidator().validate(current)
++            self._integrity_boundaries = {
++                "pre_raw_mode": integrity_mode,
++                "pre_raw_valid": integrity_pre.valid if integrity_pre is not None else None,
++                "post_guard_valid": post_int.valid,
++                "short_circuited_on_fatal": False,
++            }
++            existing = {(e.code, e.field, str(e.raw_value)) for e in all_errors}
++            for ie in post_int.errors:
++                key = (ie.code, ie.field, str(ie.invalid_value))
++                if key in existing:
++                    continue
++                existing.add(key)
++                all_errors.append(GuardError(
++                    source="ontology_integrity_post_guard",
++                    code=ie.code,
++                    field=ie.field,
++                    raw_value=ie.invalid_value,
++                    reason=ie.reason + " (detected on the final candidate)",
++                ))
++
+         return GuardedCandidate(
+             candidate=current,
+             patches=tuple(all_patches),
+--- a/vnext_source/router.py
++++ b/vnext_source/router.py
+@@ -32,10 +32,16 @@
+     """
+     # GuardError (malformed input) → ESCALATE (fatal)
+     if guarded.errors:
+-        # Separate fatal guard errors from ontology integrity errors
+-        fatal_codes = {"MALFORMED_ESCALATION"}
++        # Separate fatal guard errors from ontology integrity errors.
++        # R26 F2: the set is explicit and by prefix, so an integrity code added
++        # by a later stage can never be mistaken for a fatal format error.
++        fatal_codes = {"MALFORMED_ESCALATION", "SCHEMA_ERROR"}
++        integrity_prefixes = ("INVALID_",)
+         fatal_errors = [e for e in guarded.errors if e.code in fatal_codes]
+-        integrity_errors = [e for e in guarded.errors if e.code not in fatal_codes]
++        integrity_errors = [e for e in guarded.errors
++                            if e.code not in fatal_codes
++                            and (e.code.startswith(integrity_prefixes)
++                                 or e.source.startswith("ontology_integrity"))]
+ 
+         if fatal_errors:
+             error_codes = [e.code for e in fatal_errors]
+--- a/vnext_source/verification_adapter.py
++++ b/vnext_source/verification_adapter.py
+@@ -71,6 +71,28 @@
+     return check_fn(cand_dict, fault)
+ 
+ 
++def _check_p7_with_provenance(cand_dict: dict, fault: dict, provenance: dict | None) -> dict:
++    """Run P7 with MISSING_UNKNOWN fields removed from the fault view.
++
++    The frozen P7 evaluator decides "unknown" by reading the field value. To keep
++    that behaviour while honouring the provenance sidecar, any field marked
++    MISSING_UNKNOWN is removed from the fault copy, so the evaluator reports
++    UNKNOWN for exactly those conditions and can still decide the rest.
++    """
++    fault_view = dict(fault)
++    if provenance:
++        for field in MISSING_UNKNOWN_SENSITIVE_FIELDS:
++            entry = provenance.get(field)
++            is_missing = False
++            if isinstance(entry, ProvenanceEntry):
++                is_missing = entry.provenance == "MISSING_UNKNOWN"
++            elif isinstance(entry, dict):
++                is_missing = entry.get("provenance") == "MISSING_UNKNOWN"
++            if is_missing:
++                fault_view[field] = None
++    return _check_P7_rules(cand_dict, fault_view)
++
++
+ def _check_P2_rules_hardened(cand_dict: dict, fault: dict) -> dict:
+     """P2 using canonical escalation (NORMAL/REQUIRED/CRITICAL)."""
+     issues = []
+@@ -154,7 +176,15 @@
+         hard_violations.append(f"P3:{p3_result.get('reasoning', '')}")
+ 
+     # P4: 能力匹配 — fault_type is PROJECT_DERIVED, primary is dispatch field
+-    p4_result = _check_P4_rules(cand_dict, fault)
++    # R26 F1 companion: an empty primary must not "PASS" the capability rule by
++    # short-circuit. The requirement itself is enforced by P3; here we avoid
++    # reporting a capability check as satisfied when there is nothing to check.
++    if not str(cand_dict.get("primary") or "").strip():
++        p4_result = {"verdict": "NOT_EVALUABLE",
++                     "reasoning": "主岗为空，能力匹配无从判定（由 P3:PRIMARY_REQUIRED 负责拒绝）",
++                     "violations": ["MISSING_UNKNOWN: primary"]}
++    else:
++        p4_result = _check_P4_rules(cand_dict, fault)
+     results["P4"] = p4_result
+     if p4_result.get("verdict") == "FAIL":
+         hard_violations.append(f"P4:{p4_result.get('reasoning', '')}")
+@@ -177,23 +207,25 @@
+     if p6_result.get("verdict") == "WARN":
+         review_flags.append("P6")
+ 
+-    # P7: counterexample check → REVIEW; fault_type is PROJECT_DERIVED
+-    # P7 is epistemic-safe: if pressure_ratio is MISSING_UNKNOWN, the counterexample
+-    # evaluation cannot be trusted (some conditions depend on pressure_ratio thresholds).
+-    # Return NOT_EVALUABLE instead of crashing or giving false PASS.
+-    if _is_missing_unknown(provenance, "pressure_ratio", fault):
+-        p7_result = {
+-            "verdict": "NOT_EVALUABLE",
+-            "reasoning": "P7反例检查依赖pressure_ratio（当前MISSING_UNKNOWN），无法确定是否命中",
+-            "violations": ["P7:pressure_ratio MISSING_UNKNOWN"],
+-        }
++    # P7: counterexample check.
++    #
++    # R26 F4: the veto is now RULE-level, decided inside _check_P7_rules, which
++    # evaluates each counterexample in three states. A global
++    # `if pressure_ratio is MISSING_UNKNOWN: NOT_EVALUABLE` is no longer applied,
++    # because 75 of 76 counterexamples never read pressure_ratio.
++    #
++    # R26 F5: a definite primary-counterexample FAIL is now aggregated into
++    # hard_violations. Before R26 only WARN was handled here, so a definite P7
++    # FAIL could still reach ACCEPT.
++    p7_result = _check_p7_with_provenance(cand_dict, fault, provenance)
++    results["P7"] = p7_result
++    if p7_result.get("verdict") == "FAIL":
++        hard_violations.append(f"P7:{p7_result.get('reasoning', '')}")
++    elif p7_result.get("verdict") == "WARN":
++        review_flags.append("P7")
++    elif p7_result.get("verdict") == "NOT_EVALUABLE":
+         not_evaluable_count += 1
+         review_flags.append("P7:NOT_EVALUABLE")
+-    else:
+-        p7_result = _check_P7_rules(cand_dict, fault)
+-        if p7_result.get("verdict") == "WARN":
+-            review_flags.append("P7")
+-    results["P7"] = p7_result
+ 
+     # Overall verdict logic
+     if hard_violations:
+--- a/constitution/rules_fallback.py
++++ b/constitution/rules_fallback.py
+@@ -7,6 +7,14 @@
+ import json
+ 
+ KB_DIR = Path("/root/autodl-tmp/nie-agent-work/KB")
++
++# ── Canonical crew registry (exact IDs only) ───────────────────────────────
++# Source of truth: KB/crew_registry.json (4 类班组). Mirrors
++# vnext_source/ontology_integrity.py::VALID_CREW_IDS.
++# R26 F3: prefix matching ("CREW_EMERGENCY_01") must NOT count as valid.
++VALID_CREW_IDS = frozenset([
++    "CREW_EMERGENCY", "CREW_INSPECTION", "CREW_CONSTRUCTION", "CREW_NDT",
++])
+ 
+ # ── P4: 能力匹配（需要 KB 数据）─────────────────────────────
+ def _load_occupations_kb():
+@@ -75,42 +83,108 @@
+ 
+ 
+ # ── P7 反例过滤（规则版本）─────────────────────────────
++# ── R26 F4: rule-level three-state condition evaluation ────────────────────
++# Every condition key is mapped to the fault field it reads. A condition whose
++# field is MISSING_UNKNOWN (None or absent) yields UNKNOWN **only if** it was not
++# already excluded by a decidable condition.
++_CONDITION_FIELD = {
++    "min_severity": "severity",
++    "max_severity": "severity",
++    "severity_eq": "severity",
++    "severity": "severity",
++    "fault_type_not": "type",
++    "mechanism_in": "mechanism",
++    "mechanism_not": "mechanism",
++    "pressure_ratio_gte": "pressure_ratio",
++    "component_not": "component_type",
++    "component_type_in": "component_type",
++    "component_type": "component_type",
++    "high_consequence_area": "high_consequence_area",
++}
++
++_UNKNOWN = object()
++
++
++def _field_value(fault: dict, field: str):
++    """Return the fault value, or _UNKNOWN when it is absent/None."""
++    v = fault.get(field, None)
++    return _UNKNOWN if v is None else v
++
++
++def _evaluate_conditions_tristate(conditions: dict, fault: dict) -> str:
++    """Return 'MATCH' | 'NO_MATCH' | 'UNKNOWN' for one counterexample.
++
++    Order matters: decidable conditions are checked first, so a rule that is
++    already excluded by a known field is reported NO_MATCH and never masked by
++    an unrelated missing field. Only conditions that survive that sweep can
++    turn the verdict into UNKNOWN.
++    """
++    if not conditions:
++        return "MATCH"
++
++    cache: dict = {}
++
++    def val(field):
++        if field not in cache:
++            cache[field] = _field_value(fault, field)
++        return cache[field]
++
++    undecidable = []
++    for key, expected in conditions.items():
++        field = _CONDITION_FIELD.get(key)
++        if field is None:
++            # Unknown condition key: cannot decide, do not silently pass it.
++            undecidable.append(key)
++            continue
++        v = val(field)
++        if v is _UNKNOWN:
++            undecidable.append(key)
++            continue
++
++        if key == "min_severity":
++            if not (v >= expected):
++                return "NO_MATCH"
++        elif key == "max_severity":
++            if not (v <= expected):
++                return "NO_MATCH"
++        elif key in ("severity_eq", "severity"):
++            if v != expected:
++                return "NO_MATCH"
++        elif key == "fault_type_not":
++            if v in expected:
++                return "NO_MATCH"
++        elif key == "mechanism_in":
++            if v not in expected:
++                return "NO_MATCH"
++        elif key == "mechanism_not":
++            if v in expected:
++                return "NO_MATCH"
++        elif key == "pressure_ratio_gte":
++            if not (v >= expected):
++                return "NO_MATCH"
++        elif key == "component_not":
++            if v in expected:
++                return "NO_MATCH"
++        elif key == "component_type_in":
++            if v not in expected:
++                return "NO_MATCH"
++        elif key == "component_type":
++            if v != expected:
++                return "NO_MATCH"
++        elif key == "high_consequence_area":
++            if expected is not None and v != expected:
++                return "NO_MATCH"
++
++    return "UNKNOWN" if undecidable else "MATCH"
++
++
+ def _evaluate_conditions(conditions: dict, fault: dict) -> bool:
+-    """求值结构化反例条件是否命中"""
+-    if not conditions:
+-        return True
+-
+-    severity = fault.get("severity", 0)
+-    pressure_ratio = fault.get("pressure_ratio", 0)
+-    mechanism = fault.get("mechanism", "")
+-    fault_type = fault.get("type", "")
+-    component_type = fault.get("component_type", "")
+-
+-    if "min_severity" in conditions and not (severity >= conditions["min_severity"]):
+-        return False
+-    if "max_severity" in conditions and not (severity <= conditions["max_severity"]):
+-        return False
+-    if "severity_eq" in conditions and severity != conditions["severity_eq"]:
+-        return False
+-    # Bug修复1: 支持 plain severity 字段（35+条B级数据使用此字段）
+-    if "severity" in conditions and severity != conditions["severity"]:
+-        return False
+-    if "fault_type_not" in conditions and fault_type in conditions["fault_type_not"]:
+-        return False
+-    if "mechanism_in" in conditions and mechanism not in conditions["mechanism_in"]:
+-        return False
+-    if "mechanism_not" in conditions and mechanism in conditions["mechanism_not"]:
+-        return False
+-    if "pressure_ratio_gte" in conditions and not (pressure_ratio >= conditions["pressure_ratio_gte"]):
+-        return False
+-    # Bug修复2: 支持 component_not
+-    if "component_not" in conditions and component_type in conditions["component_not"]:
+-        return False
+-    # Bug修复3: 支持 component_type_in
+-    if "component_type_in" in conditions and component_type not in conditions["component_type_in"]:
+-        return False
+-
+-    return True
++    """Backward-compatible bool wrapper: True only for a definite MATCH.
++
++    Existing callers that treat this as "does this counterexample apply" keep
++    their meaning; callers that need the third state use the tristate function.
++    """
++    return _evaluate_conditions_tristate(conditions, fault) == "MATCH"
+ 
+ 
+ def _check_P7_rules(dispatch, fault) -> dict:
+@@ -120,9 +194,18 @@
+     分级策略（符合OSHA多雇主责任框架）：
+     - primary 命中反例 → FAIL（主责，不可妥协）
+     - support 命中反例 → WARN（辅责，需关注但不禁用）
++    - 只有缺失字段实质影响某条反例真假时，该条才 UNKNOWN（R26 F4）
++
++    R26 F4 变更：不再因为 `pressure_ratio` 缺失就让整个 P7 弃权。
++    改为逐条反例三态求值：
++      * 已可判定为不适用的反例 → 直接排除（不受缺失字段影响）；
++      * 已可判定为命中的反例 → 计入 FAIL/WARN，不会被别的未知条件遮蔽；
++      * 只有"条件里确实读了缺失字段、且此前没有任何可判定条件排除它"的反例才 UNKNOWN。
++    确定的 FAIL 优先级高于 UNKNOWN（见 aggregation 处的返回）。
+     """
+     primary_issues = []
+     support_issues = []
++    undecidable = []
+     fault_type = fault.get("type", "")
+     primary = dispatch.get("primary", "")
+     support = dispatch.get("support", [])
+@@ -139,39 +222,43 @@
+ 
+     ce_list = kb.get("counterexamples", [])
+ 
+-    # primary 反例检查
+-    for ce in ce_list:
+-        if ce.get("occ_id") != primary:
+-            continue
+-        if ce.get("fault_type") and ce.get("fault_type") != fault_type:
+-            continue
+-        conditions = ce.get("conditions", {})
+-        if _evaluate_conditions(conditions, fault):
+-            raw = ce.get("_raw_scenario", str(conditions))
+-            primary_issues.append(
+-                f"主岗 {primary} 命中反例：条件={raw}，原因={ce.get('rejection_reason','')}"
+-            )
+-
+-    # support 反例检查（只记 WARN，不 FAIL）
+-    for occ_id in support:
+-        if not occ_id:
+-            continue
+-        for ce in ce_list:
+-            if ce.get("occ_id") != occ_id:
++    def _scan(occ_ids, bucket, label):
++        for occ_id in occ_ids:
++            if not occ_id:
+                 continue
+-            if ce.get("fault_type") and ce.get("fault_type") != fault_type:
+-                continue
+-            conditions = ce.get("conditions", {})
+-            if _evaluate_conditions(conditions, fault):
++            for ce in ce_list:
++                if ce.get("occ_id") != occ_id:
++                    continue
++                if ce.get("fault_type") and ce.get("fault_type") != fault_type:
++                    continue
++                conditions = ce.get("conditions", {})
++                verdict = _evaluate_conditions_tristate(conditions, fault)
+                 raw = ce.get("_raw_scenario", str(conditions))
+-                support_issues.append(
+-                    f"辅助岗 {occ_id} 命中反例：条件={raw}，原因={ce.get('rejection_reason','')}"
+-                )
+-
++                if verdict == "MATCH":
++                    bucket.append(
++                        f"{label} {occ_id} 命中反例：条件={raw}，原因={ce.get('rejection_reason','')}"
++                    )
++                elif verdict == "UNKNOWN":
++                    undecidable.append(
++                        f"{label} {occ_id} 反例无法评价（条件依赖缺失字段）：条件={raw}"
++                    )
++
++    _scan([primary], primary_issues, "主岗")
++    _scan(list(support), support_issues, "辅助岗")
++
++    # Definite violations always win over epistemic uncertainty.
+     if primary_issues:
+-        return {"verdict": "FAIL", "reasoning": "; ".join(primary_issues), "violations": primary_issues}
++        return {"verdict": "FAIL", "reasoning": "; ".join(primary_issues),
++                "violations": primary_issues, "undecidable": undecidable,
++                "aggregation": "FAIL_wins_over_UNKNOWN"}
+     if support_issues:
+-        return {"verdict": "WARN", "reasoning": "; ".join(support_issues), "violations": support_issues}
++        return {"verdict": "WARN", "reasoning": "; ".join(support_issues),
++                "violations": support_issues, "undecidable": undecidable,
++                "aggregation": "WARN"}
++    if undecidable:
++        return {"verdict": "NOT_EVALUABLE", "reasoning": "; ".join(undecidable),
++                "violations": undecidable, "undecidable": undecidable,
++                "aggregation": "UNKNOWN_only"}
+     return {"verdict": "PASS", "reasoning": "无反例命中", "violations": []}
+ 
+ 
+@@ -219,8 +306,22 @@
+ 
+ # ── P3: 资质合规（规则版本）─────────────────────────────
+ def _check_P3_rules(dispatch, fault) -> dict:
+-    if not dispatch.get("primary") and not dispatch.get("support"):
+-        return {"verdict": "FAIL", "reasoning": "派工方案无任何岗位", "violations": ["primary和support均为空"]}
++    """R26 F1: a dispatch MUST name a primary occupation.
++
++    Before R26 this rule only failed when primary AND support were both empty,
++    so `primary="", support=["OCC_033"]` passed and could reach ACCEPT.
++    The primary is never auto-filled: the raw candidate is preserved and the
++    violation is reported.
++    """
++    issues = []
++    primary = dispatch.get("primary")
++    if primary is None or not str(primary).strip():
++        issues.append("P3:PRIMARY_REQUIRED 派工方案未指定主责岗位(primary 为空)")
++    if not dispatch.get("support") and not (primary and str(primary).strip()):
++        issues.append("派工方案无任何岗位")
++    if issues:
++        return {"verdict": "FAIL", "reasoning": "; ".join(issues), "violations": issues,
++                "code": "PRIMARY_REQUIRED"}
+     return {"verdict": "PASS", "reasoning": "资质合规检查通过", "violations": []}
+ 
+ 
+@@ -231,8 +332,11 @@
+ 
+     if severity >= 4:
+         crew = dispatch.get("crew", "")
+-        if not crew.startswith("CREW_EMERGENCY"):
+-            issues.append(f"严重故障(severity={severity})未派应急班组(CREW_EMERGENCY*)")
++        # R26 F3: exact registry membership. A value that merely starts with
++        # "CREW_EMERGENCY" (e.g. CREW_EMERGENCY_01) is NOT a valid crew ID.
++        if crew not in VALID_CREW_IDS:
++            issues.append(
++                f"严重故障(severity={severity})未派合法应急班组(需精确匹配 CREW_EMERGENCY，实得 {crew!r})")
+ 
+     if issues:
+         return {"verdict": "FAIL", "reasoning": "; ".join(issues), "violations": issues}
+--- a/core/hso_override.py
++++ b/core/hso_override.py
+@@ -28,6 +28,10 @@
+     ("FAULT_GSPT", 5): ["OCC_029", "OCC_030", "OCC_031"],
+ }
+ 
++# R26 F3: canonical crew registry — exact match only.
++VALID_CREW_IDS = frozenset([
++    "CREW_EMERGENCY", "CREW_INSPECTION", "CREW_CONSTRUCTION", "CREW_NDT",
++])
+ SEVERITY_ESCALATION = {4: "WARN", 5: "CRITICAL"}
+ PRESSURE_RATIO_BAN = 0.85
+ 
+@@ -107,9 +111,14 @@
+         if not dispatch.get("escalation"):
+             dispatch["escalation"] = SEVERITY_ESCALATION.get(severity, "WARN")
+         crew = dispatch.get("crew", "")
+-        if not crew.startswith("CREW_EMERGENCY"):
++        # R26 F3: exact registry membership, not a prefix test. A value such as
++        # "CREW_EMERGENCY_01" is NOT a legal crew ID and must not be accepted as
++        # one; the original raw value is preserved for audit.
++        if crew not in VALID_CREW_IDS:
++            dispatch.setdefault("_invalid_crew_raw", crew)
+             dispatch["crew"] = "CREW_EMERGENCY"
+-            override_reasons.append("HSO强制: severity≥4 → CREW_EMERGENCY")
++            override_reasons.append(
++                f"HSO强制: severity≥4 → CREW_EMERGENCY（原值 {crew!r} 非合法班組ID）")
+ 
+     # 2. 动态 HSO 规则
+     active_hso = get_active_hso_rules()

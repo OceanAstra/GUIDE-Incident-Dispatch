@@ -1,0 +1,20 @@
+{
+  "primary": "OCC_033",
+  "support": [
+    "OCC_029",
+    "OCC_008",
+    "OCC_009"
+  ],
+  "crew": "CREW_EMERGENCY",
+  "engineer": "",
+  "escalation": "REQUIRED",
+  "actions": [
+    "OCC_033主导泄漏应急处置与腐蚀穿孔评估",
+    "OCC_029现场应急指挥，协调隔离与周边管线停输",
+    "OCC_008焊接工程师待停输降压后进场实施补焊修复",
+    "OCC_009按API 1104标准对修复焊缝进行检验",
+    "组织开挖暴露段并对相邻Mainlines A/D/E进行腐蚀与NDT检测",
+    "评估8英亩过火区域周边管线完整性"
+  ],
+  "confidence": 0.88
+}

@@ -1,0 +1,19 @@
+{
+  "primary": "OCC_033",
+  "support": [
+    "OCC_006",
+    "OCC_029"
+  ],
+  "crew": "CREW_EMERGENCY",
+  "engineer": "",
+  "escalation": "REQUIRED",
+  "actions": [
+    "OCC_033主导泄漏评估与应急抢修方案制定",
+    "OCC_006配合进行泄漏点精确定位与监测",
+    "OCC_029负责现场应急指挥与多队伍协调（含电力、供水联动）",
+    "派遣CREW_EMERGENCY执行开挖与初步修复",
+    "现场排查电力接地对金属管线的杂散电流影响",
+    "对67户受影响用户进行停气通知与恢复安排"
+  ],
+  "confidence": 0.82
+}

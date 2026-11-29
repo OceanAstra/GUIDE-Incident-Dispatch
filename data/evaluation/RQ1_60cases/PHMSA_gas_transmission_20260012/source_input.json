@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_026",
+  "phmsa_original": {
+    "dataset": "gas_transmission",
+    "report_number": "20260012",
+    "operator_name": "NORTHERN NATURAL GAS CO",
+    "location_state": "",
+    "local_datetime": "1/16/2026 14:01",
+    "accident_cause": "MATERIAL FAILURE OF PIPE OR WELD",
+    "unintentional_release": "62958.5",
+    "fatalities": 0,
+    "hospitalized": 0
+  },
+  "type": "FAULT_LEAK",
+  "severity": 4,
+  "mechanism": "材料/焊接缺陷",
+  "description": "'ON JANUARY 16, 2026, THE M440B NORTH BRANCH-TO-CARLTON 20-INCH MAINLINE RUPTURED AT MILEPOST 55, NEAR FOX LAKE IN PINE COUNTY, MINNESOTA. THE NEAREST TOWN IS WILLOW RIVER, MINNESOTA. THIS MAINLINE IS 85.7 MILES LONG. AT APPROXIMATELY 14:01HRS, NORTHERN WAS CONTACTED BY THE PINE COUNTY SHERRIFF, WHO REPORTED A RUPTURE AND A FIREBALL. THE SEGMENT WAS ISOLATED FROM VALVE 3 AT MILEPOST 43.1 NEAR THE WEST FORK ROAD CROSSING TO VALVE 4 AT MILEPOST 57.2 NEAR THE OAK BEND WAY ROAD CROSSING. THE BLOCK VALVES ARE MA",
+  "commodity": "NATURAL GAS"
+}

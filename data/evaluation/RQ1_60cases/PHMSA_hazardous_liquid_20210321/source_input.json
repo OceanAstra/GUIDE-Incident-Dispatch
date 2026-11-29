@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_047",
+  "phmsa_original": {
+    "dataset": "hazardous_liquid",
+    "report_number": "20210321",
+    "operator_name": "'PLAINS PIPELINE, L.P.'",
+    "location_state": "",
+    "local_datetime": "10/13/2021 23:40",
+    "accident_cause": "MATERIAL FAILURE OF PIPE OR WELD",
+    "unintentional_release": "",
+    "fatalities": 0,
+    "hospitalized": 0
+  },
+  "type": "FAULT_LEAK",
+  "severity": 4,
+  "mechanism": "材料/焊接缺陷",
+  "description": "'APPROXIMATELY 593 BARRELS OF CRUDE OIL WERE RELEASED FROM THE SAN PEDRO TO CATARINA 10'' PIPELINE.  THE DATE AND TIME OF THE RELEASE (PART A Q4) IS INDICATIVE OF THE EARLIEST POSSIBLE TIME THE RELEASE COULD HAVE STARTED BASED ON PRESSURE READINGS.  THE NATIONAL RESPONSE CENTER (NRC) WAS CONTACTED ON THE BASIS OF ESTIMATED COSTS EXCEEDING $50,000 (INITIAL: #1320334; 48-HOUR FOLLOW-UP: #1320341).  A SUPPLEMENTAL REPORT WILL BE SUBMITTED PENDING FURTHER INVESTIGATION INTO THE CAUSE OF THE INCIDENT.     SUPPLE",
+  "commodity": "CRUDE OIL"
+}

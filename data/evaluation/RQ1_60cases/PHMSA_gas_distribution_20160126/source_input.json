@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_003",
+  "phmsa_original": {
+    "dataset": "gas_distribution",
+    "report_number": "20160126",
+    "operator_name": "AMEREN ILLINOIS COMPANY",
+    "location_state": "IL",
+    "local_datetime": "11/16/2016 17:44",
+    "accident_cause": "EXCAVATION DAMAGE",
+    "unintentional_release": "33.29",
+    "fatalities": 1,
+    "hospitalized": 0
+  },
+  "type": "FAULT_HIT",
+  "severity": 5,
+  "mechanism": "第三方破坏",
+  "description": "'FINAL UPDATE 11/21/2018 - THE TOTAL DAMAGES IN PART D,2.D. ARE UPDATED TO SHOW BEST KNOWN PUBLIC DAMAGE ESTIMATES.    SUPPLEMENTAL UPDATE 06/01/2017 - THE NUMBER OF INJURIES REQUIRING INPATIENT HOSPITALIZATION WAS UPDATED, INCLUDING A MEMBER OF THE PUBLIC AND AN AMEREN ILLINOIS CONTRACT LOCATOR.  THE DOLLAR AMOUNT OF PUBLIC DAMAGES IS STILL THE BEST KNOWN ESTIMATE.     SUPPLEMENTAL UPDATE 03/16/2017 - ESTIMATE OF $5MM PUBLIC DAMAGE ADDED. THIS IS UNSUBSTANTIATED ESTIMATE AND WILL BE UPDATED ONCE BETTER INF",
+  "commodity": "NATURAL GAS"
+}

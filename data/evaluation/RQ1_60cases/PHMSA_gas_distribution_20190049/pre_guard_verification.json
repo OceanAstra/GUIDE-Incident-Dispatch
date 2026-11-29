@@ -1,0 +1,12 @@
+{
+  "status": "RUN",
+  "overall": "FAIL",
+  "hard_violations": [
+    "P2:危急(severity=5)故障未派出OCC_029; 危急(severity=5)故障未派出OCC_030"
+  ],
+  "review_flags": [
+    "P1:NOT_EVALUABLE",
+    "P7:NOT_EVALUABLE"
+  ],
+  "requires_review": true
+}

@@ -1,0 +1,15 @@
+{
+  "amendment_id": "R24-MT4096-AMENDMENT-2",
+  "protocol": "anthropic_messages",
+  "base_url": "https://www.autodl.art/api/v1/anthropic",
+  "model": "DeepSeek-V4.1-Flash-1017",
+  "auth_header": "x-api-key",
+  "credential_env": "ANTHROPIC_AUTH_TOKEN",
+  "credential_value": "NOT STORED",
+  "thinking": "disabled",
+  "temperature": 0,
+  "max_tokens": 4096,
+  "max_retries": 0,
+  "timeout_seconds": 180,
+  "note": "This is the model that actually produced the 120 RQ2 rows. The originally planned deepseek-flash@api.deepseek.com endpoint never produced data. Comparability with other DeepSeek deployments is not established."
+}

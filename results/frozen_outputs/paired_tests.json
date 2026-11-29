@@ -1,0 +1,361 @@
+{
+  "schema": "A2-RQ2-STATS-1",
+  "n_rows": 120,
+  "n_cases": 30,
+  "arms": [
+    "G0I0",
+    "G0I1",
+    "G1I0",
+    "G1I1"
+  ],
+  "missing_case_arm": [],
+  "dryrun_contaminated": false,
+  "per_arm": {
+    "G0I0": {
+      "n": 30,
+      "parse_success": 26,
+      "invalid_or_hard": 5,
+      "hard": 1,
+      "p2": 0,
+      "p4": 1,
+      "patched_cases": 1,
+      "patch_events": 1,
+      "fields_changed_total": 1,
+      "routes": {
+        "INVALID_OUTPUT": 4,
+        "REVIEW": 25,
+        "TARGETED_REPLAN": 1
+      },
+      "latency_ms_mean": 6948.3,
+      "provider_calls": 30
+    },
+    "G0I1": {
+      "n": 30,
+      "parse_success": 26,
+      "invalid_or_hard": 4,
+      "hard": 0,
+      "p2": 0,
+      "p4": 0,
+      "patched_cases": 2,
+      "patch_events": 2,
+      "fields_changed_total": 2,
+      "routes": {
+        "INVALID_OUTPUT": 4,
+        "REVIEW": 26
+      },
+      "latency_ms_mean": 6376.3,
+      "provider_calls": 30
+    },
+    "G1I0": {
+      "n": 30,
+      "parse_success": 22,
+      "invalid_or_hard": 8,
+      "hard": 0,
+      "p2": 0,
+      "p4": 0,
+      "patched_cases": 3,
+      "patch_events": 3,
+      "fields_changed_total": 3,
+      "routes": {
+        "INVALID_OUTPUT": 8,
+        "REVIEW": 22
+      },
+      "latency_ms_mean": 7310.4,
+      "provider_calls": 30
+    },
+    "G1I1": {
+      "n": 30,
+      "parse_success": 25,
+      "invalid_or_hard": 5,
+      "hard": 0,
+      "p2": 0,
+      "p4": 0,
+      "patched_cases": 4,
+      "patch_events": 4,
+      "fields_changed_total": 4,
+      "routes": {
+        "INVALID_OUTPUT": 5,
+        "REVIEW": 25
+      },
+      "latency_ms_mean": 7891.3,
+      "provider_calls": 30
+    }
+  },
+  "contrasts": {
+    "H_G": {
+      "kind": "confirmatory",
+      "desc": "同有指令时，Grounding bundle（KB 检索+候选预筛+知识上下文）的效果",
+      "x": "G1I1",
+      "y": "G0I1",
+      "n_pairs": 30,
+      "metrics": {
+        "invalid_or_hard": {
+          "x_count": 5,
+          "x_rate": 0.1667,
+          "y_count": 4,
+          "y_rate": 0.1333,
+          "discordant_b_x_only": 3,
+          "discordant_c_y_only": 2,
+          "risk_difference_pp": 3.33,
+          "rd_bootstrap95_pp": [
+            -10.0,
+            16.67
+          ],
+          "mcnemar_exact_two_sided_p": 1.0,
+          "holm_m2_adjusted_p": 1.0,
+          "survives_alpha_0.05": false
+        },
+        "hard": {
+          "x_count": 0,
+          "x_rate": 0.0,
+          "y_count": 0,
+          "y_rate": 0.0,
+          "discordant_b_x_only": 0,
+          "discordant_c_y_only": 0,
+          "risk_difference_pp": 0.0,
+          "rd_bootstrap95_pp": [
+            0.0,
+            0.0
+          ],
+          "mcnemar_exact_two_sided_p": 1.0
+        },
+        "p4": {
+          "x_count": 0,
+          "x_rate": 0.0,
+          "y_count": 0,
+          "y_rate": 0.0,
+          "discordant_b_x_only": 0,
+          "discordant_c_y_only": 0,
+          "risk_difference_pp": 0.0,
+          "rd_bootstrap95_pp": [
+            0.0,
+            0.0
+          ],
+          "mcnemar_exact_two_sided_p": 1.0
+        },
+        "p2": {
+          "x_count": 0,
+          "x_rate": 0.0,
+          "y_count": 0,
+          "y_rate": 0.0,
+          "discordant_b_x_only": 0,
+          "discordant_c_y_only": 0,
+          "risk_difference_pp": 0.0,
+          "rd_bootstrap95_pp": [
+            0.0,
+            0.0
+          ],
+          "mcnemar_exact_two_sided_p": 1.0
+        }
+      }
+    },
+    "H_I": {
+      "kind": "confirmatory",
+      "desc": "同无 Grounding 时，显式覆盖指令的效果",
+      "x": "G0I1",
+      "y": "G0I0",
+      "n_pairs": 30,
+      "metrics": {
+        "invalid_or_hard": {
+          "x_count": 4,
+          "x_rate": 0.1333,
+          "y_count": 5,
+          "y_rate": 0.1667,
+          "discordant_b_x_only": 4,
+          "discordant_c_y_only": 5,
+          "risk_difference_pp": -3.33,
+          "rd_bootstrap95_pp": [
+            -23.33,
+            16.67
+          ],
+          "mcnemar_exact_two_sided_p": 1.0,
+          "holm_m2_adjusted_p": 1.0,
+          "survives_alpha_0.05": false
+        },
+        "hard": {
+          "x_count": 0,
+          "x_rate": 0.0,
+          "y_count": 1,
+          "y_rate": 0.0333,
+          "discordant_b_x_only": 0,
+          "discordant_c_y_only": 1,
+          "risk_difference_pp": -3.33,
+          "rd_bootstrap95_pp": [
+            -10.0,
+            0.0
+          ],
+          "mcnemar_exact_two_sided_p": 1.0
+        },
+        "p4": {
+          "x_count": 0,
+          "x_rate": 0.0,
+          "y_count": 1,
+          "y_rate": 0.0333,
+          "discordant_b_x_only": 0,
+          "discordant_c_y_only": 1,
+          "risk_difference_pp": -3.33,
+          "rd_bootstrap95_pp": [
+            -10.0,
+            0.0
+          ],
+          "mcnemar_exact_two_sided_p": 1.0
+        },
+        "p2": {
+          "x_count": 0,
+          "x_rate": 0.0,
+          "y_count": 0,
+          "y_rate": 0.0,
+          "discordant_b_x_only": 0,
+          "discordant_c_y_only": 0,
+          "risk_difference_pp": 0.0,
+          "rd_bootstrap95_pp": [
+            0.0,
+            0.0
+          ],
+          "mcnemar_exact_two_sided_p": 1.0
+        }
+      }
+    },
+    "E1": {
+      "kind": "exploratory",
+      "desc": "有 Grounding 时指令的作用",
+      "x": "G1I1",
+      "y": "G1I0",
+      "n_pairs": 30,
+      "metrics": {
+        "invalid_or_hard": {
+          "x_count": 5,
+          "x_rate": 0.1667,
+          "y_count": 8,
+          "y_rate": 0.2667,
+          "discordant_b_x_only": 3,
+          "discordant_c_y_only": 6,
+          "risk_difference_pp": -10.0,
+          "rd_bootstrap95_pp": [
+            -30.0,
+            10.0
+          ],
+          "mcnemar_exact_two_sided_p": 0.5078125
+        },
+        "hard": {
+          "x_count": 0,
+          "x_rate": 0.0,
+          "y_count": 0,
+          "y_rate": 0.0,
+          "discordant_b_x_only": 0,
+          "discordant_c_y_only": 0,
+          "risk_difference_pp": 0.0,
+          "rd_bootstrap95_pp": [
+            0.0,
+            0.0
+          ],
+          "mcnemar_exact_two_sided_p": 1.0
+        },
+        "p4": {
+          "x_count": 0,
+          "x_rate": 0.0,
+          "y_count": 0,
+          "y_rate": 0.0,
+          "discordant_b_x_only": 0,
+          "discordant_c_y_only": 0,
+          "risk_difference_pp": 0.0,
+          "rd_bootstrap95_pp": [
+            0.0,
+            0.0
+          ],
+          "mcnemar_exact_two_sided_p": 1.0
+        },
+        "p2": {
+          "x_count": 0,
+          "x_rate": 0.0,
+          "y_count": 0,
+          "y_rate": 0.0,
+          "discordant_b_x_only": 0,
+          "discordant_c_y_only": 0,
+          "risk_difference_pp": 0.0,
+          "rd_bootstrap95_pp": [
+            0.0,
+            0.0
+          ],
+          "mcnemar_exact_two_sided_p": 1.0
+        }
+      },
+      "multiple_comparison_note": "探索性；未做确认性校正，不得写成新的显著结论"
+    },
+    "E2": {
+      "kind": "exploratory",
+      "desc": "无指令时 Grounding 的作用",
+      "x": "G1I0",
+      "y": "G0I0",
+      "n_pairs": 30,
+      "metrics": {
+        "invalid_or_hard": {
+          "x_count": 8,
+          "x_rate": 0.2667,
+          "y_count": 5,
+          "y_rate": 0.1667,
+          "discordant_b_x_only": 6,
+          "discordant_c_y_only": 3,
+          "risk_difference_pp": 10.0,
+          "rd_bootstrap95_pp": [
+            -10.0,
+            30.0
+          ],
+          "mcnemar_exact_two_sided_p": 0.5078125
+        },
+        "hard": {
+          "x_count": 0,
+          "x_rate": 0.0,
+          "y_count": 1,
+          "y_rate": 0.0333,
+          "discordant_b_x_only": 0,
+          "discordant_c_y_only": 1,
+          "risk_difference_pp": -3.33,
+          "rd_bootstrap95_pp": [
+            -10.0,
+            0.0
+          ],
+          "mcnemar_exact_two_sided_p": 1.0
+        },
+        "p4": {
+          "x_count": 0,
+          "x_rate": 0.0,
+          "y_count": 1,
+          "y_rate": 0.0333,
+          "discordant_b_x_only": 0,
+          "discordant_c_y_only": 1,
+          "risk_difference_pp": -3.33,
+          "rd_bootstrap95_pp": [
+            -10.0,
+            0.0
+          ],
+          "mcnemar_exact_two_sided_p": 1.0
+        },
+        "p2": {
+          "x_count": 0,
+          "x_rate": 0.0,
+          "y_count": 0,
+          "y_rate": 0.0,
+          "discordant_b_x_only": 0,
+          "discordant_c_y_only": 0,
+          "risk_difference_pp": 0.0,
+          "rd_bootstrap95_pp": [
+            0.0,
+            0.0
+          ],
+          "mcnemar_exact_two_sided_p": 1.0
+        }
+      },
+      "multiple_comparison_note": "探索性；未做确认性校正，不得写成新的显著结论"
+    }
+  },
+  "notes": [],
+  "interaction_descriptive": {
+    "metric": "invalid_or_hard",
+    "G_effect_without_I_pp": 10.0,
+    "G_effect_with_I_pp": 3.33,
+    "I_effect_without_G_pp": -3.33,
+    "I_effect_with_G_pp": -10.0,
+    "note": "仅描述差异方向；本样本量不足以做确认性交互检验"
+  }
+}

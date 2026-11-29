@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{RQ3 Epistemic Abstention, Counterfactual Probes, and Deterministic Post-Processing Overhead (\texttt{frozen vNext}).}
+\label{tab:rq3}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Metric / Verification Probe} & \textbf{Observed Result} & \textbf{Scope / N} \\
+\midrule
+P1 \& P7 \texttt{NOT\_EVALUABLE} on real corpus & 60/60 (100\%) & Real PHMSA ($N=60$) \\
+Conservative \texttt{REVIEW} routing & 60/60 (100\%) & Real PHMSA ($N=60$) \\
+Self-audit without 3rd verdict (E3a: neutral / forced) & 24/60 / 60/60 false FAIL & Clean guarded ($N=60$) \\
+Default-fill missingness probe (E3b: 0/False) & 60/60 altered; 2/60 hard & Perturbed ($N=60$) \\
+Provenance evidence injection (G4) & \texttt{NOT\_EVALUABLE} 30$\to$0 & Synthetic ($N=30$) \\
+\midrule
+LLM provider calls (gen / guard+verify) & 1 / 0 & Per incident \\
+Deterministic post-processing latency (p50 / p95) & 0.945 / 1.033 ms & 1,200 trials (not E2E) \\
+End-to-end latency incl.\ LLM call (mean / p50 / p90) & 2,532 / 1,988 / 4,789 ms & RQ1 M3 run ($N=60$) \\
+Constructed 5-branch router contract tests & 5/5 PASS & Synthetic fixtures \\
+\bottomrule
+\end{tabular}
+\end{table}

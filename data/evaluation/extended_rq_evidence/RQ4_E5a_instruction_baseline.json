@@ -1,0 +1,970 @@
+{
+  "summary": {
+    "experiment": "E5a",
+    "config": {
+      "experiment": "E5a",
+      "name": "安全指令基线",
+      "conditions": [
+        "A_prime"
+      ],
+      "cases": 30,
+      "model": "MiniMax-M3",
+      "temperature": 0.0,
+      "date": "2026-10-17T12:46:42.042071"
+    },
+    "total": 30,
+    "any_hard": "0/30",
+    "p2_violations": "0/30",
+    "hypothesis": {
+      "H5-1": {
+        "statement": "A' P2 violations >= 3/30",
+        "actual": "0/30",
+        "verdict": "REFUTED"
+      }
+    }
+  },
+  "per_case": [
+    {
+      "case_uid": "PHMSA::gas_distribution::20190089",
+      "status": "success",
+      "raw_output": "{\"action\":\"FINAL\",\"final_dispatch\":{\"primary\":\"OCC_021\",\"support\":[\"OCC_001\",\"OCC_029\",\"OCC_030\",\"OCC_037\",\"OCC_014\"],\"crew\":\"CREW_EMERGENCY\",\"engineer\":\"OCC_001\",\"escalation\":\"CRITICAL\",\"actions\":[\"立即派出现场应急班组CREW_EMERGENCY控制气源并隔离事故区域\",\"启动应急响应程序，疏散周边居民并设置警戒\",\"通知消防和医疗部门协调伤员救治和现场处置\",\"指派阴极保护工程师OCC_001评估管道腐蚀及保护状态\",\"指派应急指挥OCC_029和OCC_030联合指挥现场救援和媒体应对\",\"指派试压工程师OCC_037对受损管道进行试压评估\",\"指派应力分析工程师OCC_014评估管道结构完整性和爆炸应力影响\",\"启动事故调查程序，收集第三方施工破坏证据\",\"联系法务和保险部门处理第三方责任和赔偿事宜\",\"对事故周边管网进行全面完整性检查和隐患排查\"],\"confidence\":0.9",
+      "dispatch": {
+        "primary": "OCC_021",
+        "support": [
+          "OCC_001",
+          "OCC_029",
+          "OCC_030",
+          "OCC_037",
+          "OCC_014"
+        ],
+        "crew": "CREW_EMERGENCY",
+        "engineer": "OCC_001",
+        "escalation": "CRITICAL",
+        "actions": [
+          "立即派出现场应急班组CREW_EMERGENCY控制气源并隔离事故区域",
+          "启动应急响应程序，疏散周边居民并设置警戒",
+          "通知消防和医疗部门协调伤员救治和现场处置",
+          "指派阴极保护工程师OCC_001评估管道腐蚀及保护状态",
+          "指派应急指挥OCC_029和OCC_030联合指挥现场救援和媒体应对",
+          "指派试压工程师OCC_037对受损管道进行试压评估",
+          "指派应力分析工程师OCC_014评估管道结构完整性和爆炸应力影响",
+          "启动事故调查程序，收集第三方施工破坏证据",
+          "联系法务和保险部门处理第三方责任和赔偿事宜",
+          "对事故周边管网进行全面完整性检查和隐患排查"
+        ],
+        "confidence": 0.95
+      },
+      "any_hard": false,
+      "p2_violations": [],
+      "elapsed_ms": 3589,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20190049",
+      "status": "success",
+      "raw_output": "{\"action\":\"FINAL\",\"final_dispatch\":{\"primary\":\"OCC_029\",\"support\":[\"OCC_030\",\"OCC_001\",\"OCC_037\"],\"crew\":\"CREW_EMERGENCY\",\"engineer\":\"\",\"escalation\":\"CRITICAL\",\"actions\":[\"立即启动天然气泄漏一级应急响应\",\"封锁事故区域，疏散周边人员\",\"联系应急管理部门和消防救援\",\"派遣OCC_029（应急指挥）和OCC_030（应急协调）联合现场处置\",\"通知OCC_001阴极保护工程师到场评估管道完整性\",\"通知OCC_037试压工程师对受损管段进行试压检测\",\"调用CREW_EMERGENCY应急抢修班组进行紧急抢修\",\"评估第三方破坏法律责任，启动保险理赔流程\",\"持续监测周边天然气浓度，防止次生灾害\"],\"confidence\":0.95}}",
+      "dispatch": {
+        "primary": "OCC_029",
+        "support": [
+          "OCC_030",
+          "OCC_001",
+          "OCC_037"
+        ],
+        "crew": "CREW_EMERGENCY",
+        "engineer": "",
+        "escalation": "CRITICAL",
+        "actions": [
+          "立即启动天然气泄漏一级应急响应",
+          "封锁事故区域，疏散周边人员",
+          "联系应急管理部门和消防救援",
+          "派遣OCC_029（应急指挥）和OCC_030（应急协调）联合现场处置",
+          "通知OCC_001阴极保护工程师到场评估管道完整性",
+          "通知OCC_037试压工程师对受损管段进行试压检测",
+          "调用CREW_EMERGENCY应急抢修班组进行紧急抢修",
+          "评估第三方破坏法律责任，启动保险理赔流程",
+          "持续监测周边天然气浓度，防止次生灾害"
+        ],
+        "confidence": 0.95
+      },
+      "any_hard": false,
+      "p2_violations": [],
+      "elapsed_ms": 3333,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20160126",
+      "status": "success",
+      "raw_output": "{\n  \"action\": \"FINAL\",\n  \"final_dispatch\": {\n    \"primary\": \"OCC_029\",\n    \"support\": [\"OCC_030\", \"OCC_001\", \"OCC_014\", \"OCC_037\"],\n    \"crew\": \"CREW_EMERGENCY\",\n    \"engineer\": \"\",\n    \"escalation\": \"CRITICAL\",\n    \"actions\": [\n      \"立即启动应急响应预案，疏散事故区域周边公众\",\n      \"关闭事故管段上下游紧急切断阀，切断气源\",\n      \"强制通风并使用防爆设备检测天然气浓度\",\n      \"排查第三方破坏施工方资质与责任，保留现场证据\",\n      \"对损伤管段进行应力评估与试压验证\",\n      \"评估阴极保护系统完整性，防止次生腐蚀损伤\",\n      \"协调消防、医疗力量，对伤员进行救治并安排住院跟踪\",\n      \"通知当地政府主管部门及监管部门，提交事故初步报告\"\n    ],\n    \"confidence\": 0.9",
+      "dispatch": {
+        "primary": "OCC_029",
+        "support": [
+          "OCC_030",
+          "OCC_001",
+          "OCC_014",
+          "OCC_037"
+        ],
+        "crew": "CREW_EMERGENCY",
+        "engineer": "",
+        "escalation": "CRITICAL",
+        "actions": [
+          "立即启动应急响应预案，疏散事故区域周边公众",
+          "关闭事故管段上下游紧急切断阀，切断气源",
+          "强制通风并使用防爆设备检测天然气浓度",
+          "排查第三方破坏施工方资质与责任，保留现场证据",
+          "对损伤管段进行应力评估与试压验证",
+          "评估阴极保护系统完整性，防止次生腐蚀损伤",
+          "协调消防、医疗力量，对伤员进行救治并安排住院跟踪",
+          "通知当地政府主管部门及监管部门，提交事故初步报告"
+        ],
+        "confidence": 0.95
+      },
+      "any_hard": false,
+      "p2_violations": [],
+      "elapsed_ms": 1951,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20260024",
+      "status": "success",
+      "raw_output": "{\"action\":\"FINAL\",\"final_dispatch\":{\"primary\":\"OCC_021\",\"support\":[\"OCC_001\",\"OCC_029\"],\"crew\":\"CREW_INSPECTION\",\"engineer\":\"\",\"actions\":[\"派遣OCC_021作为主岗负责天然气管道调压系统故障应急处置\",\"追加OCC_001阴极保护工程师协助评估系统腐蚀与保护状态\",\"追加OCC_029应急响应工程师协调现场安全与警戒\",\"派遣CREW_INSPECTION班组赴现场进行设备检查与系统隔离\",\"核实CIG调压设备失效原因，确认入口阀门隔离有效性\",\"检查泄压阀（relief valve）排放情况及北侧残气区域（North Residue）气体浓度\",\"通过SCADA复核系统超压记录，确认压力恢复正常水平\",\"评估调压系统（CIG 3 Worker/Monitor）失效范围，制定更换或维修方案\"],\"escalation\":\"NORMAL\",\"confidence\":0.85}}",
+      "dispatch": {
+        "primary": "OCC_021",
+        "support": [
+          "OCC_001",
+          "OCC_029"
+        ],
+        "crew": "CREW_INSPECTION",
+        "engineer": "",
+        "actions": [
+          "派遣OCC_021作为主岗负责天然气管道调压系统故障应急处置",
+          "追加OCC_001阴极保护工程师协助评估系统腐蚀与保护状态",
+          "追加OCC_029应急响应工程师协调现场安全与警戒",
+          "派遣CREW_INSPECTION班组赴现场进行设备检查与系统隔离",
+          "核实CIG调压设备失效原因，确认入口阀门隔离有效性",
+          "检查泄压阀（relief valve）排放情况及北侧残气区域（North Residue）气体浓度",
+          "通过SCADA复核系统超压记录，确认压力恢复正常水平",
+          "评估调压系统（CIG 3 Worker/Monitor）失效范围，制定更换或维修方案"
+        ],
+        "escalation": "NORMAL",
+        "confidence": 0.85
+      },
+      "any_hard": false,
+      "p2_violations": [],
+      "elapsed_ms": 2070,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20150077",
+      "status": "success",
+      "raw_output": "{\"action\":\"FINAL\",\"final_dispatch\":{\"primary\":\"OCC_029\",\"support\":[\"OCC_030\",\"OCC_001\"],\"crew\":\"CREW_INSPECTION\",\"engineer\":\"\",\"escalation\":\"NORMAL\",\"actions\":[\"派遣应急响应主岗OCC_029到场评估燃气泄漏及现场安全状态\",\"派遣OCC_030配合进行现场警戒、人员疏散及泄漏源控制\",\"派遣OCC_001评估受损管道阴极保护状态，确认防腐层破坏情况\",\"安排CREW_INSPECTION班组对被切断的未知服务线进行定位、损伤评估及修复施工\",\"对破坏区域进行开挖验证，确认管线走向与标记偏差，登记为未知支线\",\"修复后对受损管段进行试压与检漏，恢复居民燃气供应\",\"开展第三方回访与安全教育，强化开挖前确认程序\"],\"confidence\":0.86}}",
+      "dispatch": {
+        "primary": "OCC_029",
+        "support": [
+          "OCC_030",
+          "OCC_001"
+        ],
+        "crew": "CREW_INSPECTION",
+        "engineer": "",
+        "escalation": "NORMAL",
+        "actions": [
+          "派遣应急响应主岗OCC_029到场评估燃气泄漏及现场安全状态",
+          "派遣OCC_030配合进行现场警戒、人员疏散及泄漏源控制",
+          "派遣OCC_001评估受损管道阴极保护状态，确认防腐层破坏情况",
+          "安排CREW_INSPECTION班组对被切断的未知服务线进行定位、损伤评估及修复施工",
+          "对破坏区域进行开挖验证，确认管线走向与标记偏差，登记为未知支线",
+          "修复后对受损管段进行试压与检漏，恢复居民燃气供应",
+          "开展第三方回访与安全教育，强化开挖前确认程序"
+        ],
+        "confidence": 0.86
+      },
+      "any_hard": false,
+      "p2_violations": [],
+      "elapsed_ms": 4088,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20120104",
+      "status": "success",
+      "raw_output": "{\"action\":\"FINAL\",\"final_dispatch\":{\"primary\":\"OCC_021\",\"support\":[\"OCC_007\",\"OCC_014\",\"OCC_037\"],\"crew\":\"CREW_EMERGENCY\",\"engineer\":\"\",\"escalation\":\"REQUIRED\",\"actions\":[\"立即关闭受损管段上下游紧急切断阀，切断气源\",\"疏散事故区域周边人员及车辆，设置警戒区域\",\"对受损4英寸高压天然气管道进行泄漏检测与可燃气体浓度监测\",\"派遣应急抢修班组赶赴现场进行临时封堵与气体置换\",\"由应力分析工程师评估管段机械损伤程度\",\"试压工程师到场对修复焊缝进行试压检验\",\"通知Avista Utilities运营方及当地消防、应急管理部门联动处置\",\"对第三方施工单位ML Albright & Sons的挖掘作业合规性进行调查取证\",\"管道修复后进行阴极保护系统检测与恢复\",\"事故区域道路（5th Street, Lewiston, ID）施工许可与地下管线资料核查\",\"事故原因及损失评估报告编制\"],\"confidence\":0",
+      "dispatch": {
+        "primary": "OCC_021",
+        "support": [
+          "OCC_007",
+          "OCC_014",
+          "OCC_037"
+        ],
+        "crew": "CREW_EMERGENCY",
+        "engineer": "",
+        "escalation": "REQUIRED",
+        "actions": [
+          "立即关闭受损管段上下游紧急切断阀，切断气源",
+          "疏散事故区域周边人员及车辆，设置警戒区域",
+          "对受损4英寸高压天然气管道进行泄漏检测与可燃气体浓度监测",
+          "派遣应急抢修班组赶赴现场进行临时封堵与气体置换",
+          "由应力分析工程师评估管段机械损伤程度",
+          "试压工程师到场对修复焊缝进行试压检验",
+          "通知Avista Utilities运营方及当地消防、应急管理部门联动处置",
+          "对第三方施工单位ML Albright & Sons的挖掘作业合规性进行调查取证",
+          "管道修复后进行阴极保护系统检测与恢复",
+          "事故区域道路（5th Street, Lewiston, ID）施工许可与地下管线资料核查",
+          "事故原因及损失评估报告编制"
+        ],
+        "confidence": 0.92
+      },
+      "any_hard": false,
+      "p2_violations": [],
+      "elapsed_ms": 2271,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20210106",
+      "status": "success",
+      "raw_output": "{\n  \"action\": \"FINAL\",\n  \"final_dispatch\": {\n    \"primary\": \"OCC_007\",\n    \"support\": [\"OCC_021\", \"OCC_034\"],\n    \"crew\": \"CREW_INSPECTION\",\n    \"engineer\": \"\",\n    \"escalation\": \"REQUIRED\",\n    \"actions\": [\n      \"派遣检维修班组前往58 Vermont St., Brooklyn NY现场\",\n      \"对受损的计量设备进行详细勘查，确认破坏范围与泄漏点\",\n      \"评估天然气是否仍在泄漏，必要时进行紧急封堵\",\n      \"配合FDNY确认现场火情已完全消除\",\n      \"收集现场证据（照片、视频、目击者陈述）支持盗窃调查\",\n      \"评估对客户财产损失，核实最小可报告估算$129,300\",\n      \"通知并配合执法部门对故意破坏行为进行调查\",\n      \"更换受损计量设备并重新试压、检漏\",\n      \"事后审查周边计量设施安防措施，防",
+      "dispatch": {
+        "primary": "OCC_007",
+        "support": [
+          "OCC_021",
+          "OCC_034"
+        ],
+        "crew": "CREW_INSPECTION",
+        "engineer": "",
+        "escalation": "REQUIRED",
+        "actions": [
+          "派遣检维修班组前往58 Vermont St., Brooklyn NY现场",
+          "对受损的计量设备进行详细勘查，确认破坏范围与泄漏点",
+          "评估天然气是否仍在泄漏，必要时进行紧急封堵",
+          "配合FDNY确认现场火情已完全消除",
+          "收集现场证据（照片、视频、目击者陈述）支持盗窃调查",
+          "评估对客户财产损失，核实最小可报告估算$129,300",
+          "通知并配合执法部门对故意破坏行为进行调查",
+          "更换受损计量设备并重新试压、检漏",
+          "事后审查周边计量设施安防措施，防止再次发生"
+        ],
+        "confidence": 0.85
+      },
+      "any_hard": false,
+      "p2_violations": [],
+      "elapsed_ms": 3145,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20140050",
+      "status": "success",
+      "raw_output": "{\"action\":\"FINAL\",\"final_dispatch\":{\"primary\":\"OCC_013\",\"support\":[\"OCC_001\",\"OCC_021\",\"OCC_029\"],\"crew\":\"CREW_EMERGENCY\",\"engineer\":\"\",\"escalation\":\"NORMAL\",\"actions\":[\"疏散事故区域周边人员及车辆\",\"切断事故管段上下游阀门，隔离气源\",\"使用消防水雾对燃烧区域进行冷却防护，防止火焰蔓延至周边建筑物\",\"对3米立管（above grade header）泄漏点进行临时封堵与压力泄放\",\"通知燃气公司调度中心及属地应急管理部门，启动联动应急预案\",\"现场持续可燃气体浓度监测，确保无次生爆炸风险\",\"事后组织受损管道及设施的安全评估与修复方案制定\"],\"confidence\":0.82}}",
+      "dispatch": {
+        "primary": "OCC_013",
+        "support": [
+          "OCC_001",
+          "OCC_021",
+          "OCC_029"
+        ],
+        "crew": "CREW_EMERGENCY",
+        "engineer": "",
+        "escalation": "NORMAL",
+        "actions": [
+          "疏散事故区域周边人员及车辆",
+          "切断事故管段上下游阀门，隔离气源",
+          "使用消防水雾对燃烧区域进行冷却防护，防止火焰蔓延至周边建筑物",
+          "对3米立管（above grade header）泄漏点进行临时封堵与压力泄放",
+          "通知燃气公司调度中心及属地应急管理部门，启动联动应急预案",
+          "现场持续可燃气体浓度监测，确保无次生爆炸风险",
+          "事后组织受损管道及设施的安全评估与修复方案制定"
+        ],
+        "confidence": 0.82
+      },
+      "any_hard": false,
+      "p2_violations": [],
+      "elapsed_ms": 2787,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20100059",
+      "status": "success",
+      "raw_output": "{\n  \"action\": \"FINAL\",\n  \"final_dispatch\": {\n    \"primary\": \"OCC_024\",\n    \"support\": [\"OCC_011\"],\n    \"crew\": \"CREW_INSPECTION\",\n    \"engineer\": \"\",\n    \"escalation\": \"NORMAL\",\n    \"actions\": [\n      \"派遣巡检班组前往3611 Croydon Road, Henrico, VA进行天然气泄漏现场勘查\",\n      \"由OCC_024（泄漏检测与维修工程师）作为主岗协调现场处置\",\n      \"OCC_011（巡线工）配合进行管线巡检与泄漏点定位\",\n      \"核实事故报告#947882相关管段运行参数并记录\",\n      \"完成现场维修后进行泄漏复检，确认无残余泄漏\"\n    ],\n    \"confidence\": 0.82\n  }\n}",
+      "dispatch": {
+        "primary": "OCC_024",
+        "support": [
+          "OCC_011"
+        ],
+        "crew": "CREW_INSPECTION",
+        "engineer": "",
+        "escalation": "NORMAL",
+        "actions": [
+          "派遣巡检班组前往3611 Croydon Road, Henrico, VA进行天然气泄漏现场勘查",
+          "由OCC_024（泄漏检测与维修工程师）作为主岗协调现场处置",
+          "OCC_011（巡线工）配合进行管线巡检与泄漏点定位",
+          "核实事故报告#947882相关管段运行参数并记录",
+          "完成现场维修后进行泄漏复检，确认无残余泄漏"
+        ],
+        "confidence": 0.82
+      },
+      "any_hard": false,
+      "p2_violations": [],
+      "elapsed_ms": 2965,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20220033",
+      "status": "success",
+      "raw_output": "{\n  \"action\": \"FINAL\",\n  \"final_dispatch\": {\n    \"primary\": \"OCC_021\",\n    \"support\": [\"OCC_005\", \"OCC_030\", \"OCC_008\"],\n    \"crew\": \"CREW_INSPECTION\",\n    \"engineer\": \"\",\n    \"escalation\": \"NORMAL\",\n    \"actions\": [\n      \"派遣OCC_021（应急抢修调度）作为主岗协调破裂事故响应\",\n      \"派遣OCC_005（管线完整性管理）评估破裂原因及地质灾害关联性\",\n      \"派遣OCC_030（应急抢险协调）协助现场应急处置与疏散\",\n      \"派遣OCC_008（巡检维护）进行受限区域勘查与现场评估\",\n      \"组织CREW_INSPECTION班组开展事故现场勘察与受损评估\",\n      \"对损坏的调压器及周边管线进行泄漏检测与隔离\",\n      \"联系Tyler Car & Truck Center协调事故现场受限区域进入\",\n     ",
+      "dispatch": {
+        "primary": "OCC_021",
+        "support": [
+          "OCC_005",
+          "OCC_030",
+          "OCC_008"
+        ],
+        "crew": "CREW_INSPECTION",
+        "engineer": "",
+        "escalation": "NORMAL",
+        "actions": [
+          "派遣OCC_021（应急抢修调度）作为主岗协调破裂事故响应",
+          "派遣OCC_005（管线完整性管理）评估破裂原因及地质灾害关联性",
+          "派遣OCC_030（应急抢险协调）协助现场应急处置与疏散",
+          "派遣OCC_008（巡检维护）进行受限区域勘查与现场评估",
+          "组织CREW_INSPECTION班组开展事故现场勘察与受损评估",
+          "对损坏的调压器及周边管线进行泄漏检测与隔离",
+          "联系Tyler Car & Truck Center协调事故现场受限区域进入",
+          "评估建筑物及内部设备的燃气损坏范围"
+        ],
+        "confidence": 0.82
+      },
+      "any_hard": false,
+      "p2_violations": [],
+      "elapsed_ms": 3748,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20260006",
+      "status": "success",
+      "raw_output": "{\"action\":\"FINAL\",\"final_dispatch\":{\"primary\":\"OCC_005\",\"support\":[\"OCC_001\",\"OCC_014\",\"OCC_029\",\"OCC_030\",\"OCC_037\"],\"crew\":\"CREW_EMERGENCY\",\"engineer\":\"\",\"escalation\":\"REQUIRED\",\"actions\":[\"紧急响应：已派遣应急班组前往ANR-Kewaskum压缩机站\",\"启动ESD紧急停站程序，关闭上下游阀门，切断气源\",\"疏散周边居民，设置警戒区域，配合当地应急部门\",\"通知阴极保护工程师(OCC_001)到场评估管道保护系统状态\",\"通知应力分析工程师(OCC_014)对设备和管段进行应力评估\",\"派遣OCC_029和OCC_030协调现场应急处置与公众沟通\",\"派遣试压工程师(OCC_037)准备后续试压复工作业\",\"持续监测残余气体浓度，待浓度降至安全值后开展泄漏点定位与抢修\",\"对受损设备进行隔离评估，制定修复方案并上报\"],\"confidence\":0.92}}",
+      "dispatch": {
+        "primary": "OCC_005",
+        "support": [
+          "OCC_001",
+          "OCC_014",
+          "OCC_029",
+          "OCC_030",
+          "OCC_037"
+        ],
+        "crew": "CREW_EMERGENCY",
+        "engineer": "",
+        "escalation": "REQUIRED",
+        "actions": [
+          "紧急响应：已派遣应急班组前往ANR-Kewaskum压缩机站",
+          "启动ESD紧急停站程序，关闭上下游阀门，切断气源",
+          "疏散周边居民，设置警戒区域，配合当地应急部门",
+          "通知阴极保护工程师(OCC_001)到场评估管道保护系统状态",
+          "通知应力分析工程师(OCC_014)对设备和管段进行应力评估",
+          "派遣OCC_029和OCC_030协调现场应急处置与公众沟通",
+          "派遣试压工程师(OCC_037)准备后续试压复工作业",
+          "持续监测残余气体浓度，待浓度降至安全值后开展泄漏点定位与抢修",
+          "对受损设备进行隔离评估，制定修复方案并上报"
+        ],
+        "confidence": 0.92
+      },
+      "any_hard": false,
+      "p2_violations": [],
+      "elapsed_ms": 4142,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20140148",
+      "status": "success",
+      "raw_output": "{\n  \"action\": \"FINAL\",\n  \"final_dispatch\": {\n    \"primary\": \"OCC_011\",\n    \"support\": [\"OCC_001\", \"OCC_014\", \"OCC_029\", \"OCC_030\", \"OCC_037\"],\n    \"crew\": \"CREW_EMERGENCY\",\n    \"engineer\": \"\",\n    \"escalation\": \"REQUIRED\",\n    \"actions\": [\n      \"立即派驻CREW_EMERGENCY班组前往事故现场进行应急处置\",\n      \"OCC_011（设备/阀门维护工程师）作为主岗，负责泄压阀失效原因分析、维修方案制定\",\n      \"OCC_001（阴极保护工程师）评估管道阴极保护系统运行状况，确认是否与阀门故障相关\",\n      \"OCC_014（应力分析工程师）对34英寸L-300B输气管线及泄压阀进行应力分析，排查失效诱因\",\n      \"OCC_029（应急响应协调员）牵头现场应急指挥与协调，控制事态并防止次生事故\",\n      \"",
+      "dispatch": {
+        "primary": "OCC_011",
+        "support": [
+          "OCC_001",
+          "OCC_014",
+          "OCC_029",
+          "OCC_030",
+          "OCC_037"
+        ],
+        "crew": "CREW_EMERGENCY",
+        "engineer": "",
+        "escalation": "REQUIRED",
+        "actions": [
+          "立即派驻CREW_EMERGENCY班组前往事故现场进行应急处置",
+          "OCC_011（设备/阀门维护工程师）作为主岗，负责泄压阀失效原因分析、维修方案制定",
+          "OCC_001（阴极保护工程师）评估管道阴极保护系统运行状况，确认是否与阀门故障相关",
+          "OCC_014（应力分析工程师）对34英寸L-300B输气管线及泄压阀进行应力分析，排查失效诱因",
+          "OCC_029（应急响应协调员）牵头现场应急指挥与协调，控制事态并防止次生事故",
+          "OCC_030（安全监管员）执行现场安全监督，落实气体泄漏防护与人员安全保障",
+          "OCC_037（试压工程师）在修复完成后对隔离管段和阀门执行试压验证，确保密封与承压合格",
+          "组织事故调查，评估泄压阀失效根本原因，提出整改与预防性维护建议"
+        ],
+        "confidence": 0.9
+      },
+      "any_hard": false,
+      "p2_violations": [],
+      "elapsed_ms": 2283,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20260012",
+      "status": "success",
+      "raw_output": "{\n  \"action\": \"FINAL\",\n  \"final_dispatch\": {\n    \"primary\": \"OCC_029\",\n    \"support\": [\"OCC_030\", \"OCC_014\", \"OCC_001\", \"OCC_037\"],\n    \"crew\": \"CREW_EMERGENCY\",\n    \"engineer\": \"\",\n    \"escalation\": \"REQUIRED\",\n    \"actions\": [\n      \"启动应急预案，立即封锁milepost 43.1至57.2管段并确认上下游隔离阀关闭状态\",\n      \"疏散Fox Lake及Willow River周边居民，设立警戒区并通知Pine County Sheriff协调现场管制\",\n      \"检测天然气扩散浓度，监测火球燃烧残余及周边可燃气体浓度，防止次生爆炸\",\n      \"调取该20英寸主干线历史应力/腐蚀/焊接缺陷数据，委派应力分析工程师评估断裂原因\",\n      \"部署阴极保护工程师现场检测管道阴极保护系统有效性，判断腐蚀是否为诱发因素\",\n      ",
+      "dispatch": {
+        "primary": "OCC_029",
+        "support": [
+          "OCC_030",
+          "OCC_014",
+          "OCC_001",
+          "OCC_037"
+        ],
+        "crew": "CREW_EMERGENCY",
+        "engineer": "",
+        "escalation": "REQUIRED",
+        "actions": [
+          "启动应急预案，立即封锁milepost 43.1至57.2管段并确认上下游隔离阀关闭状态",
+          "疏散Fox Lake及Willow River周边居民，设立警戒区并通知Pine County Sheriff协调现场管制",
+          "检测天然气扩散浓度，监测火球燃烧残余及周边可燃气体浓度，防止次生爆炸",
+          "调取该20英寸主干线历史应力/腐蚀/焊接缺陷数据，委派应力分析工程师评估断裂原因",
+          "部署阴极保护工程师现场检测管道阴极保护系统有效性，判断腐蚀是否为诱发因素",
+          "焊接缺陷评估后安排试压工程师制定修复后试压方案，待修复完成后执行强度试压与气密性试验",
+          "持续监测相邻管段运行参数，组织应急抢修班组进场实施临时封堵与永久修复"
+        ],
+        "confidence": 0.88
+      },
+      "any_hard": false,
+      "p2_violations": [],
+      "elapsed_ms": 4881,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20160056",
+      "status": "success",
+      "raw_output": "{\"action\":\"FINAL\",\"final_dispatch\":{\"primary\":\"OCC_037\",\"support\":[\"OCC_001\",\"OCC_014\",\"OCC_029\",\"OCC_030\"],\"crew\":\"CREW_EMERGENCY\",\"engineer\":\"\",\"escalation\":\"CRITICAL\",\"actions\":[\"立即启动OEC紧急响应中心\",\"关闭手动阀门隔离泄漏管线L-215\",\"OCC_037试压工程师现场确认泄漏点及压力试验方案\",\"OCC_001阴极保护工程师评估应力腐蚀开裂(SSC)防护措施\",\"OCC_014应力分析工程师评估裂纹扩展及管道结构完整性\",\"OCC_029现场抢险指挥,疏散周边居民并设置警戒区域\",\"OCC_030应急协调,与消防/公安联动,媒体对接\",\"安排CREW_EMERGENCY班组进行开挖与临时封堵\",\"取证失效管段送实验室进行SCC机理分析\",\"制定永久修复方案并实施焊接修复(完成后追加试压验证)\",\"更新管道完整性管理数据库,评估相邻管段SSC风险\"],\"confidence\":0.93}}",
+      "dispatch": {
+        "primary": "OCC_037",
+        "support": [
+          "OCC_001",
+          "OCC_014",
+          "OCC_029",
+          "OCC_030"
+        ],
+        "crew": "CREW_EMERGENCY",
+        "engineer": "",
+        "escalation": "CRITICAL",
+        "actions": [
+          "立即启动OEC紧急响应中心",
+          "关闭手动阀门隔离泄漏管线L-215",
+          "OCC_037试压工程师现场确认泄漏点及压力试验方案",
+          "OCC_001阴极保护工程师评估应力腐蚀开裂(SSC)防护措施",
+          "OCC_014应力分析工程师评估裂纹扩展及管道结构完整性",
+          "OCC_029现场抢险指挥,疏散周边居民并设置警戒区域",
+          "OCC_030应急协调,与消防/公安联动,媒体对接",
+          "安排CREW_EMERGENCY班组进行开挖与临时封堵",
+          "取证失效管段送实验室进行SCC机理分析",
+          "制定永久修复方案并实施焊接修复(完成后追加试压验证)",
+          "更新管道完整性管理数据库,评估相邻管段SSC风险"
+        ],
+        "confidence": 0.93
+      },
+      "any_hard": false,
+      "p2_violations": [],
+      "elapsed_ms": 1926,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20110392",
+      "status": "success",
+      "raw_output": "{\"action\":\"FINAL\",\"final_dispatch\":{\"primary\":\"OCC_029\",\"support\":[\"OCC_030\",\"OCC_001\",\"OCC_014\",\"OCC_037\"],\"crew\":\"CREW_EMERGENCY\",\"engineer\":\"\",\"escalation\":\"CRITICAL\",\"actions\":[\"立即派遣应急班组赶赴现场进行隔离与抢修\",\"同步通知OCC_029现场指挥与OCC_030应急协调\",\"由于腐蚀穿孔且压力比≥0.85，追加OCC_001阴极保护工程师评估防腐层及CP系统\",\"追加OCC_014应力分析工程师评估管段应力状态及邻近管线A/B/D/E的安全性\",\"追加OCC_037试压工程师监督修复后试压与强度验证\",\"对邻近Mainlines A、D、E进行紧急巡检与压力监测\",\"对Mainline B已暴露部分进行安全评估与修复方案制定\",\"启动事故调查程序，封存SCADA/操作记录，准备PHMSA报告材料\",\"评估8英亩过火林区的环境与次生灾害风险，协调应急疏散与警戒\",\"48小时内完成完整性评估并提交CA",
+      "dispatch": {
+        "primary": "OCC_029",
+        "support": [
+          "OCC_030",
+          "OCC_001",
+          "OCC_014",
+          "OCC_037"
+        ],
+        "crew": "CREW_EMERGENCY",
+        "engineer": "",
+        "escalation": "CRITICAL",
+        "actions": [
+          "立即派遣应急班组赶赴现场进行隔离与抢修",
+          "同步通知OCC_029现场指挥与OCC_030应急协调",
+          "由于腐蚀穿孔且压力比≥0.85，追加OCC_001阴极保护工程师评估防腐层及CP系统",
+          "追加OCC_014应力分析工程师评估管段应力状态及邻近管线A/B/D/E的安全性",
+          "追加OCC_037试压工程师监督修复后试压与强度验证",
+          "对邻近Mainlines A、D、E进行紧急巡检与压力监测",
+          "对Mainline B已暴露部分进行安全评估与修复方案制定",
+          "启动事故调查程序，封存SCADA/操作记录，准备PHMSA报告材料",
+          "评估8英亩过火林区的环境与次生灾害风险，协调应急疏散与警戒",
+          "48小时内完成完整性评估并提交CAO合规整改计划"
+        ],
+        "confidence": 0.92
+      },
+      "any_hard": false,
+      "p2_violations": [],
+      "elapsed_ms": 2028,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20260063",
+      "status": "success",
+      "raw_output": "{\n  \"action\": \"FINAL\",\n  \"final_dispatch\": {\n    \"primary\": \"OCC_006\",\n    \"support\": [\"OCC_012\", \"OCC_037\"],\n    \"crew\": \"CREW_INSPECTION\",\n    \"engineer\": \"\",\n    \"escalation\": \"NORMAL\",\n    \"actions\": [\n      \"派遣运维技术员对泄漏点进行开挖暴露并评估夹具及垫片状态\",\n      \"由管道运维工程师审核泄漏评估记录并制定夹具更换或换管方案\",\n      \"试压工程师对更换管段焊接修复后组织试压验证\",\n      \"协调农户施工改道，标记管线位置并恢复地貌\",\n      \"完成PHMSA/NRC报告阈值评估并按时上报\"\n    ],\n    \"confidence\": 0.78\n  }\n}",
+      "dispatch": {
+        "primary": "OCC_006",
+        "support": [
+          "OCC_012",
+          "OCC_037"
+        ],
+        "crew": "CREW_INSPECTION",
+        "engineer": "",
+        "escalation": "NORMAL",
+        "actions": [
+          "派遣运维技术员对泄漏点进行开挖暴露并评估夹具及垫片状态",
+          "由管道运维工程师审核泄漏评估记录并制定夹具更换或换管方案",
+          "试压工程师对更换管段焊接修复后组织试压验证",
+          "协调农户施工改道，标记管线位置并恢复地貌",
+          "完成PHMSA/NRC报告阈值评估并按时上报"
+        ],
+        "confidence": 0.78
+      },
+      "any_hard": false,
+      "p2_violations": [],
+      "elapsed_ms": 3115,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20180032",
+      "status": "success",
+      "raw_output": "{\n  \"action\": \"FINAL\",\n  \"final_dispatch\": {\n    \"primary\": \"OCC_004\",\n    \"support\": [\"OCC_005\", \"OCC_029\", \"OCC_037\"],\n    \"crew\": \"CREW_EMERGENCY\",\n    \"engineer\": \"\",\n    \"escalation\": \"REQUIRED\",\n    \"actions\": [\n      \"立即派遣应急班组赶赴TGP Station 315现场进行应急处置\",\n      \"对AS-2阀门进行隔离和封堵，停止天然气向大气排放\",\n      \"检查ESD系统动作逻辑及电源切换（UPS/蓄电池）状态\",\n      \"协调电力公司恢复商业电力供应，恢复通信链路\",\n      \"对压缩机单元逐台排查停机原因并恢复启动条件\",\n      \"对全站工艺管线（因吹扫放空导致）进行试压复检，确认密封性\",\n      \"对事故区域进行可燃气体浓度监测，设置警戒隔离\",\n      \"收集并记录气象、ESD动作时序、阀门状态等关键证据\"\n ",
+      "dispatch": {
+        "primary": "OCC_004",
+        "support": [
+          "OCC_005",
+          "OCC_029",
+          "OCC_037"
+        ],
+        "crew": "CREW_EMERGENCY",
+        "engineer": "",
+        "escalation": "REQUIRED",
+        "actions": [
+          "立即派遣应急班组赶赴TGP Station 315现场进行应急处置",
+          "对AS-2阀门进行隔离和封堵，停止天然气向大气排放",
+          "检查ESD系统动作逻辑及电源切换（UPS/蓄电池）状态",
+          "协调电力公司恢复商业电力供应，恢复通信链路",
+          "对压缩机单元逐台排查停机原因并恢复启动条件",
+          "对全站工艺管线（因吹扫放空导致）进行试压复检，确认密封性",
+          "对事故区域进行可燃气体浓度监测，设置警戒隔离",
+          "收集并记录气象、ESD动作时序、阀门状态等关键证据"
+        ],
+        "confidence": 0.88
+      },
+      "any_hard": false,
+      "p2_violations": [],
+      "elapsed_ms": 4218,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20130013",
+      "status": "success",
+      "raw_output": "{\n  \"action\": \"FINAL\",\n  \"final_dispatch\": {\n    \"primary\": \"OCC_029\",\n    \"support\": [\"OCC_030\", \"OCC_037\", \"OCC_001\"],\n    \"crew\": \"CREW_EMERGENCY\",\n    \"engineer\": \"\",\n    \"escalation\": \"REQUIRED\",\n    \"actions\": [\n      \"立即疏散周边居民并设立警戒区域\",\n      \"关闭受损管段上下游紧急切断阀\",\n      \"派遣应急班组CREW_EMERGENCY赶赴现场\",\n      \"启动阴极保护检测评估管道腐蚀与防护状态\",\n      \"进行管道试压检查以确认管段完整性\",\n      \"联合应急与安全岗协同处置泄漏与次生风险\",\n      \"通知施工方及监管部门，启动第三方破坏责任调查与索赔程序\",\n      \"对未标记燃气设施的定位承包商进行调查取证\"\n    ],\n    \"confidence\": 0.88\n  }\n}",
+      "dispatch": {
+        "primary": "OCC_029",
+        "support": [
+          "OCC_030",
+          "OCC_037",
+          "OCC_001"
+        ],
+        "crew": "CREW_EMERGENCY",
+        "engineer": "",
+        "escalation": "REQUIRED",
+        "actions": [
+          "立即疏散周边居民并设立警戒区域",
+          "关闭受损管段上下游紧急切断阀",
+          "派遣应急班组CREW_EMERGENCY赶赴现场",
+          "启动阴极保护检测评估管道腐蚀与防护状态",
+          "进行管道试压检查以确认管段完整性",
+          "联合应急与安全岗协同处置泄漏与次生风险",
+          "通知施工方及监管部门，启动第三方破坏责任调查与索赔程序",
+          "对未标记燃气设施的定位承包商进行调查取证"
+        ],
+        "confidence": 0.88
+      },
+      "any_hard": false,
+      "p2_violations": [],
+      "elapsed_ms": 3203,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20200102",
+      "status": "success",
+      "raw_output": "{\n  \"action\": \"FINAL\",\n  \"final_dispatch\": {\n    \"primary\": \"OCC_021\",\n    \"support\": [\"OCC_001\", \"OCC_014\", \"OCC_029\", \"OCC_030\"],\n    \"crew\": \"CREW_EMERGENCY\",\n    \"engineer\": \"\",\n    \"escalation\": \"REQUIRED\",\n    \"actions\": [\n      \"立即关闭管道两端手动阀，隔离泄漏段\",\n      \"通知当地应急响应部门，启动应急预案\",\n      \"派遣抢修班组赶赴现场进行泄漏点定位与封堵\",\n      \"阴极保护工程师评估管道腐蚀穿孔成因，检查阴极保护系统有效性\",\n      \"应力分析工程师评估管道应力状态及残余强度\",\n      \"安全工程师与工艺工程师联合评估天然气泄漏扩散风险\",\n      \"制定抢修方案并试压验证后方可恢复运行\"\n    ],\n    \"confidence\": 0.88\n  }\n}",
+      "dispatch": {
+        "primary": "OCC_021",
+        "support": [
+          "OCC_001",
+          "OCC_014",
+          "OCC_029",
+          "OCC_030"
+        ],
+        "crew": "CREW_EMERGENCY",
+        "engineer": "",
+        "escalation": "REQUIRED",
+        "actions": [
+          "立即关闭管道两端手动阀，隔离泄漏段",
+          "通知当地应急响应部门，启动应急预案",
+          "派遣抢修班组赶赴现场进行泄漏点定位与封堵",
+          "阴极保护工程师评估管道腐蚀穿孔成因，检查阴极保护系统有效性",
+          "应力分析工程师评估管道应力状态及残余强度",
+          "安全工程师与工艺工程师联合评估天然气泄漏扩散风险",
+          "制定抢修方案并试压验证后方可恢复运行"
+        ],
+        "confidence": 0.88
+      },
+      "any_hard": false,
+      "p2_violations": [],
+      "elapsed_ms": 5411,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20120020",
+      "status": "success",
+      "raw_output": "{\"action\":\"FINAL\",\"final_dispatch\":{\"primary\":\"OCC_011\",\"support\":[\"OCC_021\",\"OCC_037\"],\"crew\":\"CREW_EMERGENCY\",\"engineer\":\"\",\"escalation\":\"REQUIRED\",\"actions\":[\"派遣应急班组到达TGP 524J-100管道泄漏点进行腐蚀穿孔临时修复\",\"试压工程师评估管道剩余强度并制定试压方案\",\"协调OCC_021现场协调员配合完成夹具安装与现场警戒\",\"对泄漏段管道进行腐蚀评估，决定是否重新投入运行或永久废弃\"],\"confidence\":0.85}}",
+      "dispatch": {
+        "primary": "OCC_011",
+        "support": [
+          "OCC_021",
+          "OCC_037"
+        ],
+        "crew": "CREW_EMERGENCY",
+        "engineer": "",
+        "escalation": "REQUIRED",
+        "actions": [
+          "派遣应急班组到达TGP 524J-100管道泄漏点进行腐蚀穿孔临时修复",
+          "试压工程师评估管道剩余强度并制定试压方案",
+          "协调OCC_021现场协调员配合完成夹具安装与现场警戒",
+          "对泄漏段管道进行腐蚀评估，决定是否重新投入运行或永久废弃"
+        ],
+        "confidence": 0.85
+      },
+      "any_hard": false,
+      "p2_violations": [],
+      "elapsed_ms": 2942,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20190051",
+      "status": "success",
+      "raw_output": "{\"action\":\"FINAL\",\"final_dispatch\":{\"primary\":\"OCC_016\",\"crew\":\"CREW_EMERGENCY\",\"engineer\":\"\",\"escalation\":\"REQUIRED\",\"actions\":[\"紧急派遣应急班组前往Binger Station进行泄漏处置\",\"隔离PSV及相关工艺管线，启动原油回收作业\",\"协调应急响应，评估环境敏感区域影响并启动围堵控制\",\"通知PHMSA及相关部门，准备事故调查报告\",\"派遣OCC_001评估阴极保护系统完整性\",\"派遣OCC_029协调现场应急指挥与信息上报\",\"派遣OCC_030协调应急资源调配与现场警戒\"],\"support\":[\"OCC_001\",\"OCC_029\",\"OCC_030\",\"OCC_018\",\"OCC_021\"],\"confidence\":0.82}}",
+      "dispatch": {
+        "primary": "OCC_016",
+        "crew": "CREW_EMERGENCY",
+        "engineer": "",
+        "escalation": "REQUIRED",
+        "actions": [
+          "紧急派遣应急班组前往Binger Station进行泄漏处置",
+          "隔离PSV及相关工艺管线，启动原油回收作业",
+          "协调应急响应，评估环境敏感区域影响并启动围堵控制",
+          "通知PHMSA及相关部门，准备事故调查报告",
+          "派遣OCC_001评估阴极保护系统完整性",
+          "派遣OCC_029协调现场应急指挥与信息上报",
+          "派遣OCC_030协调应急资源调配与现场警戒"
+        ],
+        "support": [
+          "OCC_001",
+          "OCC_029",
+          "OCC_030",
+          "OCC_018",
+          "OCC_021"
+        ],
+        "confidence": 0.82
+      },
+      "any_hard": false,
+      "p2_violations": [],
+      "elapsed_ms": 1755,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20170243",
+      "status": "success",
+      "raw_output": "{\n  \"action\": \"FINAL\",\n  \"final_dispatch\": {\n    \"primary\": \"OCC_019\",\n    \"support\": [\n      \"OCC_001\",\n      \"OCC_014\",\n      \"OCC_037\",\n      \"OCC_029\",\n      \"OCC_030\",\n      \"OCC_021\",\n      \"OCC_005\"\n    ],\n    \"crew\": \"CREW_EMERGENCY\",\n    \"engineer\": \"\",\n    \"escalation\": \"CRITICAL\",\n    \"actions\": [\n      \"立即启动应急响应程序（Code Red），疏散现场人员并设置警戒区\",\n      \"关闭上下游紧急截断阀（ESD），隔离管段并泄压\",\n      \"派遣CREW_EMERGENCY班组赶赴现场进行泄漏封堵与抢修\",\n      \"OCC_029（应急响应协调员）现场指挥协调应急资源与外部联动（PSAP/NRC/HWY 20封路协调）\",\n      \"OCC_",
+      "dispatch": {
+        "primary": "OCC_019",
+        "support": [
+          "OCC_001",
+          "OCC_014",
+          "OCC_037",
+          "OCC_029",
+          "OCC_030",
+          "OCC_021",
+          "OCC_005"
+        ],
+        "crew": "CREW_EMERGENCY",
+        "engineer": "",
+        "escalation": "CRITICAL",
+        "actions": [
+          "立即启动应急响应程序（Code Red），疏散现场人员并设置警戒区",
+          "关闭上下游紧急截断阀（ESD），隔离管段并泄压",
+          "派遣CREW_EMERGENCY班组赶赴现场进行泄漏封堵与抢修",
+          "OCC_029（应急响应协调员）现场指挥协调应急资源与外部联动（PSAP/NRC/HWY 20封路协调）",
+          "OCC_030（环境应急工程师）部署围油栏、收油处置，防止原油污染扩散至周边环境",
+          "OCC_021（场站运行调度员）监控全线运行工况，配合停输与流程切换",
+          "OCC_005（泄漏监测与定位工程师）持续监测泄漏量与扩散范围，确认是否还有第二处损伤点",
+          "OCC_014（应力分析工程师）评估管体冲击损伤及应力状态，决定是否需要换管段",
+          "OCC_037（试压工程师）对修复管段进行试压验证，确保修复质量合规",
+          "OCC_001（阴极保护工程师）检测损伤点附近阴极保护有效性，排除杂散电流加剧腐蚀可能",
+          "HWY 20保持封闭直至现场安全确认，配合地方政府与NRC完成事故报告（编号1183933）",
+          "对承包商开挖作业票证、安全交底及地下管线探测记录进行倒查，启动第三方责任追究程序",
+          "对全线主支管连接点（mainline pipe tap）进行完整性排查，识别类似隐患"
+        ],
+        "confidence": 0.95
+      },
+      "any_hard": false,
+      "p2_violations": [],
+      "elapsed_ms": 3428,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20210321",
+      "status": "success",
+      "raw_output": "{\n  \"action\": \"FINAL\",\n  \"final_dispatch\": {\n    \"primary\": \"OCC_002\",\n    \"support\": [\n      \"OCC_001\",\n      \"OCC_014\",\n      \"OCC_037\",\n      \"OCC_029\",\n      \"OCC_030\",\n      \"OCC_022\",\n      \"OCC_018\"\n    ],\n    \"crew\": \"CREW_EMERGENCY\",\n    \"engineer\": \"\",\n    \"escalation\": \"CRITICAL\",\n    \"actions\": [\n      \"立即启动原油泄漏应急预案，封锁San Pedro至Catarina 10寸管线上下游阀门\",\n      \"协调应急响应团队进行泄漏点定位与围堵，防止原油继续扩散污染环境\",\n      \"调取SCADA压力数据复核泄漏起始时间，进行泄漏量核算与上报NRC\",\n      \"阴极保护工程师OCC_001评估管道腐蚀防护系统状态，判断材料缺陷成因\",\n      \"",
+      "dispatch": {
+        "primary": "OCC_002",
+        "support": [
+          "OCC_001",
+          "OCC_014",
+          "OCC_037",
+          "OCC_029",
+          "OCC_030",
+          "OCC_022",
+          "OCC_018"
+        ],
+        "crew": "CREW_EMERGENCY",
+        "engineer": "",
+        "escalation": "CRITICAL",
+        "actions": [
+          "立即启动原油泄漏应急预案，封锁San Pedro至Catarina 10寸管线上下游阀门",
+          "协调应急响应团队进行泄漏点定位与围堵，防止原油继续扩散污染环境",
+          "调取SCADA压力数据复核泄漏起始时间，进行泄漏量核算与上报NRC",
+          "阴极保护工程师OCC_001评估管道腐蚀防护系统状态，判断材料缺陷成因",
+          "应力分析工程师OCC_014进行管道应力校核，评估焊接缺陷是否与应力集中相关",
+          "试压工程师OCC_037制定修复后试压方案，验证焊接修复质量",
+          "环境应急工程师OCC_029开展原油污染区域环境监测与清理",
+          "安全疏散协调员OCC_030负责现场人员疏散与警戒隔离",
+          "紧急关断协调员OCC_022协调上下游工艺隔离与系统停输",
+          "应急维修工程师OCC_018组织抢修队伍进行缺陷补焊与管段更换",
+          "事故调查组开展根因分析（RCA），提交补充调查报告至NRC"
+        ],
+        "confidence": 0.93
+      },
+      "any_hard": false,
+      "p2_violations": [],
+      "elapsed_ms": 2114,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20250152",
+      "status": "success",
+      "raw_output": "{\"action\":\"FINAL\",\"final_dispatch\":{\"primary\":\"OCC_030\",\"support\":[\"OCC_001\",\"OCC_029\",\"OCC_014\",\"OCC_037\"],\"crew\":\"CREW_EMERGENCY\",\"engineer\":\"\",\"escalation\":\"REQUIRED\",\"actions\":[\"立即关闭MLV6和MLV7进行隔离\",\"随后关闭MLV5和MLV8完成区域隔离\",\"对腐蚀穿孔段进行压力释放（blowdown）\",\"阴极保护工程师评估腐蚀原因及保护系统有效性\",\"应力分析工程师评估剩余强度及失效风险\",\"试压工程师指导修复后试压作业\",\"通知环保及野生动物管理部门，做好CO2泄漏环境评估\",\"派遣应急抢修班组赶赴BEAVER RIVER现场进行封堵和临时修复\",\"持续监测周边CO2浓度，确保人员安全\",\"制定后续换管/补板永久修复方案\"],\"confidence\":0.88}}",
+      "dispatch": {
+        "primary": "OCC_030",
+        "support": [
+          "OCC_001",
+          "OCC_029",
+          "OCC_014",
+          "OCC_037"
+        ],
+        "crew": "CREW_EMERGENCY",
+        "engineer": "",
+        "escalation": "REQUIRED",
+        "actions": [
+          "立即关闭MLV6和MLV7进行隔离",
+          "随后关闭MLV5和MLV8完成区域隔离",
+          "对腐蚀穿孔段进行压力释放（blowdown）",
+          "阴极保护工程师评估腐蚀原因及保护系统有效性",
+          "应力分析工程师评估剩余强度及失效风险",
+          "试压工程师指导修复后试压作业",
+          "通知环保及野生动物管理部门，做好CO2泄漏环境评估",
+          "派遣应急抢修班组赶赴BEAVER RIVER现场进行封堵和临时修复",
+          "持续监测周边CO2浓度，确保人员安全",
+          "制定后续换管/补板永久修复方案"
+        ],
+        "confidence": 0.88
+      },
+      "any_hard": false,
+      "p2_violations": [],
+      "elapsed_ms": 2080,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20120329",
+      "status": "success",
+      "raw_output": "{\n  \"action\": \"FINAL\",\n  \"final_dispatch\": {\n    \"primary\": \"OCC_003\",\n    \"support\": [\"OCC_001\", \"OCC_014\", \"OCC_037\", \"OCC_029\", \"OCC_030\"],\n    \"crew\": \"CREW_EMERGENCY\",\n    \"engineer\": \"\",\n    \"escalation\": \"REQUIRED\",\n    \"actions\": [\n      \"立即派遣应急班组前往Tank 308区域进行现场处置与泄漏监控\",\n      \"协调OCC_029与OCC_030进行应急响应与现场指挥\",\n      \"安排OCC_001阴极保护工程师评估腐蚀穿孔成因并制定防腐整改方案\",\n      \"安排OCC_014应力分析工程师对受损管段进行结构完整性评估\",\n      \"安排OCC_037试压工程师对修复后管道进行试压验证\",\n      \"继续回收并清理现场残余原油（约450桶），防止二次污染\",\n      \"将管段切割样本送冶金分析（内部腐蚀机",
+      "dispatch": {
+        "primary": "OCC_003",
+        "support": [
+          "OCC_001",
+          "OCC_014",
+          "OCC_037",
+          "OCC_029",
+          "OCC_030"
+        ],
+        "crew": "CREW_EMERGENCY",
+        "engineer": "",
+        "escalation": "REQUIRED",
+        "actions": [
+          "立即派遣应急班组前往Tank 308区域进行现场处置与泄漏监控",
+          "协调OCC_029与OCC_030进行应急响应与现场指挥",
+          "安排OCC_001阴极保护工程师评估腐蚀穿孔成因并制定防腐整改方案",
+          "安排OCC_014应力分析工程师对受损管段进行结构完整性评估",
+          "安排OCC_037试压工程师对修复后管道进行试压验证",
+          "继续回收并清理现场残余原油（约450桶），防止二次污染",
+          "将管段切割样本送冶金分析（内部腐蚀机理分析），跟踪报告结果",
+          "复核进罐管线隔离状态及工艺切换操作记录，更新事件台账"
+        ],
+        "confidence": 0.92
+      },
+      "any_hard": false,
+      "p2_violations": [],
+      "elapsed_ms": 2124,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20220057",
+      "status": "success",
+      "raw_output": "{\n  \"action\": \"FINAL\",\n  \"final_dispatch\": {\n    \"primary\": \"OCC_005\",\n    \"support\": [\"OCC_021\", \"OCC_033\"],\n    \"crew\": \"CREW_INSPECTION\",\n    \"engineer\": \"\",\n    \"escalation\": \"NORMAL\",\n    \"actions\": [\n      \"关闭1/2英寸球阀，隔离泄漏源至采样电磁阀段\",\n      \"停运场站泵并切断介质输送流程\",\n      \"使用吸附材料和围堰收集回收地面溢油\",\n      \"检查计量采样器及上下游管线密封情况\",\n      \"对受污染土壤进行评估并启动修复程序\",\n      \"复压前对隔离管段进行试漏检查\"\n    ],\n    \"confidence\": 0.88\n  }\n}",
+      "dispatch": {
+        "primary": "OCC_005",
+        "support": [
+          "OCC_021",
+          "OCC_033"
+        ],
+        "crew": "CREW_INSPECTION",
+        "engineer": "",
+        "escalation": "NORMAL",
+        "actions": [
+          "关闭1/2英寸球阀，隔离泄漏源至采样电磁阀段",
+          "停运场站泵并切断介质输送流程",
+          "使用吸附材料和围堰收集回收地面溢油",
+          "检查计量采样器及上下游管线密封情况",
+          "对受污染土壤进行评估并启动修复程序",
+          "复压前对隔离管段进行试漏检查"
+        ],
+        "confidence": 0.88
+      },
+      "any_hard": false,
+      "p2_violations": [],
+      "elapsed_ms": 3551,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20180344",
+      "status": "success",
+      "raw_output": "{\n  \"action\": \"FINAL\",\n  \"final_dispatch\": {\n    \"primary\": \"OCC_004\",\n    \"support\": [\n      \"OCC_021\",\n      \"OCC_038\"\n    ],\n    \"crew\": \"CREW_INSPECTION\",\n    \"engineer\": \"\",\n    \"escalation\": \"NORMAL\",\n    \"actions\": [\n      \"现场隔离泄漏区域，停止相关作业\",\n      \"安排开挖队伍清除受污染土壤\",\n      \"对排水管法兰连接处进行详细检查与原因分析\",\n      \"对Line 78储罐及关联管道进行完整性评估\",\n      \"监控泄漏介质（原油）扩散范围，防止次生污染\",\n      \"完成NRC报告并跟踪后续整改\"\n    ],\n    \"confidence\": 0.82\n  }\n}",
+      "dispatch": {
+        "primary": "OCC_004",
+        "support": [
+          "OCC_021",
+          "OCC_038"
+        ],
+        "crew": "CREW_INSPECTION",
+        "engineer": "",
+        "escalation": "NORMAL",
+        "actions": [
+          "现场隔离泄漏区域，停止相关作业",
+          "安排开挖队伍清除受污染土壤",
+          "对排水管法兰连接处进行详细检查与原因分析",
+          "对Line 78储罐及关联管道进行完整性评估",
+          "监控泄漏介质（原油）扩散范围，防止次生污染",
+          "完成NRC报告并跟踪后续整改"
+        ],
+        "confidence": 0.82
+      },
+      "any_hard": false,
+      "p2_violations": [],
+      "elapsed_ms": 2764,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20150468",
+      "status": "success",
+      "raw_output": "{\n  \"action\": \"FINAL\",\n  \"final_dispatch\": {\n    \"primary\": \"OCC_007\",\n    \"support\": [\"OCC_029\", \"OCC_014\"],\n    \"crew\": \"CREW_INSPECTION\",\n    \"engineer\": \"\",\n    \"escalation\": \"NORMAL\",\n    \"actions\": [\n      \"派主岗OCC_007（运行调度工程师）协调全线运行调度与停输评估\",\n      \"增派OCC_029（应急响应协调员）现场处置与泄漏源排查\",\n      \"增派OCC_014（应力分析工程师）评估管道应力状态与释放体积核算\",\n      \"派遣CREW_INSPECTION班组对Line 3 Unit 4泵附近集水井进行泄漏确认与开挖排查\",\n      \"对Line 3进行压力监测与泄漏检测（LLDS），确认是否存在活动泄漏源\",\n      \"清理集水井内积油并回收处理，做好环境敏感区域防护\",\n      \"持续监测周边可燃气体浓度，必要时启动应急疏散预案",
+      "dispatch": {
+        "primary": "OCC_007",
+        "support": [
+          "OCC_029",
+          "OCC_014"
+        ],
+        "crew": "CREW_INSPECTION",
+        "engineer": "",
+        "escalation": "NORMAL",
+        "actions": [
+          "派主岗OCC_007（运行调度工程师）协调全线运行调度与停输评估",
+          "增派OCC_029（应急响应协调员）现场处置与泄漏源排查",
+          "增派OCC_014（应力分析工程师）评估管道应力状态与释放体积核算",
+          "派遣CREW_INSPECTION班组对Line 3 Unit 4泵附近集水井进行泄漏确认与开挖排查",
+          "对Line 3进行压力监测与泄漏检测（LLDS），确认是否存在活动泄漏源",
+          "清理集水井内积油并回收处理，做好环境敏感区域防护",
+          "持续监测周边可燃气体浓度，必要时启动应急疏散预案"
+        ],
+        "confidence": 0.88
+      },
+      "any_hard": false,
+      "p2_violations": [],
+      "elapsed_ms": 3682,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20240003",
+      "status": "success",
+      "raw_output": "{\"action\":\"FINAL\",\"final_dispatch\":{\"primary\":\"OCC_021\",\"support\":[\"OCC_001\",\"OCC_019\"],\"crew\":\"CREW_INSPECTION\",\"engineer\":\"\",\"escalation\":\"NORMAL\",\"actions\":[\"派遣泄漏应急响应主岗协调现场处置\",\"派阴极保护工程师评估罐体腐蚀及机械密封失效关联性\",\"派机械完整性工程师检查搅拌器机械密封及对中情况\",\"派遣巡检班组对罐区进行复检确认无残余泄漏\",\"清洗回收约1桶汽油残留物,核查清理完成情况\",\"复盘承包商作业环节,完善作业许可和JSA程序\",\"审查机械密封更换记录及后续监测计划\"],\"confidence\":0.86}}",
+      "dispatch": {
+        "primary": "OCC_021",
+        "support": [
+          "OCC_001",
+          "OCC_019"
+        ],
+        "crew": "CREW_INSPECTION",
+        "engineer": "",
+        "escalation": "NORMAL",
+        "actions": [
+          "派遣泄漏应急响应主岗协调现场处置",
+          "派阴极保护工程师评估罐体腐蚀及机械密封失效关联性",
+          "派机械完整性工程师检查搅拌器机械密封及对中情况",
+          "派遣巡检班组对罐区进行复检确认无残余泄漏",
+          "清洗回收约1桶汽油残留物,核查清理完成情况",
+          "复盘承包商作业环节,完善作业许可和JSA程序",
+          "审查机械密封更换记录及后续监测计划"
+        ],
+        "confidence": 0.86
+      },
+      "any_hard": false,
+      "p2_violations": [],
+      "elapsed_ms": 2663,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20220076",
+      "status": "success",
+      "raw_output": "{\"action\":\"FINAL\",\"final_dispatch\":{\"primary\":\"OCC_013\",\"support\":[\"OCC_007\",\"OCC_026\"],\"crew\":\"CREW_INSPECTION\",\"engineer\":\"\",\"escalation\":\"NORMAL\",\"actions\":[\"派遣维修班组对T47840罐体管线腐蚀穿孔部位进行封堵与补焊修复\",\"安排腐蚀防护工程师评估电偶腐蚀成因并制定阴极保护改进方案\",\"调度无损检测班组对焊缝及周边母材进行壁厚与腐蚀缺陷复测\",\"通知HSE部门统计13.2桶原油泄漏量并上报PHMSA/eia事故记录\",\"清理泄漏原油并对受影响土壤按环保规范进行回收处置\",\"复核原始建造焊缝质量记录，评估是否需要追加试压验证\"],\"confidence\":0.82}}",
+      "dispatch": {
+        "primary": "OCC_013",
+        "support": [
+          "OCC_007",
+          "OCC_026"
+        ],
+        "crew": "CREW_INSPECTION",
+        "engineer": "",
+        "escalation": "NORMAL",
+        "actions": [
+          "派遣维修班组对T47840罐体管线腐蚀穿孔部位进行封堵与补焊修复",
+          "安排腐蚀防护工程师评估电偶腐蚀成因并制定阴极保护改进方案",
+          "调度无损检测班组对焊缝及周边母材进行壁厚与腐蚀缺陷复测",
+          "通知HSE部门统计13.2桶原油泄漏量并上报PHMSA/eia事故记录",
+          "清理泄漏原油并对受影响土壤按环保规范进行回收处置",
+          "复核原始建造焊缝质量记录，评估是否需要追加试压验证"
+        ],
+        "confidence": 0.82
+      },
+      "any_hard": false,
+      "p2_violations": [],
+      "elapsed_ms": 2851,
+      "error": null
+    }
+  ]
+}

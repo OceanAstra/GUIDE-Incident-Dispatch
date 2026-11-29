@@ -1,0 +1,25 @@
+{
+  "primary": "OCC_029",
+  "support": [
+    "OCC_033",
+    "OCC_006",
+    "OCC_008",
+    "OCC_030",
+    "OCC_014",
+    "OCC_037"
+  ],
+  "crew": "CREW_EMERGENCY",
+  "engineer": "",
+  "escalation": "CRITICAL",
+  "actions": [
+    "Immediate shutdown of S512.03 line and isolation of affected segment",
+    "Deploy emergency response coordination with fire and rescue personnel on scene",
+    "Conduct leak detection confirmation and establish exclusion zone around Spencer Hwy",
+    "Depressurize line before any welding or repair operations (OCC_008 cannot work on pressurized line)",
+    "Mobilize excavation crew to expose the rupture for damage assessment",
+    "Perform NDT inspection on adjacent pipe segments after shutdown to evaluate full extent of damage",
+    "Prepare hydrostatic test plan for post-repair integrity verification",
+    "Notify regulatory authorities per 49 CFR 195 reporting requirements for HVL release"
+  ],
+  "confidence": 0.92
+}

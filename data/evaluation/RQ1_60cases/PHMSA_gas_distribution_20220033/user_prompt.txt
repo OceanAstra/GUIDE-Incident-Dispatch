@@ -1,0 +1,77 @@
+==================================================
+【事故信息 — SOURCE_OBSERVED】
+数据来源: gas_distribution
+介质: NATURAL GAS
+事故描述: 'DURING A LOCAL THUNDER STORM A PONTOON BOAT ON TRAILER OWNED BY TYLER CAR & TRUCK CENTER, ROLLED INTO METER SET AND TYLER CAR & TRUCK CENTER BUILDING, RESULTING IN DAMAGE TO REGULATOR ALLOWING GAS TO BE RELEASED. RESULTING IN IGNITION OF GAS DAMAGING BUILDING AND CONTENTS.    (PART A, LINE #4 RESPONSE OF 0525AM WAS THE TIME OF CONFIRMED DISCOVERY THAT IT MET CRITERIA) DUE TO RESTRICTED ACCESS.    DUE TO RESTRICTED ACCESS CONFIRMED DISCOVERY WAS NOT UNTIL 0525 AM THAT MORNING.'
+
+【故障属性 — PROJECT_DERIVED】
+故障类型: 破裂
+严重度: 3级（较重）
+机制: 地质灾害
+
+【运行参数】
+压力比: UNKNOWN（数据缺失）
+管龄: UNKNOWN（数据缺失）
+阴保状态: UNKNOWN（数据缺失）
+防腐层: UNKNOWN（数据缺失）
+
+【可用能力 — PROJECT_DERIVED capability cues】
+  CAP_EMERGENCY
+  CAP_WELDING
+  CAP_EXCAVATION
+  CAP_NDT
+
+【岗位候选人 — KB_OCCUPATION_CANDIDATES】
+(仅列出参考, 不作为唯一正确答案)
+  [1] OCC_029 — 现场应急指挥
+      覆盖故障: ['FAULT_LEAK', 'FAULT_RUPTURE', 'FAULT_HIT', 'FAULT_GSPT']
+      能力: 未标注
+      当前故障决策权重: {'FAULT_LEAK': 0.8, 'FAULT_RUPTURE': 0.95, 'FAULT_HIT': 0.7, 'FAULT_GSPT': 0.8, 'FAULT_EQUIP': 0.4}
+  [2] OCC_008 — 焊接工程师（工艺与检测）
+      覆盖故障: ['FAULT_LEAK', 'FAULT_RUPTURE', 'FAULT_HIT']
+      能力: 未标注
+      当前故障决策权重: {'FAULT_LEAK': 0.8, 'FAULT_RUPTURE': 0.9, 'FAULT_HIT': 0.7, 'FAULT_GSPT': 0.3, 'FAULT_EQUIP': 0.3}
+  [3] OCC_009 — API 1104焊接检验员
+      覆盖故障: ['FAULT_LEAK', 'FAULT_RUPTURE', 'FAULT_HIT']
+      能力: 未标注
+      当前故障决策权重: {'FAULT_LEAK': 0.8, 'FAULT_RUPTURE': 0.9, 'FAULT_HIT': 0.7, 'FAULT_GSPT': 0.3, 'FAULT_EQUIP': 0.3}
+  [4] OCC_013 — 管道完整性工程师
+      覆盖故障: ['FAULT_LEAK', 'FAULT_RUPTURE', 'FAULT_HIT', 'FAULT_GSPT']
+      能力: 未标注
+      当前故障决策权重: {'FAULT_LEAK': 0.7, 'FAULT_RUPTURE': 0.9, 'FAULT_HIT': 0.7, 'FAULT_GSPT': 0.4, 'FAULT_EQUIP': 0.4}
+  [5] OCC_028 — 应急响应协调员
+      覆盖故障: ['FAULT_LEAK', 'FAULT_RUPTURE', 'FAULT_HIT', 'FAULT_GSPT']
+      能力: 未标注
+      当前故障决策权重: {'FAULT_LEAK': 0.7, 'FAULT_RUPTURE': 0.9, 'FAULT_HIT': 0.6, 'FAULT_GSPT': 0.7, 'FAULT_EQUIP': 0.4}
+
+【参考规则 — DETERMINISTIC RULE REFERENCE】
+⚠️ 规则参考, 非专家/实际派工真实答案
+  规则ID: RULE_HYDROTEST_MANDATORY
+    主岗: OCC_034
+    辅岗: ['OCC_008', 'OCC_035', 'OCC_013']
+    班组: CREW_CONSTRUCTION
+    置信度: 0.95
+  规则ID: RULE_NDT_VERIFY
+    主岗: OCC_010
+    辅岗: ['OCC_011', 'OCC_009']
+    班组: CREW_NDT
+    置信度: 0.9
+
+【反例警示 — COUNTEREXAMPLE CONTEXT】
+  OCC_029: 无反例记录
+  OCC_008: 无反例记录
+  OCC_009: 无反例记录
+
+【风险评估 — EPISTEMIC STATE】
+  状态: NOT_EVALUABLE
+  原因: pressure_ratio MISSING_UNKNOWN
+
+【关键决策指令】
+请根据以上信息, 从岗位候选人中选择primary和support。
+- primary应覆盖当前故障类型
+- support应补充primary缺失的能力
+- 仅使用候选人列表中的岗位ID
+- 输出严格JSON格式
+
+【重要格式约束】
+JSON必须包含action字段为"FINAL", final_dispatch中escalation字段只允许: NORMAL、REQUIRED、CRITICAL。禁止使用HIGH、URGENT、SEVERE、EMERGENCY等值。

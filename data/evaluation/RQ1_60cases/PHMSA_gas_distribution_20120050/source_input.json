@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_017",
+  "phmsa_original": {
+    "dataset": "gas_distribution",
+    "report_number": "20120050",
+    "operator_name": "PACIFIC GAS & ELECTRIC CO",
+    "location_state": "CA",
+    "local_datetime": "6/6/2012 9:00",
+    "accident_cause": "OTHER OUTSIDE FORCE DAMAGE",
+    "unintentional_release": "",
+    "fatalities": 0,
+    "hospitalized": 0
+  },
+  "type": "FAULT_LEAK",
+  "severity": 1,
+  "mechanism": "其他",
+  "description": "'AT APPROXIMATELY 0900 HOURS AT 1446 HECKMAN WAY IN SAN JOSE, WATER ENTERED A 3/4-INCH STEEL GAS DISTRIBUTION SERVICE LINE, CAUSING GAS SERVICE INTERRUPTION TO 67CUSTOMERS. THE NIGHT PRIOR TO THIS INCIDENT, A TREE BRANCH FELL ON A 12KV PRIMARY ELECTRICAL LINE CAUSING THE LINE TO SAG AND CONTACT THE 120V SECONDARY LINE CREATING A SURGE ON THE SECONDARY LINE.  THE SURGE WENT TO GROUND THROUGH THE WATER LINE CREATING A HOLE IN THE 1-INCH COPPER POTABLE WATER LINE AND CAUSED A HIGH PRESSURE WATER STREAM. THE EL",
+  "commodity": "NATURAL GAS"
+}

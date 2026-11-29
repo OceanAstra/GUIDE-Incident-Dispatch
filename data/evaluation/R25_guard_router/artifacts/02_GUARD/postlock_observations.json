@@ -1,0 +1,115 @@
+{
+  "status": "POST_HOC_NOT_PART_OF_LOCKED_SET",
+  "why_recorded": "surfaced while diagnosing the two Router contract mismatches; the locked manifest was already frozen, so these are recorded separately and excluded from every locked metric",
+  "observations": [
+    {
+      "finding": "empty_primary_passes_verification",
+      "case": "empty_primary_nonempty_support",
+      "primary_in": "",
+      "support_in": [
+        "OCC_033",
+        "OCC_030"
+      ],
+      "primary_after_guard": "",
+      "P3": "PASS",
+      "P4": "PASS",
+      "hard_violations": [],
+      "route": "ACCEPT",
+      "interpretation": "a dispatch with no primary occupation is accepted as valid: P3 only fails when primary AND support are both empty, and P4 returns PASS when primary is falsy"
+    },
+    {
+      "finding": "empty_primary_passes_verification",
+      "case": "empty_primary_empty_support",
+      "primary_in": "",
+      "support_in": [],
+      "primary_after_guard": "",
+      "P3": "FAIL",
+      "P4": "PASS",
+      "hard_violations": [
+        "P3:派工方案无任何岗位"
+      ],
+      "route": "TARGETED_REPLAN",
+      "interpretation": "correctly rejected: both fields empty"
+    },
+    {
+      "finding": "empty_primary_passes_verification",
+      "case": "valid_primary_baseline",
+      "primary_in": "OCC_001",
+      "support_in": [
+        "OCC_030"
+      ],
+      "primary_after_guard": "OCC_001",
+      "P3": "PASS",
+      "P4": "PASS",
+      "hard_violations": [],
+      "route": "ACCEPT",
+      "interpretation": "unexpectedly accepted"
+    },
+    {
+      "finding": "crew_prefix_vs_exact_matching",
+      "case": "CREW_EMERGENCY_01/formal",
+      "crew_in": "CREW_EMERGENCY_01",
+      "crew_after_guard": "CREW_EMERGENCY_01",
+      "hso_rewrote_crew": 0,
+      "integrity_error": "",
+      "P5": "PASS",
+      "route": "REVIEW",
+      "interpretation": "HSO leaves the value untouched because it startswith('CREW_EMERGENCY'); P5 also passes for the same reason; ontology_integrity rejects it only when the validator is wired"
+    },
+    {
+      "finding": "crew_prefix_vs_exact_matching",
+      "case": "CREW_EMERGENCY_01/harness",
+      "crew_in": "CREW_EMERGENCY_01",
+      "crew_after_guard": "CREW_EMERGENCY_01",
+      "hso_rewrote_crew": 0,
+      "integrity_error": "INVALID_CREW_ID",
+      "P5": "PASS",
+      "route": "EXECUTION_RECOVERY",
+      "interpretation": "HSO leaves the value untouched because it startswith('CREW_EMERGENCY'); P5 also passes for the same reason; ontology_integrity rejects it only when the validator is wired"
+    },
+    {
+      "finding": "crew_prefix_vs_exact_matching",
+      "case": "CREW_EMERGENCYX/formal",
+      "crew_in": "CREW_EMERGENCYX",
+      "crew_after_guard": "CREW_EMERGENCYX",
+      "hso_rewrote_crew": 0,
+      "integrity_error": "",
+      "P5": "PASS",
+      "route": "REVIEW",
+      "interpretation": "HSO leaves the value untouched because it startswith('CREW_EMERGENCY'); P5 also passes for the same reason; ontology_integrity rejects it only when the validator is wired"
+    },
+    {
+      "finding": "crew_prefix_vs_exact_matching",
+      "case": "CREW_EMERGENCYX/harness",
+      "crew_in": "CREW_EMERGENCYX",
+      "crew_after_guard": "CREW_EMERGENCYX",
+      "hso_rewrote_crew": 0,
+      "integrity_error": "INVALID_CREW_ID",
+      "P5": "PASS",
+      "route": "EXECUTION_RECOVERY",
+      "interpretation": "HSO leaves the value untouched because it startswith('CREW_EMERGENCY'); P5 also passes for the same reason; ontology_integrity rejects it only when the validator is wired"
+    },
+    {
+      "finding": "crew_prefix_vs_exact_matching",
+      "case": "CREW_EMERGENCY/formal",
+      "crew_in": "CREW_EMERGENCY",
+      "crew_after_guard": "CREW_EMERGENCY",
+      "hso_rewrote_crew": 0,
+      "integrity_error": "",
+      "P5": "PASS",
+      "route": "REVIEW",
+      "interpretation": "canonical baseline"
+    },
+    {
+      "finding": "crew_prefix_vs_exact_matching",
+      "case": "CREW_EMERGENCY/harness",
+      "crew_in": "CREW_EMERGENCY",
+      "crew_after_guard": "CREW_EMERGENCY",
+      "hso_rewrote_crew": 0,
+      "integrity_error": "",
+      "P5": "PASS",
+      "route": "REVIEW",
+      "interpretation": "canonical baseline"
+    }
+  ]
+}

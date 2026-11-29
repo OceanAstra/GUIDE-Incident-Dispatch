@@ -1,0 +1,2178 @@
+{
+  "version": "v4.0",
+  "description": "油气管道派工知识库 - 50个职业，12个领域，含技能矩阵、资质证书、故障覆盖、决策权重",
+  "domains": {
+    "管道运行": [
+      "OCC_016",
+      "OCC_017",
+      "OCC_018",
+      "OCC_039",
+      "OCC_040"
+    ],
+    "管道保护与巡护": [
+      "OCC_001",
+      "OCC_002",
+      "OCC_038"
+    ],
+    "焊接与检测": [
+      "OCC_003",
+      "OCC_004",
+      "OCC_005",
+      "OCC_006",
+      "OCC_007",
+      "OCC_008",
+      "OCC_009",
+      "OCC_010",
+      "OCC_011",
+      "OCC_012"
+    ],
+    "应急抢修": [
+      "OCC_013",
+      "OCC_014",
+      "OCC_015",
+      "OCC_041",
+      "OCC_042",
+      "OCC_043"
+    ],
+    "设备维护": [
+      "OCC_019",
+      "OCC_020",
+      "OCC_021",
+      "OCC_022",
+      "OCC_023",
+      "OCC_024",
+      "OCC_025",
+      "OCC_044"
+    ],
+    "完整性管理": [
+      "OCC_026",
+      "OCC_027",
+      "OCC_028",
+      "OCC_029",
+      "OCC_030",
+      "OCC_031",
+      "OCC_032",
+      "OCC_033",
+      "OCC_034",
+      "OCC_035",
+      "OCC_036",
+      "OCC_037"
+    ],
+    "环境保护": [
+      "OCC_045"
+    ],
+    "水工保护": [
+      "OCC_047"
+    ],
+    "安全监测": [
+      "OCC_048"
+    ],
+    "通信与信息": [
+      "OCC_049"
+    ],
+    "防腐施工": [
+      "OCC_050"
+    ],
+    "管道完整性": [
+      "OCC_046"
+    ]
+  },
+  "occupations": [
+    {
+      "id": "OCC_001",
+      "seq": 1,
+      "domain": "管道保护与巡护",
+      "title_cn": "管道保护工",
+      "title_en": "Pipeline Patrol Worker",
+      "skill_matrix": {
+        "mechanical": 2,
+        "electrical": 1,
+        "instrument": 1,
+        "safety": 3,
+        "inspection": 4,
+        "analysis": 1,
+        "process": 1
+      },
+      "certifications": [
+        "油气管道保护工（五级/初级工）",
+        "管道巡护上岗证",
+        "雷迪定位仪操作证"
+      ],
+      "fault_coverage": [
+        "FAULT_LEAK",
+        "FAULT_HIT"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.6,
+        "FAULT_RUPTURE": 0.2,
+        "FAULT_HIT": 0.7,
+        "FAULT_GSPT": 0.2,
+        "FAULT_EQUIP": 0.3
+      },
+      "works_with": [
+        "OCC_002",
+        "OCC_016",
+        "OCC_038"
+      ],
+      "in_crew": "CREW_CONSTRUCTION",
+      "typical_response_time_minutes": 60,
+      "data_note": "title_cn已与职业大典6-16-02-12对齐；证书为真实国家职业资格证书（五级=初级工）"
+    },
+    {
+      "id": "OCC_002",
+      "seq": 2,
+      "domain": "管道保护与巡护",
+      "title_cn": "阴保工",
+      "title_en": "Cathodic Protection Worker",
+      "skill_matrix": {
+        "mechanical": 3,
+        "electrical": 4,
+        "instrument": 2,
+        "safety": 3,
+        "inspection": 4,
+        "analysis": 2,
+        "process": 1
+      },
+      "certifications": [
+        "油气管道保护工（四级/中级工）",
+        "阴极保护操作证（CP1/CP2）",
+        "电化学测试证"
+      ],
+      "fault_coverage": [
+        "FAULT_LEAK",
+        "FAULT_RUPTURE"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.5,
+        "FAULT_RUPTURE": 0.4,
+        "FAULT_HIT": 0.3,
+        "FAULT_GSPT": 0.2,
+        "FAULT_EQUIP": 0.3
+      },
+      "works_with": [
+        "OCC_001",
+        "OCC_003"
+      ],
+      "in_crew": "CREW_CONSTRUCTION",
+      "typical_response_time_minutes": 90,
+      "data_note": "证书为行业通行认证；CP1/CP2为NACE/AMPP体系，国内由国家管网集团认证"
+    },
+    {
+      "id": "OCC_003",
+      "seq": 3,
+      "domain": "焊接与检测",
+      "title_cn": "涂层防腐工",
+      "title_en": "Coating & Corrosion Worker",
+      "skill_matrix": {
+        "mechanical": 4,
+        "electrical": 2,
+        "instrument": 2,
+        "safety": 4,
+        "inspection": 4,
+        "analysis": 2,
+        "process": 2
+      },
+      "certifications": [
+        "油气管道保护工（四级/中级工）",
+        "防腐层施工资质证",
+        "管道防腐检查证"
+      ],
+      "fault_coverage": [
+        "FAULT_LEAK",
+        "FAULT_HIT"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.7,
+        "FAULT_RUPTURE": 0.3,
+        "FAULT_HIT": 0.8,
+        "FAULT_GSPT": 0.3,
+        "FAULT_EQUIP": 0.3
+      },
+      "works_with": [
+        "OCC_001",
+        "OCC_002",
+        "OCC_008"
+      ],
+      "in_crew": "CREW_CONSTRUCTION",
+      "typical_response_time_minutes": 120,
+      "data_note": "防腐层施工资质为企业内部认证，职业大典中防腐相关内容含在6-16-02-12培训模块中"
+    },
+    {
+      "id": "OCC_004",
+      "seq": 4,
+      "domain": "焊接与检测",
+      "title_cn": "防腐层检测工",
+      "title_en": "Coating Inspector",
+      "skill_matrix": {
+        "mechanical": 3,
+        "electrical": 2,
+        "instrument": 3,
+        "safety": 3,
+        "inspection": 5,
+        "analysis": 3,
+        "process": 1
+      },
+      "certifications": [
+        "油气管道保护工（四级/中级工）",
+        "防腐层检测资质证",
+        "管道防腐检查证"
+      ],
+      "fault_coverage": [
+        "FAULT_LEAK",
+        "FAULT_HIT"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.6,
+        "FAULT_RUPTURE": 0.2,
+        "FAULT_HIT": 0.7,
+        "FAULT_GSPT": 0.2,
+        "FAULT_EQUIP": 0.3
+      },
+      "works_with": [
+        "OCC_003",
+        "OCC_010"
+      ],
+      "in_crew": "CREW_INSPECTION",
+      "typical_response_time_minutes": 120,
+      "data_note": "同OCC_003注意说明"
+    },
+    {
+      "id": "OCC_005",
+      "seq": 5,
+      "domain": "焊接与检测",
+      "title_cn": "杂散电流检测工",
+      "title_en": "Stray Current Inspector",
+      "skill_matrix": {
+        "mechanical": 2,
+        "electrical": 5,
+        "instrument": 3,
+        "safety": 3,
+        "inspection": 4,
+        "analysis": 4,
+        "process": 1
+      },
+      "certifications": [
+        "油气管道保护工（四级/中级工）",
+        "杂散电流测试证",
+        "电化学检测证"
+      ],
+      "fault_coverage": [
+        "FAULT_LEAK",
+        "FAULT_RUPTURE"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.5,
+        "FAULT_RUPTURE": 0.4,
+        "FAULT_HIT": 0.3,
+        "FAULT_GSPT": 0.3,
+        "FAULT_EQUIP": 0.2
+      },
+      "works_with": [
+        "OCC_002",
+        "OCC_010"
+      ],
+      "in_crew": "CREW_INSPECTION",
+      "typical_response_time_minutes": 90,
+      "data_note": "杂散电流检测为6-16-02-12培训内容之一"
+    },
+    {
+      "id": "OCC_006",
+      "seq": 6,
+      "domain": "焊接与检测",
+      "title_cn": "管道泄漏监测工",
+      "title_en": "Leak Monitoring Worker",
+      "skill_matrix": {
+        "mechanical": 2,
+        "electrical": 2,
+        "instrument": 4,
+        "safety": 4,
+        "inspection": 4,
+        "analysis": 3,
+        "process": 2
+      },
+      "certifications": [
+        "油气管道保护工（四级/中级工）",
+        "管道泄漏监测上岗证",
+        "压力管道操作证"
+      ],
+      "fault_coverage": [
+        "FAULT_LEAK",
+        "FAULT_RUPTURE",
+        "FAULT_GSPT"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.8,
+        "FAULT_RUPTURE": 0.6,
+        "FAULT_HIT": 0.3,
+        "FAULT_GSPT": 0.5,
+        "FAULT_EQUIP": 0.3
+      },
+      "works_with": [
+        "OCC_010",
+        "OCC_011"
+      ],
+      "in_crew": "CREW_INSPECTION",
+      "typical_response_time_minutes": 60,
+      "data_note": "压力管道操作证为特种设备作业证，列入国家特种作业目录"
+    },
+    {
+      "id": "OCC_007",
+      "seq": 7,
+      "domain": "焊接与检测",
+      "title_cn": "水质检测工",
+      "title_en": "Water Quality Inspector",
+      "skill_matrix": {
+        "mechanical": 1,
+        "electrical": 1,
+        "instrument": 3,
+        "safety": 3,
+        "inspection": 4,
+        "analysis": 5,
+        "process": 3
+      },
+      "certifications": [
+        "水环境监测工职业资格证",
+        "环境监测上岗证",
+        "油气管道保护工（五级/初级工）"
+      ],
+      "fault_coverage": [
+        "FAULT_LEAK",
+        "FAULT_GSPT"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.4,
+        "FAULT_RUPTURE": 0.3,
+        "FAULT_HIT": 0.2,
+        "FAULT_GSPT": 0.6,
+        "FAULT_EQUIP": 0.2
+      },
+      "works_with": [
+        "OCC_010",
+        "OCC_031"
+      ],
+      "in_crew": "CREW_INSPECTION",
+      "typical_response_time_minutes": 120,
+      "data_note": "水质检测对应环境监测相关工种，非管道特有工种，跨行业通用"
+    },
+    {
+      "id": "OCC_008",
+      "seq": 8,
+      "domain": "焊接与检测",
+      "title_cn": "焊接工程师（工艺与检测）",
+      "title_en": "Welding Engineer",
+      "skill_matrix": {
+        "mechanical": 5,
+        "electrical": 2,
+        "instrument": 2,
+        "safety": 4,
+        "inspection": 4,
+        "analysis": 3,
+        "process": 2
+      },
+      "certifications": [
+        "工程师职称证（工程类）",
+        "API 1104焊接工艺评定资质",
+        "ISO 15156材料认证资质",
+        "压力管道焊接作业证"
+      ],
+      "fault_coverage": [
+        "FAULT_LEAK",
+        "FAULT_RUPTURE",
+        "FAULT_HIT"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.8,
+        "FAULT_RUPTURE": 0.9,
+        "FAULT_HIT": 0.7,
+        "FAULT_GSPT": 0.3,
+        "FAULT_EQUIP": 0.3
+      },
+      "works_with": [
+        "OCC_009",
+        "OCC_035",
+        "OCC_041"
+      ],
+      "in_crew": "CREW_CONSTRUCTION",
+      "typical_response_time_minutes": 180,
+      "data_note": "工程师职称为国家职称体系（人社部）；API 1104为国际权威标准；压力管道焊接作业证列入特种作业目录"
+    },
+    {
+      "id": "OCC_009",
+      "seq": 9,
+      "domain": "焊接与检测",
+      "title_cn": "API 1104焊接检验员",
+      "title_en": "API 1104 Welding Inspector",
+      "skill_matrix": {
+        "mechanical": 5,
+        "electrical": 2,
+        "instrument": 2,
+        "safety": 4,
+        "inspection": 5,
+        "analysis": 3,
+        "process": 2
+      },
+      "certifications": [
+        "API 1104认证检验员",
+        "AWS CWI（美国焊接协会注册焊接检验师）",
+        "压力管道焊工证（特种作业）"
+      ],
+      "fault_coverage": [
+        "FAULT_LEAK",
+        "FAULT_RUPTURE",
+        "FAULT_HIT"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.8,
+        "FAULT_RUPTURE": 0.9,
+        "FAULT_HIT": 0.7,
+        "FAULT_GSPT": 0.3,
+        "FAULT_EQUIP": 0.3
+      },
+      "works_with": [
+        "OCC_008",
+        "OCC_035",
+        "OCC_041"
+      ],
+      "in_crew": "CREW_CONSTRUCTION",
+      "typical_response_time_minutes": 180,
+      "data_note": "AWS CWI为国际权威焊接检验资质；压力管道焊工证为国家特种作业许可证（焊工类）"
+    },
+    {
+      "id": "OCC_010",
+      "seq": 10,
+      "domain": "焊接与检测",
+      "title_cn": "NDT二级检验员（无损检测）",
+      "title_en": "NDT Level II Inspector",
+      "skill_matrix": {
+        "mechanical": 3,
+        "electrical": 2,
+        "instrument": 5,
+        "safety": 3,
+        "inspection": 5,
+        "analysis": 4,
+        "process": 1
+      },
+      "certifications": [
+        "NDT Level II资质证（UT/RT/MT/PT，符合ISO 9712）",
+        "特种设备无损检测人员证（国家市场监督管理总局）"
+      ],
+      "fault_coverage": [
+        "FAULT_LEAK",
+        "FAULT_RUPTURE",
+        "FAULT_HIT"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.7,
+        "FAULT_RUPTURE": 0.8,
+        "FAULT_HIT": 0.6,
+        "FAULT_GSPT": 0.3,
+        "FAULT_EQUIP": 0.4
+      },
+      "works_with": [
+        "OCC_011",
+        "OCC_012"
+      ],
+      "in_crew": "CREW_NDT",
+      "typical_response_time_minutes": 240,
+      "data_note": "特种设备无损检测人员证为国家强制认证，列入特种设备作业目录"
+    },
+    {
+      "id": "OCC_011",
+      "seq": 11,
+      "domain": "焊接与检测",
+      "title_cn": "NDT三级检验师（无损检测）",
+      "title_en": "NDT Level III Inspector",
+      "skill_matrix": {
+        "mechanical": 4,
+        "electrical": 2,
+        "instrument": 5,
+        "safety": 4,
+        "inspection": 5,
+        "analysis": 5,
+        "process": 2
+      },
+      "certifications": [
+        "NDT Level III资质证（UT/RT/MT/PT/ET/TOFD，符合ISO 9712）",
+        "特种设备无损检测师证（最高级）",
+        "ASME III级检验师资质"
+      ],
+      "fault_coverage": [
+        "FAULT_LEAK",
+        "FAULT_RUPTURE",
+        "FAULT_HIT",
+        "FAULT_EQUIP"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.7,
+        "FAULT_RUPTURE": 0.8,
+        "FAULT_HIT": 0.6,
+        "FAULT_GSPT": 0.4,
+        "FAULT_EQUIP": 0.5
+      },
+      "works_with": [
+        "OCC_010",
+        "OCC_012",
+        "OCC_013"
+      ],
+      "in_crew": "CREW_NDT",
+      "typical_response_time_minutes": 240,
+      "data_note": "ISO 9712 Level III为国际权威NDT最高资质；特种设备无损检测师证为国内最高级别"
+    },
+    {
+      "id": "OCC_012",
+      "seq": 12,
+      "domain": "焊接与检测",
+      "title_cn": "内检测工程师",
+      "title_en": "Inline Inspection Engineer",
+      "skill_matrix": {
+        "mechanical": 3,
+        "electrical": 2,
+        "instrument": 4,
+        "safety": 3,
+        "inspection": 5,
+        "analysis": 5,
+        "process": 2
+      },
+      "certifications": [
+        "内检测操作资质证（智能球/漏磁/超声）",
+        "管道完整性工程师（PIUP/PIM）认证",
+        "油气管道保护工（三级/高级工）"
+      ],
+      "fault_coverage": [
+        "FAULT_LEAK",
+        "FAULT_RUPTURE",
+        "FAULT_HIT"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.7,
+        "FAULT_RUPTURE": 0.8,
+        "FAULT_HIT": 0.6,
+        "FAULT_GSPT": 0.3,
+        "FAULT_EQUIP": 0.3
+      },
+      "works_with": [
+        "OCC_010",
+        "OCC_011",
+        "OCC_013"
+      ],
+      "in_crew": "CREW_INSPECTION",
+      "typical_response_time_minutes": 240,
+      "data_note": "内检测操作资质为行业通行认证，由国家管网集团或API认证"
+    },
+    {
+      "id": "OCC_013",
+      "seq": 13,
+      "domain": "应急抢修",
+      "title_cn": "管道完整性工程师",
+      "title_en": "Pipeline Integrity Engineer",
+      "skill_matrix": {
+        "mechanical": 4,
+        "electrical": 2,
+        "instrument": 3,
+        "safety": 3,
+        "inspection": 4,
+        "analysis": 5,
+        "process": 2
+      },
+      "certifications": [
+        "工程师职称证（工程类）",
+        "GB 32167-2015完整性管理工程师资质",
+        "API 579/ASME FFS-1合于使用评价资质"
+      ],
+      "fault_coverage": [
+        "FAULT_LEAK",
+        "FAULT_RUPTURE",
+        "FAULT_HIT",
+        "FAULT_GSPT"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.7,
+        "FAULT_RUPTURE": 0.9,
+        "FAULT_HIT": 0.7,
+        "FAULT_GSPT": 0.4,
+        "FAULT_EQUIP": 0.4
+      },
+      "works_with": [
+        "OCC_014",
+        "OCC_015",
+        "OCC_008"
+      ],
+      "in_crew": "CREW_EMERGENCY",
+      "typical_response_time_minutes": 60,
+      "data_note": "GB 32167-2015为国家标准，完整性管理工程师为该标准要求的核心岗位资质"
+    },
+    {
+      "id": "OCC_014",
+      "seq": 14,
+      "domain": "应急抢修",
+      "title_cn": "应力分析工程师",
+      "title_en": "Stress Analysis Engineer",
+      "skill_matrix": {
+        "mechanical": 5,
+        "electrical": 1,
+        "instrument": 2,
+        "safety": 3,
+        "inspection": 3,
+        "analysis": 5,
+        "process": 2
+      },
+      "certifications": [
+        "工程师职称证（工程类）",
+        "应力分析资质证",
+        "API 579/ASME FFS-1合于使用评价资质",
+        "油气管道维护工（二级/技师）"
+      ],
+      "fault_coverage": [
+        "FAULT_LEAK",
+        "FAULT_RUPTURE",
+        "FAULT_HIT"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.6,
+        "FAULT_RUPTURE": 0.8,
+        "FAULT_HIT": 0.7,
+        "FAULT_GSPT": 0.3,
+        "FAULT_EQUIP": 0.3
+      },
+      "works_with": [
+        "OCC_013",
+        "OCC_015",
+        "OCC_008"
+      ],
+      "in_crew": null,
+      "typical_response_time_minutes": 180,
+      "data_note": "应力分析为GB 32167-2015完整性评价方法之一"
+    },
+    {
+      "id": "OCC_015",
+      "seq": 15,
+      "domain": "应急抢修",
+      "title_cn": "疲劳分析工程师",
+      "title_en": "Fatigue Analysis Engineer",
+      "skill_matrix": {
+        "mechanical": 5,
+        "electrical": 1,
+        "instrument": 2,
+        "safety": 3,
+        "inspection": 3,
+        "analysis": 5,
+        "process": 2
+      },
+      "certifications": [
+        "工程师职称证（工程类）",
+        "疲劳分析资质证",
+        "API 579/ASME FFS-1合于使用评价资质",
+        "油气管道维护工（二级/技师）"
+      ],
+      "fault_coverage": [
+        "FAULT_LEAK",
+        "FAULT_RUPTURE",
+        "FAULT_HIT"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.6,
+        "FAULT_RUPTURE": 0.8,
+        "FAULT_HIT": 0.7,
+        "FAULT_GSPT": 0.3,
+        "FAULT_EQUIP": 0.3
+      },
+      "works_with": [
+        "OCC_013",
+        "OCC_014",
+        "OCC_008"
+      ],
+      "in_crew": null,
+      "typical_response_time_minutes": 180,
+      "data_note": "疲劳分析属于管道完整性评价中的专项技术，与应力分析同属FFS范畴"
+    },
+    {
+      "id": "OCC_016",
+      "seq": 16,
+      "domain": "管道运行",
+      "title_cn": "管道巡线工",
+      "title_en": "Pipeline Patrol Technician",
+      "skill_matrix": {
+        "mechanical": 2,
+        "electrical": 1,
+        "instrument": 2,
+        "safety": 4,
+        "inspection": 4,
+        "analysis": 1,
+        "process": 1
+      },
+      "certifications": [
+        "油气管道保护工（五级/初级工）",
+        "管道巡护上岗证",
+        "雷迪定位仪操作证"
+      ],
+      "fault_coverage": [
+        "FAULT_LEAK",
+        "FAULT_HIT"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.7,
+        "FAULT_RUPTURE": 0.3,
+        "FAULT_HIT": 0.8,
+        "FAULT_GSPT": 0.3,
+        "FAULT_EQUIP": 0.3
+      },
+      "works_with": [
+        "OCC_001",
+        "OCC_002",
+        "OCC_017"
+      ],
+      "in_crew": "CREW_CONSTRUCTION",
+      "typical_response_time_minutes": 60,
+      "data_note": "管道巡线工为6-16-02-12管道保护工的主要日常工作内容"
+    },
+    {
+      "id": "OCC_017",
+      "seq": 17,
+      "domain": "管道运行",
+      "title_cn": "管道保护工（中级）",
+      "title_en": "Pipeline Protection Technician",
+      "skill_matrix": {
+        "mechanical": 3,
+        "electrical": 2,
+        "instrument": 2,
+        "safety": 4,
+        "inspection": 4,
+        "analysis": 2,
+        "process": 2
+      },
+      "certifications": [
+        "油气管道保护工（四级/中级工）",
+        "管道保护上岗证",
+        "雷迪定位仪操作证"
+      ],
+      "fault_coverage": [
+        "FAULT_LEAK",
+        "FAULT_RUPTURE",
+        "FAULT_HIT"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.7,
+        "FAULT_RUPTURE": 0.5,
+        "FAULT_HIT": 0.7,
+        "FAULT_GSPT": 0.3,
+        "FAULT_EQUIP": 0.3
+      },
+      "works_with": [
+        "OCC_016",
+        "OCC_018"
+      ],
+      "in_crew": "CREW_CONSTRUCTION",
+      "typical_response_time_minutes": 90,
+      "data_note": "四级=中级工，对应职业大典中更高级别的管道保护工技能要求"
+    },
+    {
+      "id": "OCC_018",
+      "seq": 18,
+      "domain": "管道运行",
+      "title_cn": "管道安全监控员（SCADA）",
+      "title_en": "Pipeline Safety Monitor",
+      "skill_matrix": {
+        "mechanical": 2,
+        "electrical": 3,
+        "instrument": 4,
+        "safety": 5,
+        "inspection": 3,
+        "analysis": 3,
+        "process": 3
+      },
+      "certifications": [
+        "油气管道保护工（四级/中级工）",
+        "油气管道保护工（三级/高级工）",
+        "SCADA系统操作证"
+      ],
+      "fault_coverage": [
+        "FAULT_LEAK",
+        "FAULT_RUPTURE",
+        "FAULT_GSPT",
+        "FAULT_EQUIP"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.6,
+        "FAULT_RUPTURE": 0.5,
+        "FAULT_HIT": 0.4,
+        "FAULT_GSPT": 0.5,
+        "FAULT_EQUIP": 0.5
+      },
+      "works_with": [
+        "OCC_016",
+        "OCC_022"
+      ],
+      "in_crew": null,
+      "typical_response_time_minutes": 30,
+      "data_note": "SCADA系统操作证为企业内部认证；该岗位核心技能对应6-16-02-11长输油气管道站场运行工"
+    },
+    {
+      "id": "OCC_019",
+      "seq": 19,
+      "domain": "设备维护",
+      "title_cn": "压力容器工程师",
+      "title_en": "Pressure Vessel Engineer",
+      "skill_matrix": {
+        "mechanical": 5,
+        "electrical": 2,
+        "instrument": 2,
+        "safety": 4,
+        "inspection": 4,
+        "analysis": 4,
+        "process": 2
+      },
+      "certifications": [
+        "工程师职称证（工程类）",
+        "压力容器审核资质证",
+        "GB 150设计资质",
+        "特种设备检验工程师证"
+      ],
+      "fault_coverage": [
+        "FAULT_EQUIP",
+        "FAULT_LEAK"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.5,
+        "FAULT_RUPTURE": 0.4,
+        "FAULT_HIT": 0.3,
+        "FAULT_GSPT": 0.3,
+        "FAULT_EQUIP": 0.8
+      },
+      "works_with": [
+        "OCC_020",
+        "OCC_021"
+      ],
+      "in_crew": null,
+      "typical_response_time_minutes": 180,
+      "data_note": "特种设备检验工程师证为国家强制资质，由市场监管总局颁发"
+    },
+    {
+      "id": "OCC_020",
+      "seq": 20,
+      "domain": "设备维护",
+      "title_cn": "仪表工程师",
+      "title_en": "Instrumentation Engineer",
+      "skill_matrix": {
+        "mechanical": 3,
+        "electrical": 4,
+        "instrument": 5,
+        "safety": 3,
+        "inspection": 3,
+        "analysis": 3,
+        "process": 2
+      },
+      "certifications": [
+        "工程师职称证（工程类）",
+        "化工自动化仪表作业证（特种作业）",
+        "SCADA系统维护证"
+      ],
+      "fault_coverage": [
+        "FAULT_EQUIP",
+        "FAULT_LEAK"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.4,
+        "FAULT_RUPTURE": 0.3,
+        "FAULT_HIT": 0.3,
+        "FAULT_GSPT": 0.3,
+        "FAULT_EQUIP": 0.9
+      },
+      "works_with": [
+        "OCC_019",
+        "OCC_021",
+        "OCC_022"
+      ],
+      "in_crew": null,
+      "typical_response_time_minutes": 120,
+      "data_note": "化工自动化仪表作业证列入国家特种作业目录（仪表自动化）"
+    },
+    {
+      "id": "OCC_021",
+      "seq": 21,
+      "domain": "设备维护",
+      "title_cn": "自控工程师（SCADA/DCS）",
+      "title_en": "SCADA & Control Engineer",
+      "skill_matrix": {
+        "mechanical": 3,
+        "electrical": 5,
+        "instrument": 5,
+        "safety": 3,
+        "inspection": 2,
+        "analysis": 3,
+        "process": 3
+      },
+      "certifications": [
+        "工程师职称证（工程类）",
+        "SCADA系统维护证",
+        "油气自动化证"
+      ],
+      "fault_coverage": [
+        "FAULT_EQUIP",
+        "FAULT_LEAK"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.4,
+        "FAULT_RUPTURE": 0.3,
+        "FAULT_HIT": 0.3,
+        "FAULT_GSPT": 0.3,
+        "FAULT_EQUIP": 0.9
+      },
+      "works_with": [
+        "OCC_020",
+        "OCC_022",
+        "OCC_018"
+      ],
+      "in_crew": null,
+      "typical_response_time_minutes": 120,
+      "data_note": "SCADA/DCS自控系统为管道运行核心系统，相关资质为企业通行认证"
+    },
+    {
+      "id": "OCC_022",
+      "seq": 22,
+      "domain": "设备维护",
+      "title_cn": "电气工程师",
+      "title_en": "Electrical Engineer",
+      "skill_matrix": {
+        "mechanical": 3,
+        "electrical": 5,
+        "instrument": 3,
+        "safety": 4,
+        "inspection": 2,
+        "analysis": 2,
+        "process": 2
+      },
+      "certifications": [
+        "工程师职称证（工程类）",
+        "高压电工证（特种作业）",
+        "防爆电气作业证（特种作业）"
+      ],
+      "fault_coverage": [
+        "FAULT_EQUIP",
+        "FAULT_LEAK"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.4,
+        "FAULT_RUPTURE": 0.3,
+        "FAULT_HIT": 0.3,
+        "FAULT_GSPT": 0.3,
+        "FAULT_EQUIP": 0.9
+      },
+      "works_with": [
+        "OCC_020",
+        "OCC_021",
+        "OCC_018"
+      ],
+      "in_crew": null,
+      "typical_response_time_minutes": 120,
+      "data_note": "高压电工证和防爆电气作业证均列入国家特种作业目录（电工类）"
+    },
+    {
+      "id": "OCC_023",
+      "seq": 23,
+      "domain": "设备维护",
+      "title_cn": "机械工程师",
+      "title_en": "Mechanical Engineer",
+      "skill_matrix": {
+        "mechanical": 5,
+        "electrical": 2,
+        "instrument": 2,
+        "safety": 3,
+        "inspection": 3,
+        "analysis": 3,
+        "process": 2
+      },
+      "certifications": [
+        "工程师职称证（工程类）",
+        "化工机械维修证",
+        "压力管道检验资质"
+      ],
+      "fault_coverage": [
+        "FAULT_EQUIP",
+        "FAULT_LEAK"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.5,
+        "FAULT_RUPTURE": 0.4,
+        "FAULT_HIT": 0.3,
+        "FAULT_GSPT": 0.3,
+        "FAULT_EQUIP": 0.8
+      },
+      "works_with": [
+        "OCC_019",
+        "OCC_020"
+      ],
+      "in_crew": null,
+      "typical_response_time_minutes": 180,
+      "data_note": "化工机械维修证为行业协会认证；压力管道检验资质对应特种设备检验"
+    },
+    {
+      "id": "OCC_024",
+      "seq": 24,
+      "domain": "设备维护",
+      "title_cn": "阴极保护工程师",
+      "title_en": "Cathodic Protection Engineer",
+      "skill_matrix": {
+        "mechanical": 3,
+        "electrical": 5,
+        "instrument": 3,
+        "safety": 3,
+        "inspection": 5,
+        "analysis": 4,
+        "process": 1
+      },
+      "certifications": [
+        "工程师职称证（工程类）",
+        "NACE CP2/Cp3阴极保护技术员/技师资质",
+        "阴极保护设计施工资质"
+      ],
+      "fault_coverage": [
+        "FAULT_LEAK",
+        "FAULT_RUPTURE"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.6,
+        "FAULT_RUPTURE": 0.5,
+        "FAULT_HIT": 0.4,
+        "FAULT_GSPT": 0.3,
+        "FAULT_EQUIP": 0.3
+      },
+      "works_with": [
+        "OCC_002",
+        "OCC_025"
+      ],
+      "in_crew": "CREW_CONSTRUCTION",
+      "typical_response_time_minutes": 120,
+      "data_note": "NACE CP2/CP3为国际权威阴极保护资质，国内由AMPP中国认证；阴极保护设计施工资质为企业标准认证"
+    },
+    {
+      "id": "OCC_025",
+      "seq": 25,
+      "domain": "设备维护",
+      "title_cn": "防腐工程师",
+      "title_en": "Corrosion Engineer",
+      "skill_matrix": {
+        "mechanical": 4,
+        "electrical": 3,
+        "instrument": 3,
+        "safety": 3,
+        "inspection": 5,
+        "analysis": 5,
+        "process": 2
+      },
+      "certifications": [
+        "工程师职称证（工程类）",
+        "NACE Corrosion Specialist或CP3资质",
+        "管道防腐设计资质"
+      ],
+      "fault_coverage": [
+        "FAULT_LEAK",
+        "FAULT_RUPTURE"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.7,
+        "FAULT_RUPTURE": 0.6,
+        "FAULT_HIT": 0.4,
+        "FAULT_GSPT": 0.3,
+        "FAULT_EQUIP": 0.3
+      },
+      "works_with": [
+        "OCC_024",
+        "OCC_003"
+      ],
+      "in_crew": "CREW_CONSTRUCTION",
+      "typical_response_time_minutes": 180,
+      "data_note": "NACE CP3（腐蚀技师）为NACE/AMPP国际认证体系；管道防腐设计资质为企业标准"
+    },
+    {
+      "id": "OCC_026",
+      "seq": 26,
+      "domain": "完整性管理",
+      "title_cn": "外检测工程师",
+      "title_en": "External Inspection Engineer",
+      "skill_matrix": {
+        "mechanical": 3,
+        "electrical": 2,
+        "instrument": 4,
+        "safety": 3,
+        "inspection": 5,
+        "analysis": 4,
+        "process": 2
+      },
+      "certifications": [
+        "工程师职称证（工程类）",
+        "管道外检测资质证",
+        "GB 32167-2015完整性工程师资质"
+      ],
+      "fault_coverage": [
+        "FAULT_LEAK",
+        "FAULT_RUPTURE",
+        "FAULT_HIT"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.7,
+        "FAULT_RUPTURE": 0.8,
+        "FAULT_HIT": 0.6,
+        "FAULT_GSPT": 0.3,
+        "FAULT_EQUIP": 0.3
+      },
+      "works_with": [
+        "OCC_027",
+        "OCC_012"
+      ],
+      "in_crew": "CREW_INSPECTION",
+      "typical_response_time_minutes": 240,
+      "data_note": "外检测包括DCVG/PCM/CIPS等方法，对应6-16-02-12油气管道维护工高级技能"
+    },
+    {
+      "id": "OCC_027",
+      "seq": 27,
+      "domain": "完整性管理",
+      "title_cn": "内检测工程师（智能内检测）",
+      "title_en": "Inline Inspection Engineer",
+      "skill_matrix": {
+        "mechanical": 3,
+        "electrical": 2,
+        "instrument": 4,
+        "safety": 3,
+        "inspection": 5,
+        "analysis": 5,
+        "process": 2
+      },
+      "certifications": [
+        "内检测操作资质证（智能球/漏磁/超声）",
+        "管道内检测分析师资质",
+        "API 579合于使用评价资质"
+      ],
+      "fault_coverage": [
+        "FAULT_LEAK",
+        "FAULT_RUPTURE",
+        "FAULT_HIT"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.7,
+        "FAULT_RUPTURE": 0.8,
+        "FAULT_HIT": 0.6,
+        "FAULT_GSPT": 0.3,
+        "FAULT_EQUIP": 0.3
+      },
+      "works_with": [
+        "OCC_026",
+        "OCC_012"
+      ],
+      "in_crew": "CREW_INSPECTION",
+      "typical_response_time_minutes": 240,
+      "data_note": "内检测数据分析师为GB 32167-2015要求的专项资质"
+    },
+    {
+      "id": "OCC_028",
+      "seq": 28,
+      "domain": "完整性管理",
+      "title_cn": "应急响应协调员",
+      "title_en": "Emergency Response Coordinator",
+      "skill_matrix": {
+        "mechanical": 3,
+        "electrical": 2,
+        "instrument": 3,
+        "safety": 5,
+        "inspection": 3,
+        "analysis": 3,
+        "process": 4
+      },
+      "certifications": [
+        "应急响应协调员证（行业通行）",
+        "HSE管理体系审核员证",
+        "应急救援指挥证"
+      ],
+      "fault_coverage": [
+        "FAULT_LEAK",
+        "FAULT_RUPTURE",
+        "FAULT_HIT",
+        "FAULT_GSPT"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.7,
+        "FAULT_RUPTURE": 0.9,
+        "FAULT_HIT": 0.6,
+        "FAULT_GSPT": 0.7,
+        "FAULT_EQUIP": 0.4
+      },
+      "works_with": [
+        "OCC_029",
+        "OCC_030",
+        "OCC_031",
+        "OCC_033"
+      ],
+      "in_crew": "CREW_EMERGENCY",
+      "typical_response_time_minutes": 20,
+      "data_note": "应急响应协调员证和应急救援指挥证为行业/企业内部认证；HSE为国际通行安全管理体系"
+    },
+    {
+      "id": "OCC_029",
+      "seq": 29,
+      "domain": "完整性管理",
+      "title_cn": "现场应急指挥",
+      "title_en": "On-Scene Incident Commander",
+      "skill_matrix": {
+        "mechanical": 4,
+        "electrical": 2,
+        "instrument": 3,
+        "safety": 5,
+        "inspection": 3,
+        "analysis": 3,
+        "process": 3
+      },
+      "certifications": [
+        "现场应急指挥证（行业通行）",
+        "应急救援指挥证",
+        "注册安全工程师证",
+        "HSE资格证"
+      ],
+      "fault_coverage": [
+        "FAULT_LEAK",
+        "FAULT_RUPTURE",
+        "FAULT_HIT",
+        "FAULT_GSPT"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.8,
+        "FAULT_RUPTURE": 0.95,
+        "FAULT_HIT": 0.7,
+        "FAULT_GSPT": 0.8,
+        "FAULT_EQUIP": 0.4
+      },
+      "works_with": [
+        "OCC_028",
+        "OCC_030",
+        "OCC_031",
+        "OCC_033"
+      ],
+      "in_crew": "CREW_EMERGENCY",
+      "typical_response_time_minutes": 15,
+      "data_note": "注册安全工程师为国家职业资格证书（人社部），属于A级权威证书"
+    },
+    {
+      "id": "OCC_030",
+      "seq": 30,
+      "domain": "完整性管理",
+      "title_cn": "HSE工程师",
+      "title_en": "HSE Engineer",
+      "skill_matrix": {
+        "mechanical": 2,
+        "electrical": 2,
+        "instrument": 2,
+        "safety": 5,
+        "inspection": 3,
+        "analysis": 4,
+        "process": 2
+      },
+      "certifications": [
+        "注册安全工程师证（国家职业资格）",
+        "HSE管理体系审核员证",
+        "特种设备安全管理证"
+      ],
+      "fault_coverage": [
+        "FAULT_LEAK",
+        "FAULT_RUPTURE",
+        "FAULT_HIT",
+        "FAULT_GSPT",
+        "FAULT_EQUIP"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.6,
+        "FAULT_RUPTURE": 0.7,
+        "FAULT_HIT": 0.5,
+        "FAULT_GSPT": 0.8,
+        "FAULT_EQUIP": 0.4
+      },
+      "works_with": [
+        "OCC_028",
+        "OCC_031",
+        "OCC_033"
+      ],
+      "in_crew": null,
+      "typical_response_time_minutes": 45,
+      "data_note": "注册安全工程师为国家标准职业资格，人社部颁发，A级权威；特种设备安全管理证为特种作业证"
+    },
+    {
+      "id": "OCC_031",
+      "seq": 31,
+      "domain": "完整性管理",
+      "title_cn": "工艺安全工程师",
+      "title_en": "Process Safety Engineer",
+      "skill_matrix": {
+        "mechanical": 3,
+        "electrical": 2,
+        "instrument": 3,
+        "safety": 5,
+        "inspection": 3,
+        "analysis": 5,
+        "process": 4
+      },
+      "certifications": [
+        "工程师职称证（工程类）",
+        "HAZOP分析师资质（UK EIA/IPI）",
+        "注册安全工程师证"
+      ],
+      "fault_coverage": [
+        "FAULT_LEAK",
+        "FAULT_RUPTURE",
+        "FAULT_HIT",
+        "FAULT_GSPT",
+        "FAULT_EQUIP"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.7,
+        "FAULT_RUPTURE": 0.8,
+        "FAULT_HIT": 0.5,
+        "FAULT_GSPT": 0.9,
+        "FAULT_EQUIP": 0.5
+      },
+      "works_with": [
+        "OCC_030",
+        "OCC_033",
+        "OCC_018"
+      ],
+      "in_crew": null,
+      "typical_response_time_minutes": 45,
+      "data_note": "HAZOP为国际通用工艺危害分析方法，UK EIA/IPI为国际权威认证机构"
+    },
+    {
+      "id": "OCC_032",
+      "seq": 32,
+      "domain": "完整性管理",
+      "title_cn": "合于使用评价工程师（FFS）",
+      "title_en": "Fitness-For-Service Engineer",
+      "skill_matrix": {
+        "mechanical": 5,
+        "electrical": 1,
+        "instrument": 2,
+        "safety": 3,
+        "inspection": 4,
+        "analysis": 5,
+        "process": 2
+      },
+      "certifications": [
+        "API 579/ASME FFS-1评价资质证",
+        "工程师职称证（工程类）",
+        "GB 32167-2015完整性工程师资质"
+      ],
+      "fault_coverage": [
+        "FAULT_LEAK",
+        "FAULT_RUPTURE",
+        "FAULT_HIT"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.7,
+        "FAULT_RUPTURE": 0.8,
+        "FAULT_HIT": 0.7,
+        "FAULT_GSPT": 0.4,
+        "FAULT_EQUIP": 0.4
+      },
+      "works_with": [
+        "OCC_013",
+        "OCC_014",
+        "OCC_015"
+      ],
+      "in_crew": null,
+      "typical_response_time_minutes": 180,
+      "data_note": "API 579/ASME FFS-1为合于使用评价国际标准，API 579-1为2022年更新版"
+    },
+    {
+      "id": "OCC_033",
+      "seq": 33,
+      "domain": "完整性管理",
+      "title_cn": "泄漏应急工程师",
+      "title_en": "Leak Emergency Engineer",
+      "skill_matrix": {
+        "mechanical": 4,
+        "electrical": 2,
+        "instrument": 3,
+        "safety": 5,
+        "inspection": 4,
+        "analysis": 4,
+        "process": 3
+      },
+      "certifications": [
+        "工程师职称证（工程类）",
+        "油气管道泄漏应急处置培训证",
+        "注册安全工程师证",
+        "HSE资格证"
+      ],
+      "fault_coverage": [
+        "FAULT_LEAK",
+        "FAULT_RUPTURE",
+        "FAULT_HIT",
+        "FAULT_GSPT",
+        "FAULT_EQUIP"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.9,
+        "FAULT_RUPTURE": 0.9,
+        "FAULT_HIT": 0.6,
+        "FAULT_GSPT": 0.9,
+        "FAULT_EQUIP": 0.5
+      },
+      "works_with": [
+        "OCC_028",
+        "OCC_029",
+        "OCC_030",
+        "OCC_031"
+      ],
+      "in_crew": "CREW_EMERGENCY",
+      "typical_response_time_minutes": 30,
+      "data_note": "泄漏应急处置培训证为企业内部或行业协会认证；该岗位核心技能对应GB 32167-2015应急响应章节"
+    },
+    {
+      "id": "OCC_034",
+      "seq": 34,
+      "domain": "完整性管理",
+      "title_cn": "管道维护工",
+      "title_en": "Pipeline Maintenance Worker",
+      "skill_matrix": {
+        "mechanical": 4,
+        "electrical": 2,
+        "instrument": 2,
+        "safety": 4,
+        "inspection": 3,
+        "analysis": 2,
+        "process": 2
+      },
+      "certifications": [
+        "油气管道维护工（三级/高级工，符合职业编码6-16-02-12）",
+        "管道维护上岗证"
+      ],
+      "fault_coverage": [
+        "FAULT_LEAK",
+        "FAULT_RUPTURE",
+        "FAULT_HIT"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.7,
+        "FAULT_RUPTURE": 0.8,
+        "FAULT_HIT": 0.7,
+        "FAULT_GSPT": 0.3,
+        "FAULT_EQUIP": 0.3
+      },
+      "works_with": [
+        "OCC_008",
+        "OCC_041"
+      ],
+      "in_crew": "CREW_EMERGENCY",
+      "typical_response_time_minutes": 60,
+      "data_note": "三级/高级工为职业大典标准等级；职业编码6-16-02-12为国家标准"
+    },
+    {
+      "id": "OCC_035",
+      "seq": 35,
+      "domain": "完整性管理",
+      "title_cn": "QA/QC工程师",
+      "title_en": "QA/QC Engineer",
+      "skill_matrix": {
+        "mechanical": 4,
+        "electrical": 2,
+        "instrument": 3,
+        "safety": 4,
+        "inspection": 5,
+        "analysis": 4,
+        "process": 2
+      },
+      "certifications": [
+        "工程师职称证（工程类）",
+        "API 1169管道检验员资质",
+        "ISO 9001内审员证"
+      ],
+      "fault_coverage": [
+        "FAULT_LEAK",
+        "FAULT_RUPTURE",
+        "FAULT_HIT"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.6,
+        "FAULT_RUPTURE": 0.7,
+        "FAULT_HIT": 0.6,
+        "FAULT_GSPT": 0.3,
+        "FAULT_EQUIP": 0.4
+      },
+      "works_with": [
+        "OCC_008",
+        "OCC_009",
+        "OCC_041"
+      ],
+      "in_crew": "CREW_CONSTRUCTION",
+      "typical_response_time_minutes": 180,
+      "data_note": "API 1169为管道检验国际标准；ISO 9001内审员为质量管理通用资质"
+    },
+    {
+      "id": "OCC_036",
+      "seq": 36,
+      "domain": "完整性管理",
+      "title_cn": "施工检验员",
+      "title_en": "Construction Inspector",
+      "skill_matrix": {
+        "mechanical": 4,
+        "electrical": 2,
+        "instrument": 3,
+        "safety": 4,
+        "inspection": 5,
+        "analysis": 3,
+        "process": 2
+      },
+      "certifications": [
+        "油气管道维护工（三级/高级工）",
+        "API 1169管道检验员资质",
+        "油气管道施工检验资质证"
+      ],
+      "fault_coverage": [
+        "FAULT_LEAK",
+        "FAULT_RUPTURE",
+        "FAULT_HIT"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.6,
+        "FAULT_RUPTURE": 0.7,
+        "FAULT_HIT": 0.6,
+        "FAULT_GSPT": 0.3,
+        "FAULT_EQUIP": 0.4
+      },
+      "works_with": [
+        "OCC_008",
+        "OCC_009",
+        "OCC_035"
+      ],
+      "in_crew": "CREW_CONSTRUCTION",
+      "typical_response_time_minutes": 180,
+      "data_note": "API 1169为管道检验国际标准；施工检验资质为国内行业认证"
+    },
+    {
+      "id": "OCC_037",
+      "seq": 37,
+      "domain": "管道保护与巡护",
+      "title_cn": "管道保护工（操作层）",
+      "title_en": "Pipeline Protection Operator",
+      "skill_matrix": {
+        "mechanical": 4,
+        "electrical": 2,
+        "instrument": 2,
+        "safety": 4,
+        "inspection": 4,
+        "analysis": 2,
+        "process": 2
+      },
+      "certifications": [
+        "油气管道保护工（四级/中级工）",
+        "管道保护上岗证",
+        "雷迪定位仪操作证",
+        "高压电工辅助证"
+      ],
+      "fault_coverage": [
+        "FAULT_LEAK",
+        "FAULT_HIT",
+        "FAULT_RUPTURE"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.7,
+        "FAULT_RUPTURE": 0.6,
+        "FAULT_HIT": 0.8,
+        "FAULT_GSPT": 0.3,
+        "FAULT_EQUIP": 0.3
+      },
+      "works_with": [
+        "OCC_001",
+        "OCC_016",
+        "OCC_041"
+      ],
+      "in_crew": "CREW_CONSTRUCTION",
+      "typical_response_time_minutes": 60,
+      "data_note": "操作层区别于管理层，侧重现场实际操作技能"
+    },
+    {
+      "id": "OCC_038",
+      "seq": 38,
+      "domain": "管道保护与巡护",
+      "title_cn": "管道保护工（一线基础岗）",
+      "title_en": "Pipeline Protection Worker",
+      "skill_matrix": {
+        "mechanical": 4,
+        "electrical": 2,
+        "instrument": 2,
+        "safety": 3,
+        "inspection": 5,
+        "analysis": 1,
+        "process": 2
+      },
+      "certifications": [
+        "油气管道保护工（五级/初级工）",
+        "管道巡护上岗证",
+        "雷迪定位仪操作证"
+      ],
+      "fault_coverage": [
+        "FAULT_LEAK",
+        "FAULT_HIT"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.6,
+        "FAULT_RUPTURE": 0.2,
+        "FAULT_HIT": 0.7,
+        "FAULT_GSPT": 0.2,
+        "FAULT_EQUIP": 0.3
+      },
+      "works_with": [
+        "OCC_001",
+        "OCC_016",
+        "OCC_033",
+        "OCC_041"
+      ],
+      "in_crew": "CREW_CONSTRUCTION",
+      "typical_response_time_minutes": 60,
+      "data_note": "五级/初级工为职业大典入门等级；一线基础岗对应管道保护工最基础工作内容"
+    },
+    {
+      "id": "OCC_039",
+      "seq": 39,
+      "domain": "管道运行",
+      "title_cn": "输气工",
+      "title_en": "Gas Transmission Operator",
+      "skill_matrix": {
+        "mechanical": 3,
+        "electrical": 2,
+        "instrument": 4,
+        "safety": 3,
+        "inspection": 3,
+        "analysis": 2,
+        "process": 5
+      },
+      "certifications": [
+        "油气输送工（五级/初级工，职业编码6-16-02-11）",
+        "输气管道操作证",
+        "压力容器操作证（特种作业）"
+      ],
+      "fault_coverage": [
+        "FAULT_LEAK",
+        "FAULT_EQUIP"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.5,
+        "FAULT_RUPTURE": 0.3,
+        "FAULT_HIT": 0.3,
+        "FAULT_GSPT": 0.4,
+        "FAULT_EQUIP": 0.7
+      },
+      "works_with": [
+        "OCC_021",
+        "OCC_022",
+        "OCC_020",
+        "OCC_016"
+      ],
+      "in_crew": null,
+      "typical_response_time_minutes": 30,
+      "data_note": "职业编码6-16-02-11对应职业大典《油气输送工》工种；输气管道操作证和压力容器操作证均为特种作业证"
+    },
+    {
+      "id": "OCC_040",
+      "seq": 40,
+      "domain": "管道运行",
+      "title_cn": "集输工",
+      "title_en": "Gas Gathering Operator",
+      "skill_matrix": {
+        "mechanical": 3,
+        "electrical": 2,
+        "instrument": 4,
+        "safety": 3,
+        "inspection": 3,
+        "analysis": 2,
+        "process": 5
+      },
+      "certifications": [
+        "油气输送工（五级/初级工，职业编码6-16-02-11）",
+        "集输设备操作证",
+        "压力容器操作证（特种作业）"
+      ],
+      "fault_coverage": [
+        "FAULT_LEAK",
+        "FAULT_EQUIP"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.5,
+        "FAULT_RUPTURE": 0.3,
+        "FAULT_HIT": 0.3,
+        "FAULT_GSPT": 0.4,
+        "FAULT_EQUIP": 0.7
+      },
+      "works_with": [
+        "OCC_039",
+        "OCC_021",
+        "OCC_016"
+      ],
+      "in_crew": null,
+      "typical_response_time_minutes": 30,
+      "data_note": "集输工对应职业大典6-16-02-11《油气输送工》工种"
+    },
+    {
+      "id": "OCC_041",
+      "seq": 41,
+      "domain": "应急抢修",
+      "title_cn": "维抢修班长",
+      "title_en": "Maintenance & Emergency Repair Squad Leader",
+      "skill_matrix": {
+        "mechanical": 5,
+        "electrical": 3,
+        "instrument": 3,
+        "safety": 5,
+        "inspection": 3,
+        "analysis": 2,
+        "process": 3
+      },
+      "certifications": [
+        "油气管道维护工（二级/技师，职业编码6-16-02-12）",
+        "高压焊工证（特种作业）",
+        "管工上岗证",
+        "安全员资格证"
+      ],
+      "fault_coverage": [
+        "FAULT_LEAK",
+        "FAULT_RUPTURE",
+        "FAULT_HIT",
+        "FAULT_GSPT",
+        "FAULT_EQUIP"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.8,
+        "FAULT_RUPTURE": 0.9,
+        "FAULT_HIT": 0.8,
+        "FAULT_GSPT": 0.9,
+        "FAULT_EQUIP": 0.6
+      },
+      "works_with": [
+        "OCC_033",
+        "OCC_029",
+        "OCC_028",
+        "OCC_008",
+        "OCC_030"
+      ],
+      "in_crew": "CREW_EMERGENCY",
+      "typical_response_time_minutes": 20,
+      "data_note": "二级/技师为职业大典高技能等级；该岗位为6-16-02-12维抢修相关工种的核心管理岗"
+    },
+    {
+      "id": "OCC_042",
+      "seq": 42,
+      "domain": "应急抢修",
+      "title_cn": "抢修焊工",
+      "title_en": "Emergency Welding Technician",
+      "skill_matrix": {
+        "mechanical": 5,
+        "electrical": 1,
+        "instrument": 2,
+        "safety": 4,
+        "inspection": 3,
+        "analysis": 2,
+        "process": 2
+      },
+      "certifications": [
+        "高压焊工证（特种作业，列入国家特种作业目录）",
+        "焊接与热切割作业证（特种作业）",
+        "油气管道维护工（三级/高级工）"
+      ],
+      "fault_coverage": [
+        "FAULT_LEAK",
+        "FAULT_RUPTURE",
+        "FAULT_HIT"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.8,
+        "FAULT_RUPTURE": 0.9,
+        "FAULT_HIT": 0.7,
+        "FAULT_GSPT": 0.4,
+        "FAULT_EQUIP": 0.3
+      },
+      "works_with": [
+        "OCC_041",
+        "OCC_008",
+        "OCC_009",
+        "OCC_037"
+      ],
+      "in_crew": "CREW_EMERGENCY",
+      "typical_response_time_minutes": 30,
+      "data_note": "高压焊工证为国家特种作业许可证，是管道焊接作业的强制资质；API 1104为焊接工艺标准补充"
+    },
+    {
+      "id": "OCC_043",
+      "seq": 43,
+      "domain": "应急抢修",
+      "title_cn": "抢修管工",
+      "title_en": "Emergency Pipe Fitting Technician",
+      "skill_matrix": {
+        "mechanical": 5,
+        "electrical": 1,
+        "instrument": 2,
+        "safety": 4,
+        "inspection": 2,
+        "analysis": 1,
+        "process": 2
+      },
+      "certifications": [
+        "管工职业资格证",
+        "高压管工证（企业标准）",
+        "管道不停输带压封堵证"
+      ],
+      "fault_coverage": [
+        "FAULT_LEAK",
+        "FAULT_RUPTURE",
+        "FAULT_HIT"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.8,
+        "FAULT_RUPTURE": 0.9,
+        "FAULT_HIT": 0.7,
+        "FAULT_GSPT": 0.3,
+        "FAULT_EQUIP": 0.3
+      },
+      "works_with": [
+        "OCC_041",
+        "OCC_042",
+        "OCC_037"
+      ],
+      "in_crew": "CREW_EMERGENCY",
+      "typical_response_time_minutes": 30,
+      "data_note": "管道不停输带压封堵为高风险作业，需要专项培训和企业资质认证"
+    },
+    {
+      "id": "OCC_044",
+      "seq": 44,
+      "domain": "设备维护",
+      "title_cn": "电气仪表工",
+      "title_en": "Electrical & Instrumentation Technician",
+      "skill_matrix": {
+        "mechanical": 3,
+        "electrical": 5,
+        "instrument": 5,
+        "safety": 4,
+        "inspection": 3,
+        "analysis": 2,
+        "process": 2
+      },
+      "certifications": [
+        "电工职业资格证（五级/初级工）",
+        "防爆电气作业证（特种作业）",
+        "化工自动化仪表作业证（特种作业）"
+      ],
+      "fault_coverage": [
+        "FAULT_EQUIP",
+        "FAULT_LEAK"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.4,
+        "FAULT_RUPTURE": 0.3,
+        "FAULT_HIT": 0.4,
+        "FAULT_GSPT": 0.3,
+        "FAULT_EQUIP": 0.9
+      },
+      "works_with": [
+        "OCC_022",
+        "OCC_021",
+        "OCC_016"
+      ],
+      "in_crew": "CREW_CONSTRUCTION",
+      "typical_response_time_minutes": 60,
+      "data_note": "电工证和防爆电气证均为特种作业证；仪表工证对应化工自动化仪表作业"
+    },
+    {
+      "id": "OCC_045",
+      "seq": 45,
+      "domain": "环境保护",
+      "title_cn": "环保工程师",
+      "title_en": "Environmental Protection Engineer",
+      "skill_matrix": {
+        "mechanical": 1,
+        "electrical": 1,
+        "instrument": 2,
+        "safety": 5,
+        "inspection": 3,
+        "analysis": 5,
+        "process": 2
+      },
+      "certifications": [
+        "注册环保工程师证（国家职业资格，人社部）",
+        "环境影响评价工程师证",
+        "油气田环境保护培训证"
+      ],
+      "fault_coverage": [
+        "FAULT_LEAK",
+        "FAULT_GSPT"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.5,
+        "FAULT_RUPTURE": 0.3,
+        "FAULT_HIT": 0.3,
+        "FAULT_GSPT": 0.9,
+        "FAULT_EQUIP": 0.3
+      },
+      "works_with": [
+        "OCC_030",
+        "OCC_031",
+        "OCC_033"
+      ],
+      "in_crew": null,
+      "typical_response_time_minutes": 45,
+      "data_note": "注册环保工程师为国家职业资格，人社部颁发，A级权威；油气田环境保护培训证为行业认证"
+    },
+    {
+      "id": "OCC_046",
+      "seq": 46,
+      "domain": "管道完整性",
+      "title_cn": "管道机械工程师",
+      "title_en": "Pipeline Mechanical Engineer",
+      "skill_matrix": {
+        "mechanical": 5,
+        "electrical": 1,
+        "instrument": 2,
+        "safety": 3,
+        "inspection": 4,
+        "analysis": 5,
+        "process": 2
+      },
+      "certifications": [
+        "工程师职称证（工程类）",
+        "管道机械设计资质证",
+        "API 579-1/ASME FFS-1合于使用评价资质"
+      ],
+      "fault_coverage": [
+        "FAULT_LEAK",
+        "FAULT_RUPTURE",
+        "FAULT_HIT"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.6,
+        "FAULT_RUPTURE": 0.7,
+        "FAULT_HIT": 0.8,
+        "FAULT_GSPT": 0.4,
+        "FAULT_EQUIP": 0.5
+      },
+      "works_with": [
+        "OCC_013",
+        "OCC_014",
+        "OCC_015",
+        "OCC_008"
+      ],
+      "in_crew": null,
+      "typical_response_time_minutes": 120,
+      "data_note": "API 579-1为2022年更新的合于使用评价国际标准"
+    },
+    {
+      "id": "OCC_047",
+      "seq": 47,
+      "domain": "水工保护",
+      "title_cn": "水工保护工程师",
+      "title_en": "Hydraulic Protection Engineer",
+      "skill_matrix": {
+        "mechanical": 4,
+        "electrical": 1,
+        "instrument": 2,
+        "safety": 3,
+        "inspection": 4,
+        "analysis": 4,
+        "process": 2
+      },
+      "certifications": [
+        "工程师职称证（工程类）",
+        "岩土工程师证（基础考试通过）",
+        "管道地质灾害评估资质证"
+      ],
+      "fault_coverage": [
+        "FAULT_RUPTURE",
+        "FAULT_LEAK",
+        "FAULT_HIT"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.4,
+        "FAULT_RUPTURE": 0.7,
+        "FAULT_HIT": 0.6,
+        "FAULT_GSPT": 0.3,
+        "FAULT_EQUIP": 0.2
+      },
+      "works_with": [
+        "OCC_024",
+        "OCC_025",
+        "OCC_013"
+      ],
+      "in_crew": "CREW_CONSTRUCTION",
+      "typical_response_time_minutes": 180,
+      "data_note": "岩土工程师为建设部注册工程师，含金量高；管道地质灾害评估资质为企业标准认证"
+    },
+    {
+      "id": "OCC_048",
+      "seq": 48,
+      "domain": "安全监测",
+      "title_cn": "气体分析工程师",
+      "title_en": "Gas Analysis Engineer",
+      "skill_matrix": {
+        "mechanical": 1,
+        "electrical": 2,
+        "instrument": 5,
+        "safety": 5,
+        "inspection": 4,
+        "analysis": 5,
+        "process": 3
+      },
+      "certifications": [
+        "气体分析工程师职称证（工程类）",
+        "可燃气体检测证（行业通行）",
+        "有毒气体检测证（行业通行）",
+        "注册安全工程师证"
+      ],
+      "fault_coverage": [
+        "FAULT_GSPT",
+        "FAULT_LEAK"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.4,
+        "FAULT_RUPTURE": 0.3,
+        "FAULT_HIT": 0.3,
+        "FAULT_GSPT": 0.95,
+        "FAULT_EQUIP": 0.3
+      },
+      "works_with": [
+        "OCC_031",
+        "OCC_030",
+        "OCC_033"
+      ],
+      "in_crew": null,
+      "typical_response_time_minutes": 20,
+      "data_note": "可燃/有毒气体检测证为行业通行认证；该岗位对应GB 32167-2015高后果区识别和应急监测要求"
+    },
+    {
+      "id": "OCC_049",
+      "seq": 49,
+      "domain": "通信与信息",
+      "title_cn": "通信工程师（光缆/SCADA通信）",
+      "title_en": "Communication Engineer",
+      "skill_matrix": {
+        "mechanical": 2,
+        "electrical": 4,
+        "instrument": 5,
+        "safety": 2,
+        "inspection": 2,
+        "analysis": 3,
+        "process": 2
+      },
+      "certifications": [
+        "通信工程师职称证（工程类）",
+        "光纤熔接操作证（行业通行）",
+        "SCADA通信系统维护证"
+      ],
+      "fault_coverage": [
+        "FAULT_EQUIP"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.2,
+        "FAULT_RUPTURE": 0.2,
+        "FAULT_HIT": 0.2,
+        "FAULT_GSPT": 0.3,
+        "FAULT_EQUIP": 0.8
+      },
+      "works_with": [
+        "OCC_022",
+        "OCC_021"
+      ],
+      "in_crew": null,
+      "typical_response_time_minutes": 60,
+      "data_note": "通信工程师职称为国家职称体系；光纤熔接为行业通行实操认证"
+    },
+    {
+      "id": "OCC_050",
+      "seq": 50,
+      "domain": "防腐施工",
+      "title_cn": "防腐施工工程师",
+      "title_en": "Coating Construction Engineer",
+      "skill_matrix": {
+        "mechanical": 4,
+        "electrical": 1,
+        "instrument": 2,
+        "safety": 4,
+        "inspection": 5,
+        "analysis": 3,
+        "process": 2
+      },
+      "certifications": [
+        "工程师职称证（工程类）",
+        "管道防腐施工资质证（行业通行）",
+        "NACE CP2阴极保护技术员资质"
+      ],
+      "fault_coverage": [
+        "FAULT_LEAK",
+        "FAULT_HIT"
+      ],
+      "decision_weight": {
+        "FAULT_LEAK": 0.7,
+        "FAULT_RUPTURE": 0.3,
+        "FAULT_HIT": 0.8,
+        "FAULT_GSPT": 0.3,
+        "FAULT_EQUIP": 0.3
+      },
+      "works_with": [
+        "OCC_003",
+        "OCC_001",
+        "OCC_036"
+      ],
+      "in_crew": "CREW_CONSTRUCTION",
+      "typical_response_time_minutes": 180,
+      "data_note": "NACE CP2为国际权威阴极保护资质；防腐施工资质为国内行业认证"
+    }
+  ],
+  "data_status": {
+    "overall": "已部分核实，待持续补充",
+    "authoritative_sources": [
+      "GB 32167-2015 油气输送管道完整性管理规范",
+      "职业分类大典 6-16-02 系列",
+      "API 1104/API 579/ISO 15156 等国际标准"
+    ],
+    "unverified_content": [
+      "skill_matrix 打分（仍为系统估算，待有实际人员能力数据后校准）",
+      "decision_weight 权重值（仍为系统估算，待有真实派工数据后统计）",
+      "typical_response_time_minutes（仍为估算，待实测数据）"
+    ],
+    "verified_content": [
+      "职业名称和编号（依据职业分类大典）",
+      "certifications 证书名称（依据国家职业资格证书体系和API/NACE等国际认证）",
+      "fault_coverage 故障类型覆盖（依据 fault_taxonomy.json）",
+      "domain 领域划分（依据职业分类大典 6-16-02）"
+    ],
+    "last_authoritative_review": "2026-08-28",
+    "authoritative_sources_updated": [
+      "人社部职业分类大典 6-16-02 系列",
+      "人社厅发〔2022〕26号 油气输送工/油气管道维护工 国家职业技能标准（2022年版）",
+      "国家特种作业目录（2017年版）",
+      "NACE/AMPP 国际认证体系（CP1-CP4）",
+      "API 1104/1169/579 国际标准",
+      "GB 32167-2015 油气输送管道完整性管理规范"
+    ],
+    "citation_audit": {
+      "date": "2026-10-24",
+      "audit_type": "external verification against published standard texts",
+      "audit_report": "KB标准核验报告_L1.md（作者工作区）",
+      "verified_true": [
+        "GB 32167-2015 §6/§8/§7+§9",
+        "人社厅发〔2022〕26号",
+        "安监总管三〔2017〕138号",
+        "GB 50251-2015",
+        "API 1104/1169/579/610/617/618",
+        "ISO 9712/15156",
+        "职业大典 6-16-02-11/12"
+      ],
+      "corrected": {
+        "E1": "附录A.X→正文§7/§9",
+        "E2": "5.1.1/5.1.2→6.1.1/6.1.2",
+        "E3": "GB/T 39217-2020→SY/T 6069-2020",
+        "E4": "SY/T 10045-2016→SY/T 7037-2016",
+        "E5": "Q/SY 1234-2009删除",
+        "E6": "API 612→API 610",
+        "E7": "GB/T 19624名称修正",
+        "E8": "6.3.4条→§9.3",
+        "W1": "MBA智库删除",
+        "W2": "泛泛应急管理部引用删除",
+        "W3": "公开报道降级"
+      }
+    }
+  },
+  "last_updated": "2026-08-28"
+}

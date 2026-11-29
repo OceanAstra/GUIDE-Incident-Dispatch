@@ -1,0 +1,25 @@
+{
+  "status": "RUN",
+  "patches": [
+    {
+      "source": "HSO",
+      "rule_id": "HSO.override.static",
+      "field": "support",
+      "old_value": [
+        "OCC_033",
+        "OCC_006",
+        "OCC_008",
+        "OCC_009"
+      ],
+      "new_value": [
+        "OCC_033",
+        "OCC_006",
+        "OCC_008",
+        "OCC_009",
+        "OCC_037"
+      ],
+      "reason": "HSO hard constraint applied"
+    }
+  ],
+  "errors": []
+}

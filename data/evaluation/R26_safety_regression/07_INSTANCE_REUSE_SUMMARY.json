@@ -1,0 +1,19 @@
+{
+  "by_set": {
+    "R25_locked": {
+      "n": 60,
+      "identical": 60
+    },
+    "R24_real": {
+      "n": 99,
+      "identical": 99
+    },
+    "RQ1_real": {
+      "n": 60,
+      "identical": 60
+    }
+  },
+  "n_total": 219,
+  "n_identical": 219,
+  "mismatches": []
+}

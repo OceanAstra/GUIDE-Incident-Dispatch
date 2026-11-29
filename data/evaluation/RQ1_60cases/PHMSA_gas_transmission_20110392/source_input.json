@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_030",
+  "phmsa_original": {
+    "dataset": "gas_transmission",
+    "report_number": "20110392",
+    "operator_name": "WILLIAMS GAS PIPELINE - TRANSCO",
+    "location_state": "",
+    "local_datetime": "12/3/2011 15:07",
+    "accident_cause": "CORROSION FAILURE",
+    "unintentional_release": "61700",
+    "fatalities": 0,
+    "hospitalized": 0
+  },
+  "type": "FAULT_LEAK",
+  "severity": 4,
+  "mechanism": "腐蚀穿孔",
+  "description": "'ON SATURDAY, DECEMBER 3, 2011, TRANSCO EXPERIENCED A RUPTURE ON ITS 36 INCH MAINLINE C APPROXIMATELY 7 MILES DOWNSTREAM OF STATION 90 NEAR LINDEN, AL. THE RUPTURE DID IGNITE, HOWEVER THERE WERE NO INJURIES.  THERE WAS APPROXIMATELY 8 ACRES OF FORESTED AREA BURNED. OPERATIONS PERSONNEL RESPONDED AND HAD THE SEGMENT ISOLATED WITHIN 45 MINUTES OF THE RUPTURE. MAINLINE B WAS PARTIALLY EXPOSED BY THE RUPTURE AND WAS TAKEN OUT OF SERVICE AND PHMSA ORDERED THAT THE ADJACENT MAINLINES (MAINLINES A, D, AND E) BE OP",
+  "commodity": "NATURAL GAS"
+}

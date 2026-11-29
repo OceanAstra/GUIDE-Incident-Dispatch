@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_032",
+  "phmsa_original": {
+    "dataset": "gas_transmission",
+    "report_number": "20220018",
+    "operator_name": "CONSUMERS ENERGY CO",
+    "location_state": "",
+    "local_datetime": "1/23/2022 22:41",
+    "accident_cause": "EQUIPMENT FAILURE",
+    "unintentional_release": "5617",
+    "fatalities": 0,
+    "hospitalized": 0
+  },
+  "type": "FAULT_EQUIP",
+  "severity": 3,
+  "mechanism": "设备故障",
+  "description": "'ON JANUARY 23, 2022 AT APPROXIMATELY 22:41 HOURS CONSUMERS ENERGY WAS NOTIFIED OF A POSSIBLE GAS RELEASE AT THE RAY COMPRESSOR STATION. RAY COMPRESSOR STATION IS LOCATED AT 69333 OMO ROAD, ARMADA, (MACOMB COUNTY) MICHIGAN.    A STATION MECHANIC WAS DISPATCHED AND ARRIVED AT THE SITE AT APPROXIMATELY 23:25 HOURS. UPON ARRIVAL THE MECHANIC COMMUNICATED WITH EMERGENCY RESPONDERS THAT WERE ALREADY AT THE SITE AND PROCEEDED INTO THE PLANT TO DETERMINE THE SOURCE OF THE RELEASE.  THE MECHANIC DISCOVERED GAS BLOW",
+  "commodity": "NATURAL GAS"
+}

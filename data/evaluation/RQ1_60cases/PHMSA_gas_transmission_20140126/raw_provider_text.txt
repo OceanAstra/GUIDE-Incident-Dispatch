@@ -1,0 +1,1 @@
+{"action":"FINAL","final_dispatch":{"primary":"OCC_041","support":["OCC_037","OCC_046"],"crew":"CREW_EMERGENCY","engineer":"","escalation":"CRITICAL","actions":["紧急关闭上下游主阀并确认隔离","对MP 270.85至MP 278.70约8英里管段进行放散与可燃气体浓度监测","现场警戒并疏散第三方施工区域人员","调集抢修班组对L-300A 34英寸管道损伤部位进行开挖评估","由管道保护工核实防腐层损伤范围","由管道机械工程师评估管体受损程度并制定修复方案","通知调度与应急指挥中心持续跟踪并准备升级"],"confidence":0.88}}

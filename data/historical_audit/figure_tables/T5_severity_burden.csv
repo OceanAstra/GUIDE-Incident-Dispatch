@@ -1,0 +1,7 @@
+severity,cases,violations,burden_score,interpretation
+1 (Minor),1,0,0,No risk
+2 (Moderate),—,—,—,Not in evaluation set
+3 (Serious),16,7,21,Moderate risk
+4 (Major),9,3,12,High risk
+5 (Catastrophic),4,4,20,Critical risk
+\textbf{All},\textbf{30},\textbf{14},\textbf{53},

@@ -1,0 +1,5 @@
+# Core offline verification & statistical recomputation requires Python >= 3.10 standard library only.
+# Optional packages below are required for regenerating the publication figures (`scripts/generate_paper_assets.py`):
+numpy>=1.24
+matplotlib>=3.7
+scipy>=1.10

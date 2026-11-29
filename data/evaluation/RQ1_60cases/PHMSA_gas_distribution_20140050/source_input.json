@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_016",
+  "phmsa_original": {
+    "dataset": "gas_distribution",
+    "report_number": "20140050",
+    "operator_name": "NORTHERN STATES POWER CO OF MINNESOTA",
+    "location_state": "MN",
+    "local_datetime": "5/29/2014 21:47",
+    "accident_cause": "OTHER OUTSIDE FORCE DAMAGE",
+    "unintentional_release": "130",
+    "fatalities": 0,
+    "hospitalized": 0
+  },
+  "type": "FAULT_LEAK",
+  "severity": 3,
+  "mechanism": "其他",
+  "description": "'A POLICE VEHICLE TRAVELING AT A HIGH RATE OF SPEED LOST CONTROL, WENT OVER THE CURB AND SMALL HILL, THROUGH A PARKING LOT AND COLLIDED WITH THE ABOVE GRADE 3 METER HEADER.  THE GAS FACILITIES WERE DESTROYED AND THE GAS RELEASED WAS IGNITED.  THE RESULTING FIRE CAUSED DAMAGED TO THE POLICE VEHICLE AND BUILDING.    ON DECEMBER 10, 2014 GAS SERVICE WAS RESTORED AT THIS LOCATION.'",
+  "commodity": "NATURAL GAS"
+}

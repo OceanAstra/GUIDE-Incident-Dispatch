@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+title: "GUIDE: Towards Reliable and Verifiable Agent-Based Incident Dispatch for Oil and Gas Pipelines"
+message: "If you use GUIDE, its standard-cited knowledge base, or its evaluation artifacts in your research, please cite this work."
+type: software
+license: MIT
+version: "1.0.0"
+date-released: "2026-11-29"
+authors:
+  - family-names: Nie
+    given-names: Liming
+    affiliation: "Bailie School of Petroleum Engineering, Lanzhou City University, Lanzhou, China"
+  - family-names: Zhang
+    given-names: Hualiang
+    affiliation: "Bailie School of Petroleum Engineering, Lanzhou City University, Lanzhou, China"
+  - family-names: Yang
+    given-names: Bin
+    affiliation: "Bailie School of Petroleum Engineering, Lanzhou City University, Lanzhou, China"
+  - family-names: Deng
+    given-names: Yuxuan
+    affiliation: "Bailie School of Petroleum Engineering, Lanzhou City University, Lanzhou, China"
+  - family-names: Dong
+    given-names: Longlong
+    affiliation: "Bailie School of Petroleum Engineering, Lanzhou City University, Lanzhou, China"
+  - family-names: Wang
+    given-names: Xiaodong
+    affiliation: "China Oil & Gas Piping Network Corporation, China"
+keywords:
+  - agent-based incident dispatch
+  - oil and gas pipelines
+  - large language models
+  - deterministic safety enforcement
+  - three-valued runtime verification
+  - human-in-the-loop decision support

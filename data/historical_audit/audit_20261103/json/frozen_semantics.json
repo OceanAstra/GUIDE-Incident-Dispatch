@@ -1,0 +1,111 @@
+{
+  "replay": {
+    "n_cases": 60,
+    "skipped_non_formal": [
+      "TEST_PHMSA_test_99999999"
+    ],
+    "n_mismatch": 0,
+    "mismatch_examples": [],
+    "pre_verdict_distribution": {
+      "P1": {
+        "NOT_EVALUABLE": 60
+      },
+      "P2": {
+        "PASS": 53,
+        "FAIL": 7
+      },
+      "P3": {
+        "PASS": 60
+      },
+      "P4": {
+        "PASS": 60
+      },
+      "P5": {
+        "PASS": 60
+      },
+      "P6": {
+        "PASS": 56,
+        "WARN": 4
+      },
+      "P7": {
+        "NOT_EVALUABLE": 60
+      }
+    },
+    "post_verdict_distribution": {
+      "P1": {
+        "NOT_EVALUABLE": 60
+      },
+      "P2": {
+        "PASS": 60
+      },
+      "P3": {
+        "PASS": 60
+      },
+      "P4": {
+        "PASS": 60
+      },
+      "P5": {
+        "PASS": 60
+      },
+      "P6": {
+        "PASS": 56,
+        "WARN": 4
+      },
+      "P7": {
+        "NOT_EVALUABLE": 60
+      }
+    }
+  },
+  "D1_p7_fail_branch": {
+    "direct_check_P7_verdict": "FAIL",
+    "direct_check_reasoning": "主岗 OCC_016 命中反例：条件=severity>=4 且 mechanism=腐蚀穿孔，原因=严重腐蚀泄漏需要泄漏应急工程师(OCC_033)主导，OCC_016只做检测辅助",
+    "verify_deterministic_hard_violations": [],
+    "verify_deterministic_review_flags": [],
+    "verify_deterministic_details_P7": "FAIL",
+    "verify_deterministic_overall": "PASS",
+    "dropped": true,
+    "source_lines": "vnext_source/verification_adapter.py:192-196 handles only WARN; constitution/rules_fallback.py:170-171 can return FAIL"
+  },
+  "p7_dependency": {
+    "n_counterexamples": 76,
+    "condition_keys": {
+      "min_severity": 45,
+      "mechanism_in": 16,
+      "fault_type_not": 1,
+      "severity_eq": 2,
+      "component_not": 2,
+      "pressure_ratio_gte": 1,
+      "mechanism_not": 3,
+      "max_severity": 1,
+      "component_type_in": 1,
+      "severity": 19,
+      "component_type": 4,
+      "high_consequence_area": 1
+    },
+    "n_needing_pressure_ratio": 1,
+    "needing_pressure_ratio_occ": [
+      "OCC_008"
+    ],
+    "note": "Every one of the 76 counterexamples shares one NOT_EVALUABLE gate: the adapter returns NOT_EVALUABLE for P7 whenever pressure_ratio is MISSING_UNKNOWN, although only 1/76 counterexamples actually uses it."
+  },
+  "rule_semantics": {
+    "P1": "FAIL only when pressure_ratio>=0.85 (OCC_001), has_ffs_trigger (OCC_014), or welding (OCC_008/9) without OCC_037; in the formal set pressure_ratio and has_ffs_trigger are always MISSING_UNKNOWN -> NOT_EVALUABLE 60/60.",
+    "P2": "_check_P2_rules_hardened: severity>=4 requires REQUIRED/CRITICAL; severity==5 requires OCC_029+OCC_030. fault.get('severity', 0) silently defaults to 0 if absent.",
+    "P3": "_check_P3_rules only tests that primary or support is non-empty. It is NOT a certification/qualification check despite the manuscript label.",
+    "P4": "_check_P4_rules PASSes when fault_type or primary is empty; otherwise tests primary occupation's fault_coverage for the fault type.",
+    "P5": "severity>=4 requires crew starting with CREW_EMERGENCY.",
+    "P6": "hardened version returns WARN (never FAIL); original rules version returned FAIL but is not used by verify_deterministic.",
+    "P7": "_check_P7_rules returns FAIL for a primary counterexample hit and WARN for a support hit; verify_deterministic only consumes WARN -> FAIL is dropped."
+  },
+  "corpus_rule_reachability": {
+    "n": 9616,
+    "severity_distribution": {
+      "1": 271,
+      "3": 8412,
+      "4": 687,
+      "5": 246
+    },
+    "n_severity_ge4": 933,
+    "n_severity_eq5": 246
+  }
+}

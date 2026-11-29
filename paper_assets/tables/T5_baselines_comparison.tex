@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Method and Baseline Comparison on the 30 Paired Incidents (Historical MiniMax-M3 Environment; LLM-Judge Uses Independent Haiku-4).}
+\label{tab:baselines}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Method} & \textbf{Calls} & \textbf{Hard} & \textbf{Per-Case} & \textbf{Patch} & \textbf{Key Limitation} \\
+ & \textbf{/case} & \textbf{/30} & \textbf{Proof} & \textbf{Audit} & \\
+\midrule
+A Direct & 1 & 14 & \xmark & \xmark & High P2 (4) \& P4 (11) \\
+A$'$ Instruction (E5a) & 1 & 0 & \xmark & \xmark & No per-case verification \\
+Self-Consistency (G6) & 3 & 4 & \xmark & \xmark & Retains 4/4 sev-5 P2 \\
+ReAct Loop (E5b) & 4.67 & 0 & \xmark & \xmark & 4.7$\times$ calls; unverified \\
+LLM-Judge Filter (G5) & 1+1 & 8 FA & Partial & \xmark & 73.3\% agr.; 50\% prec. \\
+\textbf{\textsc{Guide} (C Full)} & \textbf{1} & \textbf{0} & \cmark$^\dagger$ & \cmark & P4 lacks auto-repair \\
+\bottomrule
+\multicolumn{6}{@{}p{0.96\columnwidth}@{}}{\scriptsize $^\dagger$By-construction compliance applies strictly to rules with deterministic repair paths (P2, P5, conditional P1); P4 is detected exhaustively but not deterministically repaired. Full cross-model parity is not claimed (see Table~\ref{tab:cross_model}).}
+\end{tabular}
+\end{table}

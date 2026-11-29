@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{RQ1 Overall Effectiveness and Severity-Definition Sensitivity ($N=60$, \texttt{frozen vNext}).}
+\label{tab:rq1}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Metric / Protocol Variant} & \textbf{Count} & \textbf{Rate / Value} \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Frozen severity protocol (historical primary run)}} \\
+Schema-valid generation & 60/60 & 100.0\% \\
+Pre-guard hard violations (all P2) & 7/60 & 11.7\% [5.8\%, 22.2\%] \\
+Post-guard hard violations & 0/60 & 0.0\% [0.0\%, 6.0\%] \\
+Exact McNemar $p$ (raw / Holm $m{=}7$) & --- & 0.0156 / 0.0781 \\
+Cases patched / \textsc{GuardPatch} events & 20/60 & 29 (0 unattributed) \\
+P1 \& P7 \texttt{NOT\_EVALUABLE} / \texttt{REVIEW} route & 60/60 & 100.0\% \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Corrected-severity counterfactual replay (same 60 candidates)}} \\
+Synchronized Guard+Verifier (PRE $\to$ POST) & 25/60 $\to$ 0/60 & $p = 5.96\times 10^{-8}$ (35 patched) \\
+Desynchronized (old Guard, new Verifier) & 18/60 residual & 30.0\% (definition mismatch) \\
+\bottomrule
+\end{tabular}
+\end{table}

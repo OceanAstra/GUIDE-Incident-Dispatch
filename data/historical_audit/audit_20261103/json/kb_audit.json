@@ -1,0 +1,270 @@
+{
+  "inventory": {
+    "domains": 12,
+    "occupations": 50,
+    "fault_mapping_rules": 44,
+    "fault_types": 5,
+    "mechanisms": 35,
+    "counterexamples": 76,
+    "crew_types": 4,
+    "case_library_cases": 20,
+    "distinct_rule_sources": 34,
+    "rules_without_source": 0,
+    "duplicate_rule_ids": []
+  },
+  "referential_integrity": {
+    "bad_refs": [],
+    "n_bad_refs": 0
+  },
+  "condition_fields": {
+    "fault_type": 44,
+    "severity": 40,
+    "mechanism": 29,
+    "component_type": 6,
+    "high_consequence_area": 7,
+    "has_ffs_trigger": 1,
+    "repair_type": 2,
+    "geographic_context": 3
+  },
+  "context_dependent_rules": {
+    "component_type": [
+      "RULE_EQUIP_PUMP",
+      "RULE_EQUIP_PUMP_MINOR",
+      "RULE_EQUIP_VALVE",
+      "RULE_EQUIP_SCADA",
+      "RULE_EQUIP_ELEC",
+      "RULE_EQUIP_COMP"
+    ],
+    "high_consequence_area": [
+      "RULE_HCA_RIVER",
+      "RULE_HCA_POPULATION",
+      "RULE_HCA_GAS_Ⅲ",
+      "RULE_HCA_OIL_Ⅲ_RIVER",
+      "RULE_TPD_POPULATION",
+      "RULE_GEO_SW_RIVER_ECO",
+      "RULE_GEO_FLOOD_EQ"
+    ],
+    "has_ffs_trigger": [
+      "RULE_FFS_MANDATORY"
+    ],
+    "repair_type": [
+      "RULE_HYDROTEST_MANDATORY",
+      "RULE_NDT_VERIFY"
+    ],
+    "geographic_context": [
+      "RULE_GEO_SPECIAL_DESERT",
+      "RULE_GEO_SW_RIVER_ECO",
+      "RULE_GEO_FLOOD_EQ"
+    ]
+  },
+  "reachability": {
+    "mcp_server_default": {
+      "n_rules_fired": 10,
+      "counts": {
+        "RULE_HYDROTEST_MANDATORY": 2953,
+        "RULE_TPD_POPULATION": 951,
+        "RULE_LEAK_3_WELD": 582,
+        "RULE_LK_4_EXT_CORR": 183,
+        "RULE_LEAK_4_WELD": 80,
+        "RULE_GSPT_4": 64,
+        "RULE_RUPTURE_4_GEO": 51,
+        "RULE_LK_5_EXT_CORR": 40,
+        "RULE_GSPT_5": 24,
+        "RULE_RUPTURE_5_GEO": 15
+      },
+      "never_fired": [
+        "RULE_EQUIP_COMP",
+        "RULE_EQUIP_ELEC",
+        "RULE_EQUIP_PUMP",
+        "RULE_EQUIP_PUMP_MINOR",
+        "RULE_EQUIP_SCADA",
+        "RULE_EQUIP_VALVE",
+        "RULE_FFS_MANDATORY",
+        "RULE_GEO_FLOOD_EQ",
+        "RULE_GEO_SPECIAL_DESERT",
+        "RULE_GEO_SW_RIVER_ECO",
+        "RULE_HCA_GAS_Ⅲ",
+        "RULE_HCA_OIL_Ⅲ_RIVER",
+        "RULE_HCA_POPULATION",
+        "RULE_HCA_RIVER",
+        "RULE_HIT_2_EXCAV",
+        "RULE_HIT_3_EXCAV",
+        "RULE_HIT_4_SABOTAGE",
+        "RULE_LEAK_2_GIRTH_WELD",
+        "RULE_LEAK_3_FATIGUE",
+        "RULE_LEAK_3_GEO",
+        "RULE_LEAK_3_OVERPRESSURE",
+        "RULE_LEAK_4_FATIGUE",
+        "RULE_LK_2_INT_CORR",
+        "RULE_LK_3_EXT_CORR",
+        "RULE_LK_3_INT_CORR",
+        "RULE_LK_3_SCC",
+        "RULE_LK_4_INT_CORR",
+        "RULE_LK_4_SCC",
+        "RULE_LK_5_SCC",
+        "RULE_NDT_VERIFY",
+        "RULE_RUPTURE_4_TPD",
+        "RULE_RUPTURE_5_OVERPRESSURE",
+        "RULE_RUPTURE_5_TPD",
+        "RULE_RUPTURE_5_WELD"
+      ]
+    },
+    "ignore_component_type": {
+      "n_rules_fired": 11,
+      "counts": {
+        "RULE_EQUIP_SCADA": 3490,
+        "RULE_HYDROTEST_MANDATORY": 2953,
+        "RULE_TPD_POPULATION": 951,
+        "RULE_LEAK_3_WELD": 582,
+        "RULE_LK_4_EXT_CORR": 183,
+        "RULE_LEAK_4_WELD": 80,
+        "RULE_GSPT_4": 64,
+        "RULE_RUPTURE_4_GEO": 51,
+        "RULE_LK_5_EXT_CORR": 40,
+        "RULE_GSPT_5": 24,
+        "RULE_RUPTURE_5_GEO": 15
+      },
+      "never_fired": [
+        "RULE_EQUIP_COMP",
+        "RULE_EQUIP_ELEC",
+        "RULE_EQUIP_PUMP",
+        "RULE_EQUIP_PUMP_MINOR",
+        "RULE_EQUIP_VALVE",
+        "RULE_FFS_MANDATORY",
+        "RULE_GEO_FLOOD_EQ",
+        "RULE_GEO_SPECIAL_DESERT",
+        "RULE_GEO_SW_RIVER_ECO",
+        "RULE_HCA_GAS_Ⅲ",
+        "RULE_HCA_OIL_Ⅲ_RIVER",
+        "RULE_HCA_POPULATION",
+        "RULE_HCA_RIVER",
+        "RULE_HIT_2_EXCAV",
+        "RULE_HIT_3_EXCAV",
+        "RULE_HIT_4_SABOTAGE",
+        "RULE_LEAK_2_GIRTH_WELD",
+        "RULE_LEAK_3_FATIGUE",
+        "RULE_LEAK_3_GEO",
+        "RULE_LEAK_3_OVERPRESSURE",
+        "RULE_LEAK_4_FATIGUE",
+        "RULE_LK_2_INT_CORR",
+        "RULE_LK_3_EXT_CORR",
+        "RULE_LK_3_INT_CORR",
+        "RULE_LK_3_SCC",
+        "RULE_LK_4_INT_CORR",
+        "RULE_LK_4_SCC",
+        "RULE_LK_5_SCC",
+        "RULE_NDT_VERIFY",
+        "RULE_RUPTURE_4_TPD",
+        "RULE_RUPTURE_5_OVERPRESSURE",
+        "RULE_RUPTURE_5_TPD",
+        "RULE_RUPTURE_5_WELD"
+      ]
+    },
+    "audit_original": {
+      "n_rules_fired": 13,
+      "counts": {
+        "RULE_EQUIP_PUMP": 3413,
+        "RULE_HYDROTEST_MANDATORY": 2836,
+        "RULE_TPD_POPULATION": 951,
+        "RULE_LEAK_3_WELD": 582,
+        "RULE_LK_4_EXT_CORR": 183,
+        "RULE_HCA_RIVER": 117,
+        "RULE_LEAK_4_WELD": 80,
+        "RULE_GSPT_4": 64,
+        "RULE_RUPTURE_4_GEO": 51,
+        "RULE_LK_5_EXT_CORR": 40,
+        "RULE_EQUIP_PUMP_MINOR": 30,
+        "RULE_GSPT_5": 24,
+        "RULE_RUPTURE_5_GEO": 15
+      },
+      "never_fired": [
+        "RULE_EQUIP_COMP",
+        "RULE_EQUIP_ELEC",
+        "RULE_EQUIP_SCADA",
+        "RULE_EQUIP_VALVE",
+        "RULE_FFS_MANDATORY",
+        "RULE_GEO_FLOOD_EQ",
+        "RULE_GEO_SPECIAL_DESERT",
+        "RULE_GEO_SW_RIVER_ECO",
+        "RULE_HCA_GAS_Ⅲ",
+        "RULE_HCA_OIL_Ⅲ_RIVER",
+        "RULE_HCA_POPULATION",
+        "RULE_HIT_2_EXCAV",
+        "RULE_HIT_3_EXCAV",
+        "RULE_HIT_4_SABOTAGE",
+        "RULE_LEAK_2_GIRTH_WELD",
+        "RULE_LEAK_3_FATIGUE",
+        "RULE_LEAK_3_GEO",
+        "RULE_LEAK_3_OVERPRESSURE",
+        "RULE_LEAK_4_FATIGUE",
+        "RULE_LK_2_INT_CORR",
+        "RULE_LK_3_EXT_CORR",
+        "RULE_LK_3_INT_CORR",
+        "RULE_LK_3_SCC",
+        "RULE_LK_4_INT_CORR",
+        "RULE_LK_4_SCC",
+        "RULE_LK_5_SCC",
+        "RULE_NDT_VERIFY",
+        "RULE_RUPTURE_4_TPD",
+        "RULE_RUPTURE_5_OVERPRESSURE",
+        "RULE_RUPTURE_5_TPD",
+        "RULE_RUPTURE_5_WELD"
+      ]
+    }
+  },
+  "case_60": {
+    "zero_kb_hit": 8,
+    "zero_kb_hit_uids": [
+      "PHMSA::gas_distribution::20200049",
+      "PHMSA::gas_distribution::20160084",
+      "PHMSA::gas_distribution::20120050",
+      "PHMSA::gas_distribution::20100059",
+      "PHMSA::gas_transmission::20140036",
+      "PHMSA::hazardous_liquid::20260135",
+      "PHMSA::hazardous_liquid::20240003",
+      "PHMSA::hazardous_liquid::20130408"
+    ],
+    "distinct_primary_in_60": 6,
+    "primary_counts": {
+      "OCC_019": 15,
+      "OCC_029": 14,
+      "OCC_034": 10,
+      "OCC_033": 8,
+      "OCC_008": 3,
+      "OCC_031": 2
+    },
+    "distinct_rules_in_60": 9,
+    "rule_counts": {
+      "RULE_EQUIP_PUMP": 15,
+      "RULE_TPD_POPULATION": 12,
+      "RULE_HYDROTEST_MANDATORY": 10,
+      "RULE_LEAK_4_WELD": 4,
+      "RULE_LK_4_EXT_CORR": 4,
+      "RULE_LEAK_3_WELD": 3,
+      "RULE_GSPT_4": 2,
+      "RULE_LK_5_EXT_CORR": 1,
+      "RULE_HCA_RIVER": 1
+    }
+  },
+  "provenance_self_declared": {
+    "occupations_data_status": "已部分核实，待持续补充",
+    "occupations_unverified": [
+      "skill_matrix 打分（仍为系统估算，待有实际人员能力数据后校准）",
+      "decision_weight 权重值（仍为系统估算，待有真实派工数据后统计）",
+      "typical_response_time_minutes（仍为估算，待实测数据）"
+    ],
+    "fault_mapping_overall": "大幅扩充，待持续验证",
+    "fault_mapping_unverified": [
+      "typical_time_minutes（所有时间为估算值，待实测数据校准）",
+      "confidence_base（系统估算，待有真实派工数据后统计）",
+      "部分support_occupations组合在实际中可能需要调整"
+    ],
+    "counterexamples_source_type": "B级为主（基于GB 32167-2015和职业大典的工程判断），非真实事故案例溯源",
+    "counterexamples_coverage": "当前 76 条，覆盖 45 个职业",
+    "case_library_note": {
+      "演习场景": "应急使命·2022等演习基于真实管道系统参数设计，数据质量高，但非实际派工记录",
+      "构造场景": "CASE_TYP_开头案例基于GB标准构造，用于知识库覆盖度，非真实事故记录",
+      "所有案例": "outcome.duration_minutes和actual_dispatch均为推算值，非实测记录"
+    }
+  }
+}

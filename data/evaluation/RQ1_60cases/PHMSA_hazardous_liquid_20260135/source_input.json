@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_041",
+  "phmsa_original": {
+    "dataset": "hazardous_liquid",
+    "report_number": "20260135",
+    "operator_name": "'MAGELLAN PIPELINE COMPANY, LP'",
+    "location_state": "",
+    "local_datetime": "5/5/2026 18:15",
+    "accident_cause": "EQUIPMENT FAILURE",
+    "unintentional_release": "",
+    "fatalities": 0,
+    "hospitalized": 0
+  },
+  "type": "FAULT_EQUIP",
+  "severity": 5,
+  "mechanism": "设备故障",
+  "description": "'5/5/2026 DURING NORMAL STARTUP OF UNIT 2E AT FALLS STATION (18:05) THE CONTROLLER OBSERVED THE CONTROL VALVE PARTIALLY OPEN AND UNRESPONSIVE TO ADJUSTMENT ATTEMPTS.� SHUT DOWN OF ALL UNITS ON THE BRIDGETEX PIPELINE WAS INITIATED AND (18:10) CALL OUT TO A TECHNICIAN TO INSPECT THE CONTROL VALVE WAS MADE.� AFTER SHUTDOWN, (18:15) CPM ALARMS WERE RECEIVED AND CLEARED.�UPON ARRIVAL OF THE TECHNICIAN AT 20:20, PRODUCT WAS SEEN AND THE TECHNICIAN NOTIFIED THE CONTROL CENTER.  FALLS STATION WAS ISOLATED (20:21). ",
+  "commodity": "CRUDE OIL"
+}

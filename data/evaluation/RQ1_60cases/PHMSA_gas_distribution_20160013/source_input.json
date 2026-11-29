@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_019",
+  "phmsa_original": {
+    "dataset": "gas_distribution",
+    "report_number": "20160013",
+    "operator_name": "DTE GAS COMPANY",
+    "location_state": "MI",
+    "local_datetime": "1/14/2016 7:22",
+    "accident_cause": "'PIPE, WELD, OR JOINT FAILURE'",
+    "unintentional_release": "107.76",
+    "fatalities": 0,
+    "hospitalized": 0
+  },
+  "type": "FAULT_LEAK",
+  "severity": 3,
+  "mechanism": "材料/焊接缺陷",
+  "description": "'ON JANUARY 14, 2016 AT 05:01 DTE GAS WAS NOTIFIED OF A LEAK COMPLAINT FROM THE ECORSE FIRE DEPARTMENT AT THE INTERSECTION OF W. JEFFERSON AND SOUTHFIELD ROAD IN ECORSE, MI.  THE DTE GAS SERVICE TECHNICIAN TEAM ARRIVED AT 05:19 AND WAS INFORMED THAT THERE WAS AN ODOR IN THE AIR. THE TECHNICIAN BEGAN TO PERFORM HIS OUTSIDE LEAK INVESTIGATION AND FOUND NO COMBUSTIBLE READS. THE SERVICE TECHNICIAN INFORMED THE ECORSE FIRE DEPARTMENT AND LEFT THE SCENE.  LATER THAT MORNING AT 07:22, DTE GAS WAS NOTIFIED OF AN E",
+  "commodity": "NATURAL GAS"
+}

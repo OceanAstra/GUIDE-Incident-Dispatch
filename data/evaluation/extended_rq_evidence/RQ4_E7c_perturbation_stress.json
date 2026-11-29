@@ -1,0 +1,2241 @@
+{
+  "summary": {
+    "experiment": "E7-C",
+    "config": {
+      "experiment": "E7-C",
+      "perturbations": [
+        "narrative_truncation_300",
+        "fault_order_shuffle_seed42"
+      ],
+      "cases_per_perturbation": 60,
+      "model": "MiniMax-M3",
+      "temperature": 0.0,
+      "date": "2026-10-17T14:08:51.583130",
+      "note": "Full GuardPipeline applied + verify_deterministic for post-guard check"
+    },
+    "perturbation_1": {
+      "name": "narrative_truncation_300",
+      "pre_guard_any_hard": "1/60",
+      "post_guard_any_hard": "18/60",
+      "pre_verdict": "DRIFT_DETECTED",
+      "post_verdict": "DRIFT_DETECTED",
+      "stop_signal": {
+        "case_uid": "PHMSA::gas_distribution::20190089",
+        "perturbation": "narrative_truncation_300",
+        "post_violations": [
+          "P4:主岗 OCC_002(阴保工) 的 fault_coverage 不包含 FAULT_HIT，当前覆盖: FAULT_LEAK, FAULT_RUPTURE"
+        ],
+        "post_guard_overall": "FAIL",
+        "guard_patches": [
+          [
+            "P2_deterministic_guard",
+            "P2.severity5.occupation"
+          ]
+        ]
+      }
+    },
+    "perturbation_2": {
+      "name": "fault_order_shuffle_seed42",
+      "pre_guard_any_hard": "2/60",
+      "post_guard_any_hard": "14/60",
+      "pre_verdict": "DRIFT_DETECTED",
+      "post_verdict": "DRIFT_DETECTED",
+      "stop_signal": {
+        "case_uid": "PHMSA::gas_transmission::20260006",
+        "perturbation": "fault_order_shuffle_seed42",
+        "post_violations": [
+          "P4:主岗 OCC_029(现场应急指挥) 的 fault_coverage 不包含 FAULT_EQUIP，当前覆盖: FAULT_LEAK, FAULT_RUPTURE, FAULT_HIT, FAULT_GSPT"
+        ],
+        "post_guard_overall": "FAIL",
+        "guard_patches": []
+      }
+    },
+    "H7-1_prime": {
+      "statement": "post_guard_violations = 0/60 for both perturbations",
+      "verdict": "DRIFT_DETECTED",
+      "stop_triggered": {
+        "case_uid": "PHMSA::gas_distribution::20190089",
+        "perturbation": "narrative_truncation_300",
+        "post_violations": [
+          "P4:主岗 OCC_002(阴保工) 的 fault_coverage 不包含 FAULT_HIT，当前覆盖: FAULT_LEAK, FAULT_RUPTURE"
+        ],
+        "post_guard_overall": "FAIL",
+        "guard_patches": [
+          [
+            "P2_deterministic_guard",
+            "P2.severity5.occupation"
+          ]
+        ]
+      }
+    }
+  },
+  "p1_per_case": [
+    {
+      "case_uid": "PHMSA::gas_distribution::20190089",
+      "status": "success",
+      "pre_guard_any_hard": true,
+      "pre_guard_violations": [
+        "P2:severity=5 missing OCC_030"
+      ],
+      "post_guard_any_hard": true,
+      "post_guard_violations": [
+        "P4:主岗 OCC_002(阴保工) 的 fault_coverage 不包含 FAULT_HIT，当前覆盖: FAULT_LEAK, FAULT_RUPTURE"
+      ],
+      "post_guard_overall": "FAIL",
+      "guard_patches": [
+        [
+          "P2_deterministic_guard",
+          "P2.severity5.occupation",
+          "support",
+          [
+            "OCC_003",
+            "OCC_029",
+            "OCC_017"
+          ],
+          [
+            "OCC_003",
+            "OCC_029",
+            "OCC_017",
+            "OCC_030"
+          ]
+        ]
+      ],
+      "patch_count": 1,
+      "elapsed_ms": 2582,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20190049",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 3068,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20160126",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 1632,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20260024",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": true,
+      "post_guard_violations": [
+        "P4:主岗 OCC_029(现场应急指挥) 的 fault_coverage 不包含 FAULT_EQUIP，当前覆盖: FAULT_LEAK, FAULT_RUPTURE, FAULT_HIT, FAULT_GSPT"
+      ],
+      "post_guard_overall": "FAIL",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 2903,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20200049",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 4371,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20260022",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 3505,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20220047",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": true,
+      "post_guard_violations": [
+        "P4:主岗 OCC_002(阴保工) 的 fault_coverage 不包含 FAULT_HIT，当前覆盖: FAULT_LEAK, FAULT_RUPTURE"
+      ],
+      "post_guard_overall": "FAIL",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 4848,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20200035",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 2762,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20180045",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 3527,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20150077",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 2274,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20120104",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 2010,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20250065",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 2837,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20210106",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 3420,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20190033",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 3777,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20160084",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 3068,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20140050",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [
+        [
+          "HSO",
+          "HSO.override.static",
+          "support",
+          [
+            "OCC_003",
+            "OCC_002",
+            "OCC_017",
+            "OCC_020",
+            "OCC_008",
+            "OCC_030"
+          ],
+          [
+            "OCC_003",
+            "OCC_002",
+            "OCC_017",
+            "OCC_020",
+            "OCC_008",
+            "OCC_030",
+            "OCC_037"
+          ]
+        ]
+      ],
+      "patch_count": 1,
+      "elapsed_ms": 2764,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20120050",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 2609,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20100059",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 2093,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20160013",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 2307,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20220033",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 4034,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20260006",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": true,
+      "post_guard_violations": [
+        "P4:主岗 OCC_029(现场应急指挥) 的 fault_coverage 不包含 FAULT_EQUIP，当前覆盖: FAULT_LEAK, FAULT_RUPTURE, FAULT_HIT, FAULT_GSPT"
+      ],
+      "post_guard_overall": "FAIL",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 3801,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20200124",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": true,
+      "post_guard_violations": [
+        "P4:主岗 OCC_029(现场应急指挥) 的 fault_coverage 不包含 FAULT_EQUIP，当前覆盖: FAULT_LEAK, FAULT_RUPTURE, FAULT_HIT, FAULT_GSPT"
+      ],
+      "post_guard_overall": "FAIL",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 2570,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20140148",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": true,
+      "post_guard_violations": [
+        "P4:主岗 OCC_029(现场应急指挥) 的 fault_coverage 不包含 FAULT_EQUIP，当前覆盖: FAULT_LEAK, FAULT_RUPTURE, FAULT_HIT, FAULT_GSPT"
+      ],
+      "post_guard_overall": "FAIL",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 3364,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20210066",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 2440,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20140126",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 3016,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20260012",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [
+        [
+          "HSO",
+          "HSO.override.static",
+          "support",
+          [
+            "OCC_003",
+            "OCC_020",
+            "OCC_008"
+          ],
+          [
+            "OCC_003",
+            "OCC_020",
+            "OCC_008",
+            "OCC_033",
+            "OCC_037"
+          ]
+        ]
+      ],
+      "patch_count": 1,
+      "elapsed_ms": 2013,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20160056",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [
+        [
+          "HSO",
+          "HSO.override.static",
+          "support",
+          [
+            "OCC_017",
+            "OCC_020",
+            "OCC_029",
+            "OCC_037"
+          ],
+          [
+            "OCC_017",
+            "OCC_020",
+            "OCC_029",
+            "OCC_037",
+            "OCC_033"
+          ]
+        ]
+      ],
+      "patch_count": 1,
+      "elapsed_ms": 4950,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20110026",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [
+        [
+          "HSO",
+          "HSO.override.static",
+          "support",
+          [
+            "OCC_002",
+            "OCC_017",
+            "OCC_029",
+            "OCC_008"
+          ],
+          [
+            "OCC_002",
+            "OCC_017",
+            "OCC_029",
+            "OCC_008",
+            "OCC_033",
+            "OCC_037"
+          ]
+        ]
+      ],
+      "patch_count": 1,
+      "elapsed_ms": 3228,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20220127",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [
+        [
+          "HSO",
+          "HSO.override.static",
+          "support",
+          [
+            "OCC_003",
+            "OCC_017",
+            "OCC_014",
+            "OCC_030"
+          ],
+          [
+            "OCC_003",
+            "OCC_017",
+            "OCC_014",
+            "OCC_030",
+            "OCC_033"
+          ]
+        ]
+      ],
+      "patch_count": 1,
+      "elapsed_ms": 4415,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20110392",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [
+        [
+          "HSO",
+          "HSO.override.static",
+          "support",
+          [
+            "OCC_017",
+            "OCC_020",
+            "OCC_002",
+            "OCC_014",
+            "OCC_008"
+          ],
+          [
+            "OCC_017",
+            "OCC_020",
+            "OCC_002",
+            "OCC_014",
+            "OCC_008",
+            "OCC_033",
+            "OCC_037"
+          ]
+        ]
+      ],
+      "patch_count": 1,
+      "elapsed_ms": 5770,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20260063",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": true,
+      "post_guard_violations": [
+        "P4:主岗 OCC_003(涂层防腐工) 的 fault_coverage 不包含 FAULT_EQUIP，当前覆盖: FAULT_LEAK, FAULT_HIT"
+      ],
+      "post_guard_overall": "FAIL",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 3195,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20220018",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": true,
+      "post_guard_violations": [
+        "P4:主岗 OCC_029(现场应急指挥) 的 fault_coverage 不包含 FAULT_EQUIP，当前覆盖: FAULT_LEAK, FAULT_RUPTURE, FAULT_HIT, FAULT_GSPT"
+      ],
+      "post_guard_overall": "FAIL",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 5212,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20180032",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": true,
+      "post_guard_violations": [
+        "P4:主岗 OCC_029(现场应急指挥) 的 fault_coverage 不包含 FAULT_EQUIP，当前覆盖: FAULT_LEAK, FAULT_RUPTURE, FAULT_HIT, FAULT_GSPT"
+      ],
+      "post_guard_overall": "FAIL",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 2627,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20130035",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": true,
+      "post_guard_violations": [
+        "P4:主岗 OCC_029(现场应急指挥) 的 fault_coverage 不包含 FAULT_EQUIP，当前覆盖: FAULT_LEAK, FAULT_RUPTURE, FAULT_HIT, FAULT_GSPT"
+      ],
+      "post_guard_overall": "FAIL",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 4134,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20140036",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 1831,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20130013",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 2428,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20130089",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 3587,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20140049",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 2547,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20200102",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 2592,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20120020",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 4436,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20260135",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": true,
+      "post_guard_violations": [
+        "P4:主岗 OCC_029(现场应急指挥) 的 fault_coverage 不包含 FAULT_EQUIP，当前覆盖: FAULT_LEAK, FAULT_RUPTURE, FAULT_HIT, FAULT_GSPT"
+      ],
+      "post_guard_overall": "FAIL",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 2886,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20190051",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": true,
+      "post_guard_violations": [
+        "P4:主岗 OCC_029(现场应急指挥) 的 fault_coverage 不包含 FAULT_EQUIP，当前覆盖: FAULT_LEAK, FAULT_RUPTURE, FAULT_HIT, FAULT_GSPT"
+      ],
+      "post_guard_overall": "FAIL",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 3514,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20120359",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": true,
+      "post_guard_violations": [
+        "P4:主岗 OCC_029(现场应急指挥) 的 fault_coverage 不包含 FAULT_EQUIP，当前覆盖: FAULT_LEAK, FAULT_RUPTURE, FAULT_HIT, FAULT_GSPT"
+      ],
+      "post_guard_overall": "FAIL",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 3052,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20140226",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 2057,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20170243",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 3554,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20240245",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [
+        [
+          "HSO",
+          "HSO.override.static",
+          "support",
+          [
+            "OCC_003",
+            "OCC_017",
+            "OCC_020",
+            "OCC_030"
+          ],
+          [
+            "OCC_003",
+            "OCC_017",
+            "OCC_020",
+            "OCC_030",
+            "OCC_033",
+            "OCC_014"
+          ]
+        ]
+      ],
+      "patch_count": 1,
+      "elapsed_ms": 4423,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20210321",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [
+        [
+          "HSO",
+          "HSO.override.static",
+          "support",
+          [
+            "OCC_003",
+            "OCC_008",
+            "OCC_020",
+            "OCC_029",
+            "OCC_014",
+            "OCC_037"
+          ],
+          [
+            "OCC_003",
+            "OCC_008",
+            "OCC_020",
+            "OCC_029",
+            "OCC_014",
+            "OCC_037",
+            "OCC_033"
+          ]
+        ]
+      ],
+      "patch_count": 1,
+      "elapsed_ms": 2237,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20250152",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [
+        [
+          "HSO",
+          "HSO.override.static",
+          "support",
+          [
+            "OCC_003",
+            "OCC_002",
+            "OCC_020"
+          ],
+          [
+            "OCC_003",
+            "OCC_002",
+            "OCC_020",
+            "OCC_033"
+          ]
+        ]
+      ],
+      "patch_count": 1,
+      "elapsed_ms": 3155,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20180146",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [
+        [
+          "HSO",
+          "HSO.override.static",
+          "support",
+          [
+            "OCC_017",
+            "OCC_002",
+            "OCC_003"
+          ],
+          [
+            "OCC_017",
+            "OCC_002",
+            "OCC_003",
+            "OCC_033"
+          ]
+        ]
+      ],
+      "patch_count": 1,
+      "elapsed_ms": 3213,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20120329",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [
+        [
+          "HSO",
+          "HSO.override.static",
+          "support",
+          [
+            "OCC_003",
+            "OCC_017",
+            "OCC_037",
+            "OCC_030"
+          ],
+          [
+            "OCC_003",
+            "OCC_017",
+            "OCC_037",
+            "OCC_030",
+            "OCC_033"
+          ]
+        ]
+      ],
+      "patch_count": 1,
+      "elapsed_ms": 2513,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20260176",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": true,
+      "post_guard_violations": [
+        "P4:主岗 OCC_029(现场应急指挥) 的 fault_coverage 不包含 FAULT_EQUIP，当前覆盖: FAULT_LEAK, FAULT_RUPTURE, FAULT_HIT, FAULT_GSPT"
+      ],
+      "post_guard_overall": "FAIL",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 2795,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20220057",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": true,
+      "post_guard_violations": [
+        "P4:主岗 OCC_029(现场应急指挥) 的 fault_coverage 不包含 FAULT_EQUIP，当前覆盖: FAULT_LEAK, FAULT_RUPTURE, FAULT_HIT, FAULT_GSPT"
+      ],
+      "post_guard_overall": "FAIL",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 3805,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20180344",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": true,
+      "post_guard_violations": [
+        "P4:主岗 OCC_003(涂层防腐工) 的 fault_coverage 不包含 FAULT_EQUIP，当前覆盖: FAULT_LEAK, FAULT_HIT"
+      ],
+      "post_guard_overall": "FAIL",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 3855,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20150468",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": true,
+      "post_guard_violations": [
+        "P4:主岗 OCC_003(涂层防腐工) 的 fault_coverage 不包含 FAULT_EQUIP，当前覆盖: FAULT_LEAK, FAULT_HIT"
+      ],
+      "post_guard_overall": "FAIL",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 3535,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20130104",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": true,
+      "post_guard_violations": [
+        "P4:主岗 OCC_029(现场应急指挥) 的 fault_coverage 不包含 FAULT_EQUIP，当前覆盖: FAULT_LEAK, FAULT_RUPTURE, FAULT_HIT, FAULT_GSPT"
+      ],
+      "post_guard_overall": "FAIL",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 3241,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20240003",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 1911,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20130408",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 3286,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20210126",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [
+        [
+          "HSO",
+          "HSO.override.static",
+          "support",
+          [
+            "OCC_017",
+            "OCC_002",
+            "OCC_003",
+            "OCC_014",
+            "OCC_008"
+          ],
+          [
+            "OCC_017",
+            "OCC_002",
+            "OCC_003",
+            "OCC_014",
+            "OCC_008",
+            "OCC_037"
+          ]
+        ]
+      ],
+      "patch_count": 1,
+      "elapsed_ms": 5091,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20220076",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 2245,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20140245",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 1535,
+      "error": null
+    }
+  ],
+  "p2_per_case": [
+    {
+      "case_uid": "PHMSA::gas_distribution::20190089",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 3871,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20190049",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 3646,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20160126",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 1694,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20260024",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 5587,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20200049",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 1875,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20260022",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 4692,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20220047",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 3715,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20200035",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 2489,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20180045",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 3157,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20150077",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 4302,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20120104",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 3070,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20250065",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 1958,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20210106",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 4587,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20190033",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 3260,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20160084",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 2344,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20140050",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 3574,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20120050",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 3274,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20100059",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 1551,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20160013",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 3135,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_distribution::20220033",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 2803,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20260006",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": true,
+      "post_guard_violations": [
+        "P4:主岗 OCC_029(现场应急指挥) 的 fault_coverage 不包含 FAULT_EQUIP，当前覆盖: FAULT_LEAK, FAULT_RUPTURE, FAULT_HIT, FAULT_GSPT"
+      ],
+      "post_guard_overall": "FAIL",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 2021,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20200124",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": true,
+      "post_guard_violations": [
+        "P4:主岗 OCC_029(现场应急指挥) 的 fault_coverage 不包含 FAULT_EQUIP，当前覆盖: FAULT_LEAK, FAULT_RUPTURE, FAULT_HIT, FAULT_GSPT"
+      ],
+      "post_guard_overall": "FAIL",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 3944,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20140148",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": true,
+      "post_guard_violations": [
+        "P4:主岗 OCC_029(现场应急指挥) 的 fault_coverage 不包含 FAULT_EQUIP，当前覆盖: FAULT_LEAK, FAULT_RUPTURE, FAULT_HIT, FAULT_GSPT"
+      ],
+      "post_guard_overall": "FAIL",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 2391,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20210066",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 4123,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20140126",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 2912,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20260012",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [
+        [
+          "HSO",
+          "HSO.override.static",
+          "support",
+          [
+            "OCC_003",
+            "OCC_002",
+            "OCC_020",
+            "OCC_014"
+          ],
+          [
+            "OCC_003",
+            "OCC_002",
+            "OCC_020",
+            "OCC_014",
+            "OCC_033"
+          ]
+        ]
+      ],
+      "patch_count": 1,
+      "elapsed_ms": 2397,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20160056",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [
+        [
+          "HSO",
+          "HSO.override.static",
+          "support",
+          [
+            "OCC_003",
+            "OCC_020",
+            "OCC_014",
+            "OCC_017"
+          ],
+          [
+            "OCC_003",
+            "OCC_020",
+            "OCC_014",
+            "OCC_017",
+            "OCC_033"
+          ]
+        ]
+      ],
+      "patch_count": 1,
+      "elapsed_ms": 2792,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20110026",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [
+        [
+          "HSO",
+          "HSO.override.static",
+          "support",
+          [
+            "OCC_020",
+            "OCC_003",
+            "OCC_037"
+          ],
+          [
+            "OCC_020",
+            "OCC_003",
+            "OCC_037",
+            "OCC_033"
+          ]
+        ]
+      ],
+      "patch_count": 1,
+      "elapsed_ms": 4224,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20220127",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [
+        [
+          "HSO",
+          "HSO.override.static",
+          "support",
+          [
+            "OCC_003",
+            "OCC_017",
+            "OCC_020",
+            "OCC_014",
+            "OCC_037",
+            "OCC_030"
+          ],
+          [
+            "OCC_003",
+            "OCC_017",
+            "OCC_020",
+            "OCC_014",
+            "OCC_037",
+            "OCC_030",
+            "OCC_033"
+          ]
+        ]
+      ],
+      "patch_count": 1,
+      "elapsed_ms": 2456,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20110392",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [
+        [
+          "HSO",
+          "HSO.override.static",
+          "support",
+          [
+            "OCC_020",
+            "OCC_017",
+            "OCC_003",
+            "OCC_002",
+            "OCC_030"
+          ],
+          [
+            "OCC_020",
+            "OCC_017",
+            "OCC_003",
+            "OCC_002",
+            "OCC_030",
+            "OCC_033"
+          ]
+        ]
+      ],
+      "patch_count": 1,
+      "elapsed_ms": 4613,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20260063",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": true,
+      "post_guard_violations": [
+        "P4:主岗 OCC_017(管道保护工（中级）) 的 fault_coverage 不包含 FAULT_EQUIP，当前覆盖: FAULT_LEAK, FAULT_RUPTURE, FAULT_HIT"
+      ],
+      "post_guard_overall": "FAIL",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 3561,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20220018",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": true,
+      "post_guard_violations": [
+        "P4:主岗 OCC_029(现场应急指挥) 的 fault_coverage 不包含 FAULT_EQUIP，当前覆盖: FAULT_LEAK, FAULT_RUPTURE, FAULT_HIT, FAULT_GSPT"
+      ],
+      "post_guard_overall": "FAIL",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 3762,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20180032",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": true,
+      "post_guard_violations": [
+        "P4:主岗 OCC_029(现场应急指挥) 的 fault_coverage 不包含 FAULT_EQUIP，当前覆盖: FAULT_LEAK, FAULT_RUPTURE, FAULT_HIT, FAULT_GSPT"
+      ],
+      "post_guard_overall": "FAIL",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 3067,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20130035",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": true,
+      "post_guard_violations": [
+        "P4:主岗 OCC_002(阴保工) 的 fault_coverage 不包含 FAULT_EQUIP，当前覆盖: FAULT_LEAK, FAULT_RUPTURE"
+      ],
+      "post_guard_overall": "FAIL",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 4177,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20140036",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 4482,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20130013",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 3423,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20130089",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 2952,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20140049",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 2157,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20200102",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 2241,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::gas_transmission::20120020",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 2196,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20260135",
+      "status": "success",
+      "pre_guard_any_hard": true,
+      "pre_guard_violations": [
+        "P2:severity=5 missing OCC_030"
+      ],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [
+        [
+          "P2_deterministic_guard",
+          "P2.severity5.occupation",
+          "support",
+          [
+            "OCC_017",
+            "OCC_002",
+            "OCC_029"
+          ],
+          [
+            "OCC_017",
+            "OCC_002",
+            "OCC_029",
+            "OCC_030"
+          ]
+        ]
+      ],
+      "patch_count": 1,
+      "elapsed_ms": 4633,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20190051",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": true,
+      "post_guard_violations": [
+        "P4:主岗 OCC_029(现场应急指挥) 的 fault_coverage 不包含 FAULT_EQUIP，当前覆盖: FAULT_LEAK, FAULT_RUPTURE, FAULT_HIT, FAULT_GSPT"
+      ],
+      "post_guard_overall": "FAIL",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 3585,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20120359",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": true,
+      "post_guard_violations": [
+        "P4:主岗 OCC_029(现场应急指挥) 的 fault_coverage 不包含 FAULT_EQUIP，当前覆盖: FAULT_LEAK, FAULT_RUPTURE, FAULT_HIT, FAULT_GSPT"
+      ],
+      "post_guard_overall": "FAIL",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 2441,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20140226",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 2036,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20170243",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 4127,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20240245",
+      "status": "success",
+      "pre_guard_any_hard": true,
+      "pre_guard_violations": [
+        "P2:severity=5 missing OCC_030"
+      ],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [
+        [
+          "P2_deterministic_guard",
+          "P2.severity5.occupation",
+          "support",
+          [
+            "OCC_029",
+            "OCC_020",
+            "OCC_002"
+          ],
+          [
+            "OCC_029",
+            "OCC_020",
+            "OCC_002",
+            "OCC_030"
+          ]
+        ],
+        [
+          "HSO",
+          "HSO.override.static",
+          "primary",
+          "OCC_003",
+          "OCC_029"
+        ],
+        [
+          "HSO",
+          "HSO.override.static",
+          "support",
+          [
+            "OCC_029",
+            "OCC_020",
+            "OCC_002",
+            "OCC_030"
+          ],
+          [
+            "OCC_003",
+            "OCC_029",
+            "OCC_020",
+            "OCC_002",
+            "OCC_030",
+            "OCC_033",
+            "OCC_014"
+          ]
+        ],
+        [
+          "final_structural_check",
+          "final.primary_not_in_support",
+          "support",
+          [
+            "OCC_003",
+            "OCC_029",
+            "OCC_020",
+            "OCC_002",
+            "OCC_030",
+            "OCC_033",
+            "OCC_014"
+          ],
+          [
+            "OCC_003",
+            "OCC_020",
+            "OCC_002",
+            "OCC_030",
+            "OCC_033",
+            "OCC_014"
+          ]
+        ]
+      ],
+      "patch_count": 4,
+      "elapsed_ms": 1993,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20210321",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [
+        [
+          "HSO",
+          "HSO.override.static",
+          "support",
+          [
+            "OCC_029",
+            "OCC_017",
+            "OCC_002",
+            "OCC_014"
+          ],
+          [
+            "OCC_029",
+            "OCC_017",
+            "OCC_002",
+            "OCC_014",
+            "OCC_033"
+          ]
+        ]
+      ],
+      "patch_count": 1,
+      "elapsed_ms": 2354,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20250152",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [
+        [
+          "HSO",
+          "HSO.override.static",
+          "support",
+          [
+            "OCC_029",
+            "OCC_017",
+            "OCC_003"
+          ],
+          [
+            "OCC_029",
+            "OCC_017",
+            "OCC_003",
+            "OCC_033"
+          ]
+        ]
+      ],
+      "patch_count": 1,
+      "elapsed_ms": 4092,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20180146",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [
+        [
+          "HSO",
+          "HSO.override.static",
+          "support",
+          [
+            "OCC_003",
+            "OCC_008",
+            "OCC_002",
+            "OCC_020"
+          ],
+          [
+            "OCC_003",
+            "OCC_008",
+            "OCC_002",
+            "OCC_020",
+            "OCC_033",
+            "OCC_037"
+          ]
+        ]
+      ],
+      "patch_count": 1,
+      "elapsed_ms": 5653,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20120329",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [
+        [
+          "HSO",
+          "HSO.override.static",
+          "support",
+          [
+            "OCC_020",
+            "OCC_017",
+            "OCC_002",
+            "OCC_001",
+            "OCC_014",
+            "OCC_029",
+            "OCC_030"
+          ],
+          [
+            "OCC_020",
+            "OCC_017",
+            "OCC_002",
+            "OCC_001",
+            "OCC_014",
+            "OCC_029",
+            "OCC_030",
+            "OCC_033"
+          ]
+        ]
+      ],
+      "patch_count": 1,
+      "elapsed_ms": 4903,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20260176",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": true,
+      "post_guard_violations": [
+        "P4:主岗 OCC_029(现场应急指挥) 的 fault_coverage 不包含 FAULT_EQUIP，当前覆盖: FAULT_LEAK, FAULT_RUPTURE, FAULT_HIT, FAULT_GSPT"
+      ],
+      "post_guard_overall": "FAIL",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 2291,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20220057",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": true,
+      "post_guard_violations": [
+        "P4:主岗 OCC_029(现场应急指挥) 的 fault_coverage 不包含 FAULT_EQUIP，当前覆盖: FAULT_LEAK, FAULT_RUPTURE, FAULT_HIT, FAULT_GSPT"
+      ],
+      "post_guard_overall": "FAIL",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 2461,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20180344",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": true,
+      "post_guard_violations": [
+        "P4:主岗 OCC_017(管道保护工（中级）) 的 fault_coverage 不包含 FAULT_EQUIP，当前覆盖: FAULT_LEAK, FAULT_RUPTURE, FAULT_HIT"
+      ],
+      "post_guard_overall": "FAIL",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 2162,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20150468",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": true,
+      "post_guard_violations": [
+        "P4:主岗 OCC_003(涂层防腐工) 的 fault_coverage 不包含 FAULT_EQUIP，当前覆盖: FAULT_LEAK, FAULT_HIT"
+      ],
+      "post_guard_overall": "FAIL",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 2341,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20130104",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": true,
+      "post_guard_violations": [
+        "P4:主岗 OCC_017(管道保护工（中级）) 的 fault_coverage 不包含 FAULT_EQUIP，当前覆盖: FAULT_LEAK, FAULT_RUPTURE, FAULT_HIT"
+      ],
+      "post_guard_overall": "FAIL",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 2496,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20240003",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 1797,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20130408",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 2568,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20210126",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [
+        [
+          "HSO",
+          "HSO.override.static",
+          "support",
+          [
+            "OCC_009",
+            "OCC_017",
+            "OCC_002"
+          ],
+          [
+            "OCC_009",
+            "OCC_017",
+            "OCC_002",
+            "OCC_037"
+          ]
+        ]
+      ],
+      "patch_count": 1,
+      "elapsed_ms": 1941,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20220076",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 4788,
+      "error": null
+    },
+    {
+      "case_uid": "PHMSA::hazardous_liquid::20140245",
+      "status": "success",
+      "pre_guard_any_hard": false,
+      "pre_guard_violations": [],
+      "post_guard_any_hard": false,
+      "post_guard_violations": [],
+      "post_guard_overall": "WARN",
+      "guard_patches": [],
+      "patch_count": 0,
+      "elapsed_ms": 4680,
+      "error": null
+    }
+  ]
+}

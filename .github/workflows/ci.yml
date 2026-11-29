@@ -1,0 +1,51 @@
+name: GUIDE Offline Verification CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  offline-verification:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify RQ1, RQ2 (R24), and RQ3 statistical reproduction (14/14)
+        run: python3 scripts/reproduce_tables.py
+
+      - name: Run 6-case offline smoke test (frozen vNext + R26 v2)
+        run: python3 scripts/smoke_test.py
+
+      - name: Verify R26 v2 safety hardening regressions (7/7)
+        run: python3 scripts/run_r26_regression.py
+
+      - name: Verify 5-branch synthetic router & local post-processing latency
+        run: python3 scripts/measure_latency_and_router.py
+
+      - name: Verify standalone live runner end-to-end dry run
+        run: python3 scripts/run_live_guide.py --dry-run --engine r26_v2
+
+  frontend-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install & build GUIDE Vue 3 web console
+        working-directory: web_console/frontend
+        run: |
+          npm ci
+          npm run build

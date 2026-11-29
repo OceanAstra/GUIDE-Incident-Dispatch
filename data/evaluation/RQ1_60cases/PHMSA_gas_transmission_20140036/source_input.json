@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_035",
+  "phmsa_original": {
+    "dataset": "gas_transmission",
+    "report_number": "20140036",
+    "operator_name": "PACIFIC GAS & ELECTRIC CO",
+    "location_state": "",
+    "local_datetime": "3/14/2014 9:01",
+    "accident_cause": "INCORRECT OPERATION",
+    "unintentional_release": "20",
+    "fatalities": 0,
+    "hospitalized": 0
+  },
+  "type": "FAULT_GSPT",
+  "severity": 3,
+  "mechanism": "误操作",
+  "description": "'ON MARCH 13, 2014, AT APPROXIMATELY 1330 HOURS, A PACIFIC GAS AND ELECTRIC (PG&E) CONTRACTOR INSTALLING A COMPLETION PLUG ON A 2-INCH DIAMETER SAVE-A-VALVE NIPPLE OBSERVED A SMALL-VOLUME LEAK.  THE NIPPLE HAD BEEN WELDED ONTO PG&E'S NATURAL GAS TRANSMISSION LINE L-101 IN REDWOOD CITY NEAR 640 WHIPPLE AVENUE AS PART OF WORK TO FACILITATE THE UPGRADE OF L-101 FOR PIGGING.  ATTEMPTS TO PROPERLY SEAT THE COMPLETION PLUG AND STOP THE LEAKAGE FAILED.  THE PG&E PIPELINE ENGINEER WAS MADE AWARE OF THE SITUATION AN",
+  "commodity": "NATURAL GAS"
+}

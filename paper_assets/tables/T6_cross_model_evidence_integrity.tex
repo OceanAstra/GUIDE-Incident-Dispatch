@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Cross-Model Evidence Integrity Audit. Denominators, Checkers, and Artifact Reuse Are Disclosed Explicitly; Full Cross-Model Universality Is Not Claimed.}
+\label{tab:cross_model}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+\textbf{Model} & \textbf{Condition / Protocol} & \textbf{Parsed / N} & \textbf{Any Hard} & \textbf{P2} & \textbf{P4} & \textbf{Checker \& Evidence Provenance} \\
+\midrule
+MiniMax-M3 & A / B / C (hist.\ 3-arm) & 30 / 30 / 30 & 14 / 4 / 0 & 4 / 4 / 0 & 11 / 0 / 0 & Native outputs; full deterministic verifier \\
+Claude Haiku-4 & A Direct (native) & 30 / 30 & 13 / 30 & 4 / 30 & 12 / 30 & Native A; P4 via read-only KB replay \\
+Claude Haiku-4 & B / C & 30 / 30 & (4 / 0) & (4 / 0) & (0 / 0) & \textbf{Reused M3 RQ1 artifacts} (not native Haiku) \\
+MiniMax-M2.7 & A / B (512 max tok.) & 13/30, 8/30 & 2/13, 0/8 & 2/13, 0/8 & N/A & P2-only checker; severe parse truncation \\
+MiniMax-M2.7 & C Guarded & 1 / 30 & 1 / 1 & 0 / 1 & 1 / 1 & Full verifier; single parsed case retains P4 \\
+DeepSeek-V4.1-Flash & R24 4-arm (G$\times$I) & 99 / 120 & 1 / 99$^\ast$ & 0 / 99 & 1 / 99 & Native 4-arm; 21 parse fails; Holm $p=1.0$ \\
+\bottomrule
+\multicolumn{7}{@{}p{0.96\textwidth}@{}}{\scriptsize $^\ast$POST hard violations among 99 parsed outputs (POST ITT \texttt{invalid-or-hard} counts across the four arms are 5, 4, 8, and 5 out of 30; Table~\ref{tab:rq2}).}
+\end{tabular}
+\end{table*}

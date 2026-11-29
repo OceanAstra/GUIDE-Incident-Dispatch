@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_053",
+  "phmsa_original": {
+    "dataset": "hazardous_liquid",
+    "report_number": "20180344",
+    "operator_name": "'ENBRIDGE ENERGY, LIMITED PARTNERSHIP'",
+    "location_state": "",
+    "local_datetime": "10/11/2018 15:00",
+    "accident_cause": "EQUIPMENT FAILURE",
+    "unintentional_release": "",
+    "fatalities": 0,
+    "hospitalized": 0
+  },
+  "type": "FAULT_EQUIP",
+  "severity": 3,
+  "mechanism": "设备故障",
+  "description": "'ON OCTOBER 11, 2018 AT APPROXIMATELY 1500 EST, A RELEASE WAS DISCOVERED ON THE DRAIN PIPE FLANGE CONNECTION TO THE LINE 78 SUMP TANK AT STOCKBRIDGE TERMINAL.  DUE TO WATER GETTING INTO THE SUMP OVER THE SUMMER, A PROJECT WAS INITIATED TO INVESTIGATE THE CAUSE RESULTING IN THIS DISCOVERY DURING EXCAVATION.  THE MARSHALL PLM WAS ON SITE WITH A CONTRACT EXCAVATOR TO REMOVE THE CONTAMINATED SOIL.  A NOTIFICATION TO THE NRC (#1227232) WAS MADE AT 1545 EST.  THE CAUSE OF THE RELEASE WAS DETERMINED TO BE DUE TO A",
+  "commodity": "CRUDE OIL"
+}

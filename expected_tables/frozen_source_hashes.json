@@ -1,0 +1,9 @@
+{
+  "vnext_source/contracts.py": "ac0560340369af4eae6ca1be46e2453cfe30c83ba175f2d3b36877310a096a36",
+  "vnext_source/guard_pipeline.py": "2ae55f1aef74c5115d4ae67e7d2bcc21a2ade5248a5506836efff8af0cff15f8",
+  "vnext_source/router.py": "4c43a6983aa7293cec925a60a2a9a0e2ea5f89c5c41c1e18e8402443b4345ad4",
+  "vnext_source/verification_adapter.py": "68440d19445a001c67d4bc80e46fbe04a9fb5759c8c4980f0e9c99df69f08793",
+  "vnext_source/ontology_integrity.py": "9a7485cb1f8e6f5c98026b8ea4b1fe324ea99019f45543b7f4ccec3f7b55611b",
+  "constitution/rules_fallback.py": "bce9b3cc85d3c05351316783be610014bbd2a733faa9912656fd74b24caf1371",
+  "core/hso_override.py": "b1d51ce92f8e7e095280418a4ac09f04a2a9f28c7aa6012dd20992b2d28c16a0"
+}

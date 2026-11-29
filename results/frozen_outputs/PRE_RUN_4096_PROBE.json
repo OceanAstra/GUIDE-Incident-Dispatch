@@ -1,0 +1,38 @@
+{
+ "purpose": "R24 pre-run 4096 acceptance probe; NOT experiment data, not counted in the 120",
+ "calls": 2,
+ "results": [
+  {
+   "arm": "G1I1",
+   "case": "PHMSA::hazardous_liquid::20250152",
+   "latency_ms": 5453,
+   "stop": "end_turn",
+   "usage": {
+    "input_tokens": 29,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2176,
+    "output_tokens": 520,
+    "claude_cache_creation_5_m_tokens": 0,
+    "claude_cache_creation_1_h_tokens": 0
+   },
+   "visible_chars": 499,
+   "json_ok": true
+  },
+  {
+   "arm": "G0I0",
+   "case": "PHMSA::hazardous_liquid::20150468",
+   "latency_ms": 9181,
+   "stop": "end_turn",
+   "usage": {
+    "input_tokens": 1316,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1185,
+    "claude_cache_creation_5_m_tokens": 0,
+    "claude_cache_creation_1_h_tokens": 0
+   },
+   "visible_chars": 377,
+   "json_ok": true
+  }
+ ]
+}

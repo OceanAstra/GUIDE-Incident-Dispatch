@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_009",
+  "phmsa_original": {
+    "dataset": "gas_distribution",
+    "report_number": "20180045",
+    "operator_name": "PACIFIC GAS & ELECTRIC CO",
+    "location_state": "CA",
+    "local_datetime": "3/28/2018 14:53",
+    "accident_cause": "EXCAVATION DAMAGE",
+    "unintentional_release": "531",
+    "fatalities": 0,
+    "hospitalized": 0
+  },
+  "type": "FAULT_HIT",
+  "severity": 3,
+  "mechanism": "第三方破坏",
+  "description": "'ON WEDNESDAY, MARCH 28, 2018 AT 1453 HOURS, PG&E WAS NOTIFIED OF A THIRD PARTY DIG IN AT 56 SOUTH MCDONNELL RD, IN THE CITY OF SOUTH SAN FRANCISCO. A THIRD PARTY CONTRACTOR, TEICHERT CONSTRUCTION, STRUCK A 6' STEEL MAIN WITH A BACKHOE. THERE WAS A VALID USA TICKET NUMBER (X805201511) AND THE GAS LINE WAS LOCATED & DAY-LIGHTED, BUT THE EXCAVATOR MISTAKENLY BELIEVED IT TO BE AN ABANDONED WATER MAIN AND HAD INSTRUCTED THE EXCAVATION CREW TO REMOVE IT. WHILE EXCAVATING TO REMOVE THE GAS MAIN STUB, THE STUB WAS",
+  "commodity": "NATURAL GAS"
+}

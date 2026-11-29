@@ -1,0 +1,72 @@
+==================================================
+【事故信息 — SOURCE_OBSERVED】
+数据来源: gas_distribution
+介质: NATURAL GAS
+事故描述: 'NRC 48HR UPDATE #1271349 ATLANTIC CONSTRUCTION COMPANY 516 JACK ENDERS BLVD. UNIT A BERRYVILLE, VA 22611 DIRECTIONAL DRILLING HIT A 8'' PLASTIC NATURAL GAS MAIN ON FEBRUARY 14, 2020. WASHINGTON GAS CONTRACT LOCATOR FAILED TO MARK TICKET B002801077 IN ITS ENTIRETY (56-265. 19A) THE EXCAVATOR HAD INITIATED A REMARK ON 2/12/20 A004300525 DUE TO WEATHER. THAT NOTIFICATION HAD NOT BEEN MARKED AND CLEARED THROUGH THE CALL CENTER, AND THEREFORE THE EXCAVATOR DID NOT POSSESS A VALID TICKET (56-265.17 D). PIPELINE 
+
+【故障属性 — PROJECT_DERIVED】
+故障类型: 第三方破坏
+严重度: 3级（较重）
+机制: 第三方破坏
+
+【运行参数】
+压力比: UNKNOWN（数据缺失）
+管龄: UNKNOWN（数据缺失）
+阴保状态: UNKNOWN（数据缺失）
+防腐层: UNKNOWN（数据缺失）
+
+【可用能力 — PROJECT_DERIVED capability cues】
+  CAP_EMERGENCY
+  CAP_EXCAVATION
+  CAP_INSPECTION
+
+【岗位候选人 — KB_OCCUPATION_CANDIDATES】
+(仅列出参考, 不作为唯一正确答案)
+  [1] OCC_003 — 涂层防腐工
+      覆盖故障: ['FAULT_LEAK', 'FAULT_HIT']
+      能力: 未标注
+      当前故障决策权重: {'FAULT_LEAK': 0.7, 'FAULT_RUPTURE': 0.3, 'FAULT_HIT': 0.8, 'FAULT_GSPT': 0.3, 'FAULT_EQUIP': 0.3}
+  [2] OCC_016 — 管道巡线工
+      覆盖故障: ['FAULT_LEAK', 'FAULT_HIT']
+      能力: 未标注
+      当前故障决策权重: {'FAULT_LEAK': 0.7, 'FAULT_RUPTURE': 0.3, 'FAULT_HIT': 0.8, 'FAULT_GSPT': 0.3, 'FAULT_EQUIP': 0.3}
+  [3] OCC_037 — 管道保护工（操作层）
+      覆盖故障: ['FAULT_LEAK', 'FAULT_HIT', 'FAULT_RUPTURE']
+      能力: 未标注
+      当前故障决策权重: {'FAULT_LEAK': 0.7, 'FAULT_RUPTURE': 0.6, 'FAULT_HIT': 0.8, 'FAULT_GSPT': 0.3, 'FAULT_EQUIP': 0.3}
+  [4] OCC_041 — 维抢修班长
+      覆盖故障: ['FAULT_LEAK', 'FAULT_RUPTURE', 'FAULT_HIT', 'FAULT_GSPT', 'FAULT_EQUIP']
+      能力: 未标注
+      当前故障决策权重: {'FAULT_LEAK': 0.8, 'FAULT_RUPTURE': 0.9, 'FAULT_HIT': 0.8, 'FAULT_GSPT': 0.9, 'FAULT_EQUIP': 0.6}
+  [5] OCC_046 — 管道机械工程师
+      覆盖故障: ['FAULT_LEAK', 'FAULT_RUPTURE', 'FAULT_HIT']
+      能力: 未标注
+      当前故障决策权重: {'FAULT_LEAK': 0.6, 'FAULT_RUPTURE': 0.7, 'FAULT_HIT': 0.8, 'FAULT_GSPT': 0.4, 'FAULT_EQUIP': 0.5}
+
+【参考规则 — DETERMINISTIC RULE REFERENCE】
+⚠️ 规则参考, 非专家/实际派工真实答案
+  规则ID: RULE_TPD_POPULATION
+    主岗: OCC_029
+    辅岗: ['OCC_028', 'OCC_030', 'OCC_033', 'OCC_041']
+    班组: CREW_EMERGENCY
+    置信度: 0.9
+
+【反例警示 — COUNTEREXAMPLE CONTEXT】
+  OCC_003: ⚠️严重第三方破坏（severity>=4）需要应急响应，涂层检验无法主导
+    建议替代: OCC_029或OCC_033
+  OCC_016: 无反例记录
+  OCC_037: 无反例记录
+
+【风险评估 — EPISTEMIC STATE】
+  状态: NOT_EVALUABLE
+  原因: pressure_ratio MISSING_UNKNOWN
+
+【关键决策指令】
+请根据以上信息, 从岗位候选人中选择primary和support。
+- primary应覆盖当前故障类型
+- support应补充primary缺失的能力
+- 仅使用候选人列表中的岗位ID
+- 输出严格JSON格式
+
+【重要格式约束】
+JSON必须包含action字段为"FINAL", final_dispatch中escalation字段只允许: NORMAL、REQUIRED、CRITICAL。禁止使用HIGH、URGENT、SEVERE、EMERGENCY等值。

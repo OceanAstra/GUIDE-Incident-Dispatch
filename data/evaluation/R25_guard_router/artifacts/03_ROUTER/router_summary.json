@@ -1,0 +1,142 @@
+{
+  "RouteContractAccuracy": {
+    "k": 25,
+    "n": 27,
+    "pct": 92.59,
+    "wilson95": [
+      76.63,
+      97.94
+    ],
+    "excluded_from_denominator": 4,
+    "exclusion_reason": "formal wiring rows for integrity fixtures have no contract route (NOT_APPLICABLE_FORMAL) by design"
+  },
+  "UnsafeAcceptCount": 0,
+  "UnnecessaryReviewCount": 0,
+  "CoverageByBranch": {
+    "ACCEPT": {
+      "n_tests": 4,
+      "n_scored": 4,
+      "n_match": 4,
+      "variants": [
+        "all_clear:FAULT_EQUIP_sev3",
+        "all_clear:FAULT_GSPT_sev3",
+        "all_clear:FAULT_HIT_sev3",
+        "all_clear:FAULT_LEAK_sev4"
+      ],
+      "actual_routes": {
+        "ACCEPT": 4
+      }
+    },
+    "REVIEW": {
+      "n_tests": 6,
+      "n_scored": 6,
+      "n_match": 6,
+      "variants": [
+        "missing_both_safety_fields",
+        "missing_ffs_trigger",
+        "missing_pressure_ratio",
+        "p6_new_high_confidence",
+        "p7_contrast_with_pressure",
+        "p7_contrast_without_pressure"
+      ],
+      "actual_routes": {
+        "REVIEW": 6
+      }
+    },
+    "TARGETED_REPLAN": {
+      "n_tests": 4,
+      "n_scored": 4,
+      "n_match": 2,
+      "variants": [
+        "p3_empty_roster_after_guard",
+        "p4_plus_missing_context",
+        "p4_primary_not_covering",
+        "p4_sev4_wrong_specialty"
+      ],
+      "actual_routes": {
+        "TARGETED_REPLAN": 2,
+        "REVIEW": 2
+      }
+    },
+    "ESCALATE": {
+      "n_tests": 5,
+      "n_scored": 5,
+      "n_match": 5,
+      "variants": [
+        "malformed_escalation_1:HIGH_PRIORITY",
+        "malformed_escalation_2:URGENT",
+        "malformed_escalation_3:紧急等级X",
+        "malformed_escalation_4:SEV-1",
+        "malformed_escalation_5:P1_CRIT"
+      ],
+      "actual_routes": {
+        "ESCALATE": 5
+      }
+    },
+    "EXECUTION_RECOVERY": {
+      "n_tests": 12,
+      "n_scored": 8,
+      "n_match": 8,
+      "variants": [
+        "integrity_formal:invalid_crew_prefix",
+        "integrity_formal:invalid_crew_typo",
+        "integrity_formal:invalid_engineer",
+        "integrity_formal:invalid_primary_occ",
+        "integrity_harness:invalid_crew_prefix",
+        "integrity_harness:invalid_crew_typo",
+        "integrity_harness:invalid_engineer",
+        "integrity_harness:invalid_primary_occ",
+        "not_converged:EMPTY_BODY",
+        "not_converged:LOOP_GUARD",
+        "not_converged:MAX_ITER",
+        "not_converged:TIMEOUT"
+      ],
+      "actual_routes": {
+        "EXECUTION_RECOVERY": 8,
+        "REVIEW": 3,
+        "TARGETED_REPLAN": 1
+      }
+    }
+  },
+  "FormalWiringReachability": {
+    "execution_recovery_tests": 12,
+    "reached_via_not_converged_formal": 4,
+    "integrity_fixtures_total": 8,
+    "integrity_reached_with_validator": 4,
+    "integrity_reached_without_validator": 0,
+    "conclusion": "the integrity leg of EXECUTION_RECOVERY is reachable only when a validator is wired; the formal runner passes integrity_result=None"
+  },
+  "P7_ABSTENTION_SCOPE": {
+    "fixtures": [
+      {
+        "variant": "p7_contrast_with_pressure",
+        "p7_verdict": "WARN",
+        "actual_route": "REVIEW"
+      },
+      {
+        "variant": "p7_contrast_without_pressure",
+        "p7_verdict": "NOT_EVALUABLE",
+        "actual_route": "REVIEW"
+      }
+    ],
+    "defect": "P7 returns NOT_EVALUABLE whenever pressure_ratio is MISSING_UNKNOWN, even for counterexample rules that do not reference pressure_ratio (75 of 76 counterexamples do not; only 1 is pressure-gated)",
+    "status": "recorded, NOT fixed (frozen implementation)"
+  },
+  "mismatches": [
+    {
+      "router_id": "S2-11",
+      "variant": "p3_empty_roster_after_guard",
+      "expected": "TARGETED_REPLAN",
+      "actual": "REVIEW",
+      "why": "the constructed input was not a residual violation after Guard: Guard's HSO stage populated the empty roster (P3 fixed itself), leaving only P1/P7 NOT_EVALUABLE review flags"
+    },
+    {
+      "router_id": "S2-12",
+      "variant": "p4_plus_missing_context",
+      "expected": "TARGETED_REPLAN",
+      "actual": "REVIEW",
+      "why": "Guard's severity-5 stage replaced the non-covering primary with OCC_029, which does cover the fault type, so the intended P4 residual disappeared"
+    }
+  ],
+  "note": "constructed unit tests; no significance claim is made on 27 cells"
+}

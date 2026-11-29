@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_018",
+  "phmsa_original": {
+    "dataset": "gas_distribution",
+    "report_number": "20100059",
+    "operator_name": "'RICHMOND, CITY OF'",
+    "location_state": "VA",
+    "local_datetime": "7/15/2010 21:24",
+    "accident_cause": "OTHER OUTSIDE FORCE DAMAGE",
+    "unintentional_release": "0",
+    "fatalities": 0,
+    "hospitalized": 0
+  },
+  "type": "FAULT_LEAK",
+  "severity": 1,
+  "mechanism": "其他",
+  "description": "'JULY 16, 2010        OFFICE OF PIPELINE SAFETY  PIPELINE AND HAZARDOUS MATERIALS SAFETY ADMIN.  U.S. DEPARTMENT OF TRANSPORTATION  INFORMATION RESOURCES MANAGER, PHP-10  1200 NEW JERSEY AVENUE, SE  WASHINGTON, DC 20590-0001    RE:  INCIDENT #947882 ' 3611 CROYDON ROAD, HENRICO, VA    GENTLEMEN:    THIS IS A FOLLOW-UP TO THE TELEPHONE CALL PLACED ON JULY 15, 2010 REGARDING INCIDENT #947882 WHICH OCCURRED AT 3611 CROYDON ROAD IN THE COUNTY OF HENRICO, VIRGINIA. THE INCIDENT, WHICH WAS REPORTED AT 22:24 ON TH",
+  "commodity": "NATURAL GAS"
+}

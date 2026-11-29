@@ -1,0 +1,43 @@
+{
+  "status": "RUN",
+  "patches": [
+    {
+      "source": "P2_deterministic_guard",
+      "rule_id": "P2.severity5.occupation",
+      "field": "support",
+      "old_value": [
+        "OCC_033",
+        "OCC_006",
+        "OCC_008"
+      ],
+      "new_value": [
+        "OCC_033",
+        "OCC_006",
+        "OCC_008",
+        "OCC_030"
+      ],
+      "reason": "severity=5: deterministic policy requires OCC_030 in primary/support"
+    },
+    {
+      "source": "HSO",
+      "rule_id": "HSO.override.static",
+      "field": "support",
+      "old_value": [
+        "OCC_033",
+        "OCC_006",
+        "OCC_008",
+        "OCC_030"
+      ],
+      "new_value": [
+        "OCC_033",
+        "OCC_006",
+        "OCC_008",
+        "OCC_030",
+        "OCC_014",
+        "OCC_037"
+      ],
+      "reason": "HSO hard constraint applied"
+    }
+  ],
+  "errors": []
+}

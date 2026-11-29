@@ -1,0 +1,22 @@
+{
+  "primary": "OCC_029",
+  "support": [
+    "OCC_033",
+    "OCC_006",
+    "OCC_008",
+    "OCC_009",
+    "OCC_037"
+  ],
+  "crew": "CREW_CONSTRUCTION",
+  "engineer": "",
+  "escalation": "REQUIRED",
+  "actions": [
+    "OCC_029担任现场应急指挥，负责现场封锁、人员疏散和应急协调",
+    "OCC_006配合进行泄漏监测和压力监测，确认泄漏范围",
+    "OCC_033评估泄漏机制（腐蚀穿孔），制定修复方案",
+    "现场先降压/停输后再由OCC_008/OCC_009执行焊接修补与无损检测验证",
+    "调度CREW_CONSTRUCTION班组执行开挖和修复作业",
+    "待条件满足后依据RULE_NDT_VERIFY执行焊缝质量检测"
+  ],
+  "confidence": 0.82
+}

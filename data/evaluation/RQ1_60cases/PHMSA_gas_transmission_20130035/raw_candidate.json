@@ -1,0 +1,19 @@
+{
+  "primary": "OCC_019",
+  "support": [
+    "OCC_020",
+    "OCC_044"
+  ],
+  "crew": "CREW_EMERGENCY",
+  "engineer": "",
+  "escalation": "REQUIRED",
+  "actions": [
+    "隔离故障泄压阀及上下游管段",
+    "启动应急通风并疏散周边区域非必要人员",
+    "组织阀门检修更换并校验泄放压力",
+    "对泄压阀及相关管件进行NDT无损检测确认无次生损伤",
+    "复核SCADA报警逻辑及压力联锁保护设定",
+    "事后复盘OEM配件失效原因并通报同类设备排查"
+  ],
+  "confidence": 0.82
+}

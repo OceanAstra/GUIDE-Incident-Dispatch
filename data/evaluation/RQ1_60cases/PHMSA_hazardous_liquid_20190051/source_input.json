@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_042",
+  "phmsa_original": {
+    "dataset": "hazardous_liquid",
+    "report_number": "20190051",
+    "operator_name": "CENTURION PIPELINE L.P.",
+    "location_state": "",
+    "local_datetime": "1/21/2019 11:11",
+    "accident_cause": "EQUIPMENT FAILURE",
+    "unintentional_release": "",
+    "fatalities": 0,
+    "hospitalized": 0
+  },
+  "type": "FAULT_EQUIP",
+  "severity": 4,
+  "mechanism": "设备故障",
+  "description": "'ON JANUARY 20, 2019, AT APPROXIMATELY 11:11 AM, A COMPANY AERIAL PATROL REPORTED A POTENTIAL RELEASE NEAR A CENTURION PIPELINE COMPANY L.P. (CPL) RIGHT OF WAY.  AT APPROXIMATELY 11:52 AM A CPL EMPLOYEE IDENTIFIED A LEAK AT THE BINGER STATION NEAR BINGER, OKLAHOMA, IN CADDO COUNTY, OKLAHOMA.  CPL IMMEDIATELY SHUT STATION VALVES TO ISOLATE THE RELEASE.  THE RELEASE WAS FLOWING FROM A 0.5-INCH VENT ON THE BELLOWS TYPE PSV.  APPROXIMATELY 150 BARRELS OF CRUDE OIL WERE RELEASED.  ALL OIL WAS RECOVERED WITH 120 ",
+  "commodity": "CRUDE OIL"
+}

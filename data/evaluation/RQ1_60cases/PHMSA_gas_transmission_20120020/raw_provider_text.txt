@@ -1,0 +1,1 @@
+{"action":"FINAL","final_dispatch":{"primary":"OCC_033","support":["OCC_006","OCC_029"],"crew":"CREW_EMERGENCY","engineer":"","escalation":"REQUIRED","actions":["OCC_033主导泄漏应急评估与封堵方案制定","OCC_006持续监测泄漏点气泡扩散与浓度变化","OCC_029现场统一指挥协调并对接TGP运维决策","管道已停输隔离，暂不安排焊接作业，待TGP确定废弃或修复方案后启用OCC_008/OCC_009焊接与NDT验证","现场已安装夹具临时封堵，需后续NDT复评与腐蚀原因分析"],"confidence":0.85}}

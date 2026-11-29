@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_051",
+  "phmsa_original": {
+    "dataset": "hazardous_liquid",
+    "report_number": "20260176",
+    "operator_name": "JET INFRASTRUCTURE",
+    "location_state": "",
+    "local_datetime": "6/30/2026 17:16",
+    "accident_cause": "EQUIPMENT FAILURE",
+    "unintentional_release": "",
+    "fatalities": 0,
+    "hospitalized": 0
+  },
+  "type": "FAULT_EQUIP",
+  "severity": 3,
+  "mechanism": "设备故障",
+  "description": "'THE PRELIMINARY ANALYSIS FROM THE TECHNICIAN CELEROS SENT OUT IS THAT EITHER THE THRUST OR MAIN BEARING IN THE MOTOR FAILED DURING OPERATION. ALTERING THE SHAFT POSITIONING AND RESULTING IN THE SHAFT PUSHING DOWN ON THE PUMP SEAL HOUSING FACES. THIS CAUSED PRODUCT TO BEGIN TO LEAK AND THE SEAL HOUSINGS TO TOUCH, WHICH EVENTUALLY HEATED THE METAL UP HOT ENOUGH TO CAUSE IGNITION.'",
+  "commodity": "REFINED AND/OR PETROLEUM PRODUCT (NON-HVL) WHICH IS A LIQUID AT AMBIENT CONDITIONS"
+}

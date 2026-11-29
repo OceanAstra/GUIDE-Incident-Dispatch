@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_028",
+  "phmsa_original": {
+    "dataset": "gas_transmission",
+    "report_number": "20110026",
+    "operator_name": "TENNESSEE GAS PIPELINE CO (EL PASO)",
+    "location_state": "",
+    "local_datetime": "2/10/2011 22:30",
+    "accident_cause": "MATERIAL FAILURE OF PIPE OR WELD",
+    "unintentional_release": "62374",
+    "fatalities": 0,
+    "hospitalized": 0
+  },
+  "type": "FAULT_LEAK",
+  "severity": 4,
+  "mechanism": "材料/焊接缺陷",
+  "description": "'GAS CONTROL PERSONNEL FOR TENNESSEE GAS PIPELINE (TGP) NOTICED PRESSURE DROPS RELATIVE TO ITS PIPELINE IN VALVE SECTION 214 DOWNSTREAM OF CARROLLTON COMPRESSOR STATION AND NEAR THE TOWN OF HANOVERTON, OH AROUND 10:30 PM EST ON FEBRUARY 10, 2011.  SHORTLY THEREAFTER, TGP RECEIVED A REPORT FROM A LOCAL LANDOWNER OF A FIRE SOME 11,000 FEET NORTH OF VALVE 214 IN LINE 4.  UPON RESPONDING, FIELD PERSONNEL VERIFIED THAT A RUPTURE HAD OCCURRED IN LINE 4 WHERE IT CROSSES MCKAIG ROAD IN COLUMBIANA COUNTY, OH.  THERE",
+  "commodity": "NATURAL GAS"
+}

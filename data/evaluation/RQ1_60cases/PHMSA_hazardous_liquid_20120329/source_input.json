@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_050",
+  "phmsa_original": {
+    "dataset": "hazardous_liquid",
+    "report_number": "20120329",
+    "operator_name": "ENTERPRISE CRUDE PIPELINE LLC",
+    "location_state": "",
+    "local_datetime": "10/25/2012 6:00",
+    "accident_cause": "CORROSION FAILURE",
+    "unintentional_release": "",
+    "fatalities": 0,
+    "hospitalized": 0
+  },
+  "type": "FAULT_LEAK",
+  "severity": 4,
+  "mechanism": "腐蚀穿孔",
+  "description": "'PIPELINE CONTROL RECEIVED A CALL FROM THE FIELD REPORTING AN AIR PATROL SIGHTING ABOUT A POSSIBLE LEAK AROUND TANK 308.  THE INBOUND TANK STREAM WAS DIVERTED TO ANOTHER TANK AND THE FILL LINE WAS ISOLATED.  APPROXIMATELY 450 BARRELS OF CRUDE OIL WAS RELEASED AND CONTAINED ONSITE. THERE WERE NO FIRES, INJURIES, OR EVACUATIONS TO REPORT WITH THIS INCIDENT.     LEAK WAS CLAMPED AND FREE PRODUCT WAS CLEANED UP THAT NIGHT.     REPAIRS WERE MADE AND PIPE CUTOUT WAS SENT FOR METALLURGICAL ANALYSIS FOR INTERNAL CO",
+  "commodity": "CRUDE OIL"
+}

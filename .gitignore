@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*$py.class
+_generated/
+_runtime_audit_logs/
+.venv/
+venv/
+.env
+.env.*
+*.key
+*.pem
+.DS_Store
+Thumbs.db
+node_modules/
+dist/
+.vite/
+*.local

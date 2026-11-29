@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_022",
+  "phmsa_original": {
+    "dataset": "gas_transmission",
+    "report_number": "20200124",
+    "operator_name": "FLORIDA GAS TRANSMISSION CO",
+    "location_state": "",
+    "local_datetime": "10/28/2020 0:05",
+    "accident_cause": "EQUIPMENT FAILURE",
+    "unintentional_release": "84000",
+    "fatalities": 0,
+    "hospitalized": 0
+  },
+  "type": "FAULT_EQUIP",
+  "severity": 4,
+  "mechanism": "设备故障",
+  "description": "'10/28/20, 22:00 CST - COMPRESSOR STATION 11 LOST POWER DUE TO HURRICANE ZETA CAUSING THE STATION TO ESD WHEN A SIDE VALVE DID NOT SHUT.  10/28/20, 23:59 CST - THE PIPELINE TECHNICIAN MANUALLY OPERATED THE VALVE WITH HAND PUMP CLOSING THE VALVE.   UPON INVESTIGATION THE PIPELINE TECHNICIAN CHECKED THE POWER GAS FILTER AND FOUND IT TO BE CLOGGED WITH GREASE NOT ALLOWING GAS TO OPERATE THE VALVE.  ONCE THE GREASE WAS DISCOVERED IN THE FILTER THE TECHNICIAN CHANGED THE FILTER, TOOK ALL TUBING OFF CLEANING IT O",
+  "commodity": "NATURAL GAS"
+}

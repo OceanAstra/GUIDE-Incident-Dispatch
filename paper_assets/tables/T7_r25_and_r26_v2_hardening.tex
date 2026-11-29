@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Post-Freeze Mechanism Verification (R25, \texttt{frozen vNext}) and Versioned Safety Hardening (\texttt{R26 v2}). Historical RQ1--RQ3 Metrics Are Not Backfilled to \texttt{R26 v2}.}
+\label{tab:r25_r26}
+\begin{tabular}{@{}lllcc@{}}
+\toprule
+\textbf{Suite / Release} & \textbf{Version} & \textbf{Verification Scope} & \textbf{Outcome} & \textbf{Evidence Boundary} \\
+\midrule
+R25 Guard contract & \texttt{frozen vNext} & Supported rule violations / patch traceability & 25/25 fixed; 39/39 audited & Constructed candidates; self-rule oracle \\
+R25 Benign control & \texttt{frozen vNext} & Unnecessary edits on nominal controls & 0/30 edits (27 clean + 3 P7$^\dagger$) & Post-lock audit revealed 3 P7 hits \\
+R25 Router contract & \texttt{frozen vNext} & Multi-branch routing accuracy & 25/27 & Constructed fixtures \\
+\midrule
+R26 Point regressions & \texttt{R26 v2} & F1 (empty primary) -- F5 (P7 FAIL) + flow & \textbf{22/22 PASS} & Targeted adversarial fixtures \\
+R26 State isolation & \texttt{R26 v2} & Shared \texttt{GuardPipeline} sequential reuse (F2b) & \textbf{9/9 PASS} (v1: 1/9) & Fixes v1 cross-case state leak \\
+R26 Reuse parity & \texttt{R26 v2} & Single vs.\ fresh instance replay (R25+R24+RQ1) & \textbf{219/219 identical} & Excludes 21 unparsed R24 traces \\
+R26 Safety gate & \texttt{R26 v2} & Unsafe \texttt{ACCEPT} on 241 historical+targeted cases & \textbf{10 $\to$ 0} & All 10 prior hits were targeted cases \\
+\bottomrule
+\multicolumn{5}{@{}p{0.96\textwidth}@{}}{\scriptsize $^\dagger$Under \texttt{R26 v2}'s fixed P7 rule, 6/60 R25 cases (including 3 originally labelled \texttt{clean\_control}) shift from \texttt{REVIEW} to \texttt{TARGETED\_REPLAN}; real R24 (99) and RQ1 (60) parsed outputs have 0 route changes.}
+\end{tabular}
+\end{table*}

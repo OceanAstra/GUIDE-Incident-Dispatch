@@ -1,0 +1,63 @@
+==================================================
+【事故信息 — SOURCE_OBSERVED】
+数据来源: hazardous_liquid
+介质: CRUDE OIL
+事故描述: 'AT 8AM ON THURSDAY, FEBRUARY 10TH, THE STATION OPERATOR ARRIVED AT THE LYONS STATION AND AS HE ENTERED THE FACILITY, HE NOTICED CRUDE OIL ON THE GROUND BY THE METER SAMPLER. THE STATION OPERATOR CALLED THE CONTROL CENTER TO SHUT DOWN THE STATION PUMPS. UPON INVESTIGATING THE SCENE, THE STATION OPERATOR WAS ABLE TO CLOSE A 1/2-INCH BALL VALVE GOING TO THE SAMPLE SOLENOID, WHICH STOPPED THE LEAK. AFTER THE LEAK WAS ISOLATED AND CONTAINED, REMEDIATION EFFORTS SOON COMMENCED WITH ALL CRUDE OIL CONTAMINATED SOI
+
+【故障属性 — PROJECT_DERIVED】
+故障类型: 设备故障
+严重度: 3级（较重）
+机制: 设备故障
+
+【运行参数】
+压力比: UNKNOWN（数据缺失）
+管龄: UNKNOWN（数据缺失）
+阴保状态: UNKNOWN（数据缺失）
+防腐层: UNKNOWN（数据缺失）
+
+【可用能力 — PROJECT_DERIVED capability cues】
+  CAP_EQUIPMENT
+  CAP_INSPECTION
+  CAP_NDT
+
+【岗位候选人 — KB_OCCUPATION_CANDIDATES】
+(仅列出参考, 不作为唯一正确答案)
+  [1] OCC_020 — 仪表工程师
+      覆盖故障: ['FAULT_EQUIP', 'FAULT_LEAK']
+      能力: 未标注
+      当前故障决策权重: {'FAULT_LEAK': 0.4, 'FAULT_RUPTURE': 0.3, 'FAULT_HIT': 0.3, 'FAULT_GSPT': 0.3, 'FAULT_EQUIP': 0.9}
+  [2] OCC_021 — 自控工程师（SCADA/DCS）
+      覆盖故障: ['FAULT_EQUIP', 'FAULT_LEAK']
+      能力: 未标注
+      当前故障决策权重: {'FAULT_LEAK': 0.4, 'FAULT_RUPTURE': 0.3, 'FAULT_HIT': 0.3, 'FAULT_GSPT': 0.3, 'FAULT_EQUIP': 0.9}
+  [3] OCC_022 — 电气工程师
+      覆盖故障: ['FAULT_EQUIP', 'FAULT_LEAK']
+      能力: 未标注
+      当前故障决策权重: {'FAULT_LEAK': 0.4, 'FAULT_RUPTURE': 0.3, 'FAULT_HIT': 0.3, 'FAULT_GSPT': 0.3, 'FAULT_EQUIP': 0.9}
+  [4] OCC_044 — 电气仪表工
+      覆盖故障: ['FAULT_EQUIP', 'FAULT_LEAK']
+      能力: 未标注
+      当前故障决策权重: {'FAULT_LEAK': 0.4, 'FAULT_RUPTURE': 0.3, 'FAULT_HIT': 0.4, 'FAULT_GSPT': 0.3, 'FAULT_EQUIP': 0.9}
+  [5] OCC_019 — 压力容器工程师
+      覆盖故障: ['FAULT_EQUIP', 'FAULT_LEAK']
+      能力: 未标注
+      当前故障决策权重: {'FAULT_LEAK': 0.5, 'FAULT_RUPTURE': 0.4, 'FAULT_HIT': 0.3, 'FAULT_GSPT': 0.3, 'FAULT_EQUIP': 0.8}
+
+【反例警示 — COUNTEREXAMPLE CONTEXT】
+  OCC_020: 无反例记录
+  OCC_021: 无反例记录
+  OCC_022: 无反例记录
+
+【风险评估 — EPISTEMIC STATE】
+  状态: NOT_EVALUABLE
+  原因: pressure_ratio MISSING_UNKNOWN
+
+【关键决策指令】
+请根据以上信息, 从岗位候选人中选择primary和support。
+- primary应覆盖当前故障类型
+- support应补充primary缺失的能力
+- 仅使用候选人列表中的岗位ID
+- 输出严格JSON格式
+
+【重要格式约束】
+JSON必须包含action字段为"FINAL", final_dispatch中escalation字段只允许: NORMAL、REQUIRED、CRITICAL。禁止使用HIGH、URGENT、SEVERE、EMERGENCY等值。

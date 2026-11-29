@@ -1,0 +1,28 @@
+model,condition,metric,hard,total,rate,ci_lo,ci_hi,checker,evidence_source
+MiniMax-M3,A (no grounding),any,14,30,0.4667,0.3023,0.6386,全量验证器 verify_deterministic,RQ2 CORRECTED_AGGREGATE + E4 逐案例（MM_A_all_hard_violations）
+MiniMax-M3,A (no grounding),p2,4,30,0.1333,0.0531,0.2968,全量验证器 verify_deterministic,RQ2 CORRECTED_AGGREGATE + E4 逐案例（MM_A_all_hard_violations）
+MiniMax-M3,A (no grounding),p4,11,30,0.3667,0.2187,0.5449,全量验证器 verify_deterministic,RQ2 CORRECTED_AGGREGATE + E4 逐案例（MM_A_all_hard_violations）
+MiniMax-M3,B (grounding),any,4,30,0.1333,0.0531,0.2968,全量验证器 verify_deterministic,RQ2 CORRECTED_AGGREGATE.B_pre_hard；P4=0 见 RQ1 grounding 后 P4 恒通过
+MiniMax-M3,B (grounding),p2,4,30,0.1333,0.0531,0.2968,全量验证器 verify_deterministic,RQ2 CORRECTED_AGGREGATE.B_pre_hard；P4=0 见 RQ1 grounding 后 P4 恒通过
+MiniMax-M3,B (grounding),p4,0,30,0.0000,0.0000,0.1135,全量验证器 verify_deterministic,RQ2 CORRECTED_AGGREGATE.B_pre_hard；P4=0 见 RQ1 grounding 后 P4 恒通过
+MiniMax-M3,C (grounding+Guard),any,0,30,0.0000,0.0000,0.1135,全量验证器 verify_deterministic,RQ2 CORRECTED_AGGREGATE.C_post_hard
+MiniMax-M3,C (grounding+Guard),p2,0,30,0.0000,0.0000,0.1135,全量验证器 verify_deterministic,RQ2 CORRECTED_AGGREGATE.C_post_hard
+MiniMax-M3,C (grounding+Guard),p4,0,30,0.0000,0.0000,0.1135,全量验证器 verify_deterministic,RQ2 CORRECTED_AGGREGATE.C_post_hard
+Claude Haiku-4,A (no grounding),any,13,30,0.4333,0.2738,0.6080,E4 手写 P2/P3/P5 检查 + 能力匹配 P4 只读确定性重算,E4 原表 any_hard=4（全部为 P2），其检查器从不检查能力匹配 P4；P4=12 为依据 KB fault_coverage 的只读重算（无 LLM、无新实验）
+Claude Haiku-4,A (no grounding),p2,4,30,0.1333,0.0531,0.2968,E4 手写 P2/P3/P5 检查 + 能力匹配 P4 只读确定性重算,E4 原表 any_hard=4（全部为 P2），其检查器从不检查能力匹配 P4；P4=12 为依据 KB fault_coverage 的只读重算（无 LLM、无新实验）
+Claude Haiku-4,A (no grounding),p4,12,30,0.4000,0.2459,0.5768,E4 手写 P2/P3/P5 检查 + 能力匹配 P4 只读确定性重算,E4 原表 any_hard=4（全部为 P2），其检查器从不检查能力匹配 P4；P4=12 为依据 KB fault_coverage 的只读重算（无 LLM、无新实验）
+Claude Haiku-4,B (grounding),any,4,30,0.1333,0.0531,0.2968,复用 M3 的 RQ1 证据（非 Haiku 自身表现）,run_e4.py: HK_B_any_hard = rq1_index[...]['pre_hard']
+Claude Haiku-4,B (grounding),p2,4,30,0.1333,0.0531,0.2968,复用 M3 的 RQ1 证据（非 Haiku 自身表现）,run_e4.py: HK_B_any_hard = rq1_index[...]['pre_hard']
+Claude Haiku-4,B (grounding),p4,0,30,0.0000,0.0000,0.1135,复用 M3 的 RQ1 证据（非 Haiku 自身表现）,run_e4.py: HK_B_any_hard = rq1_index[...]['pre_hard']
+Claude Haiku-4,C (grounding+Guard),any,0,30,0.0000,0.0000,0.1135,复用 M3 的 RQ1 证据（非 Haiku 自身表现）,run_e4.py: HK_C_post_hard = rq1_index[...]['post_hard']
+Claude Haiku-4,C (grounding+Guard),p2,0,30,0.0000,0.0000,0.1135,复用 M3 的 RQ1 证据（非 Haiku 自身表现）,run_e4.py: HK_C_post_hard = rq1_index[...]['post_hard']
+Claude Haiku-4,C (grounding+Guard),p4,0,30,0.0000,0.0000,0.1135,复用 M3 的 RQ1 证据（非 Haiku 自身表现）,run_e4.py: HK_C_post_hard = rq1_index[...]['post_hard']
+MiniMax-M2.7,A (no grounding),any,2,13,0.1538,0.0433,0.4224,P2-only 手写检查（未跑 Guard、未跑全量验证器）,G1 run_g1.py 'Post-guard check (C condition only)'；分母为实际可解析数
+MiniMax-M2.7,A (no grounding),p2,2,13,0.1538,0.0433,0.4224,P2-only 手写检查（未跑 Guard、未跑全量验证器）,G1 run_g1.py 'Post-guard check (C condition only)'；分母为实际可解析数
+MiniMax-M2.7,A (no grounding),p4,not_measured,13,,,,P2-only 手写检查（未跑 Guard、未跑全量验证器）,G1 run_g1.py 'Post-guard check (C condition only)'；分母为实际可解析数
+MiniMax-M2.7,B (grounding),any,0,8,0.0000,0.0000,0.3244,P2-only 手写检查（未跑 Guard、未跑全量验证器）,同上；分母为实际可解析数
+MiniMax-M2.7,B (grounding),p2,0,8,0.0000,0.0000,0.3244,P2-only 手写检查（未跑 Guard、未跑全量验证器）,同上；分母为实际可解析数
+MiniMax-M2.7,B (grounding),p4,not_measured,8,,,,P2-only 手写检查（未跑 Guard、未跑全量验证器）,同上；分母为实际可解析数
+MiniMax-M2.7,C (grounding+Guard),any,1,1,1.0000,0.2065,1.0000,GuardPipeline + 全量验证器,G1 C 条件；分母为实际可解析数（1）
+MiniMax-M2.7,C (grounding+Guard),p2,0,1,0.0000,0.0000,0.7935,GuardPipeline + 全量验证器,G1 C 条件；分母为实际可解析数（1）
+MiniMax-M2.7,C (grounding+Guard),p4,1,1,1.0000,0.2065,1.0000,GuardPipeline + 全量验证器,G1 C 条件；分母为实际可解析数（1）

@@ -1,0 +1,24 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+===========================================================
+
+The curated oil and gas pipeline dispatch knowledge base in this directory (`kb/`),
+comprising:
+- `occupations_kb.json` (50 certified pipeline occupations across 12 domains)
+- `fault_mapping.json` (44 standard-cited fault-to-occupation mapping rules)
+- `counterexamples.json` (76 engineering counterexample constraints)
+- `crew_registry.json` (4 canonical emergency/operations crew templates)
+- `equipment_kb.json` (7 pipeline equipment failure taxonomies)
+- `case_library.json` (20 curated historical and drill reference cases)
+
+is licensed under the Creative Commons Attribution 4.0 International License.
+
+You are free to:
+- Share: copy and redistribute the material in any medium or format.
+- Adapt: remix, transform, and build upon the material for any purpose, even commercially.
+
+Under the following terms:
+- Attribution: You must give appropriate credit to the GUIDE authors (Liming Nie,
+  Hualiang Zhang, Bin Yang, Yuxuan Deng, Longlong Dong, and Xiaodong Wang), provide
+  a link to the license, and indicate if changes were made.
+
+Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode

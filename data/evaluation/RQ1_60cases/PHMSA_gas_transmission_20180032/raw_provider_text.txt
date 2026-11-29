@@ -1,0 +1,1 @@
+{"action":"FINAL","final_dispatch":{"primary":"OCC_022","support":["OCC_021","OCC_044"],"crew":"CREW_EMERGENCY","engineer":"","escalation":"REQUIRED","actions":["立即派遣技术人员赶赴Station 315确认AS-2阀门状态及ESD系统触发原因","检查压缩机组掉线故障并恢复通信与供电","评估Station 315泄压放空系统的气体泄漏量与持续时间","恢复商业电力与通信后逐台试启压缩机机组并监控SCADA报警","安排电气与仪表专业联合排查ESD系统及阀门执行机构","对受影响管段进行泄漏检测与压力复核"],"confidence":0.82}}

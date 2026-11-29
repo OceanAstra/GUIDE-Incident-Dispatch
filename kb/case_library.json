@@ -1,0 +1,1090 @@
+{
+  "version": "v3.0",
+  "description": "历史案例库 - 典型派工案例，含pattern_key、fault、dispatch、outcome、patches",
+  "cases": [
+    {
+      "case_id": "CASE_E22_001",
+      "data_source": "应急使命·2022高原高寒地区抗震救灾演习技术总结（应急管理部主办）",
+      "source_url": "http://hi.119.gov.cn/info/1456/27808.htm",
+      "data_authenticity": "演习场景（基于真实西气东输二线管道系统参数设计），派工组合为按标准应急规程推算",
+      "fault": {
+        "type": "FAULT_RUPTURE",
+        "severity": 5,
+        "pipe_age": "约10年（西气东输二线2012年投产，演习2022年）",
+        "pressure_ratio": 0.95,
+        "mechanism": "地质灾害-地震",
+        "cp_status": "正常（地震可能导致阴保系统失效）",
+        "coated_status": "有防腐层",
+        "component_importance": "穿河流段-高后果区",
+        "segment_id": "西气东输二线（模拟）",
+        "description": "模拟地震造成西气东输二线天然气管道高压喷射，天然气爆炸起火；同时鄯兰原油管道受波及破裂，大量原油泄漏"
+      },
+      "pattern_key": "RUPTURE-5-P0.95-10Y-地震-正常-有防腐层-穿河流段",
+      "dispatch": {
+        "primary": "OCC_029",
+        "support": [
+          "OCC_028",
+          "OCC_033",
+          "OCC_030",
+          "OCC_031",
+          "OCC_041",
+          "OCC_042",
+          "OCC_043"
+        ],
+        "crew": "CREW_EMERGENCY",
+        "engineer": "OCC_013",
+        "dispatch_rationale": "管道破裂+火灾，危急程度最高，启动最高应急响应，现场应急指挥+OCC_029主导，多工种联合"
+      },
+      "actions_actual": [
+        "SCADA自动截断阀门（上游+下游）",
+        "泄漏点无人机+机器人空中勘验",
+        "消防队伍现场警戒+灭火",
+        "重型防化服+正压呼吸器人员进入",
+        "筑堤围堰（原油）",
+        "不停输带压封堵（天然气管道）",
+        "架设旁通管道（28道焊口，180余米）",
+        "冷切割吊离受损管段",
+        "全自动焊接机器人焊接"
+      ],
+      "outcome": {
+        "result": "成功（演习）",
+        "duration_minutes": null,
+        "cost_rmb": null,
+        "actual_dispatch": "标准应急规程推算，非实际派工记录",
+        "lessons": "地震+泄漏+火灾多风险叠加场景，高后果区需要联合应急，社会联动（消防+医疗+政府）",
+        "technology_used": "机器人精准焊接、无人机勘验、带压封堵、全自动焊接"
+      },
+      "hso_rules_triggered": [
+        "RULE_RUPTURE_5_TPD",
+        "RULE_HCA_RIVER"
+      ]
+    },
+    {
+      "case_id": "CASE_E22_002",
+      "data_source": "应急使命·2022高原高寒地区抗震救灾演习技术总结",
+      "source_url": "http://hi.119.gov.cn/info/1456/27808.htm",
+      "data_authenticity": "演习场景，派工组合为按标准应急规程推算",
+      "fault": {
+        "type": "FAULT_RUPTURE",
+        "severity": 5,
+        "pipe_age": "约10年",
+        "pressure_ratio": 0.9,
+        "mechanism": "地质灾害-地震",
+        "cp_status": "失效",
+        "coated_status": "有防腐层",
+        "component_importance": "穿河流段-高后果区",
+        "segment_id": "鄯兰原油管道（模拟）",
+        "description": "地震引发管道破裂，原油泄漏蔓延，面临进入城市管网和水域风险"
+      },
+      "pattern_key": "RUPTURE-5-P0.9-10Y-地震-失效-有防腐层-穿河流段",
+      "dispatch": {
+        "primary": "OCC_029",
+        "support": [
+          "OCC_033",
+          "OCC_030",
+          "OCC_045",
+          "OCC_041",
+          "OCC_042"
+        ],
+        "crew": "CREW_EMERGENCY",
+        "engineer": "OCC_013",
+        "dispatch_rationale": "原油泄漏+环境风险，环保工程师OCC_045必须参与"
+      },
+      "actions_actual": [
+        "筑堤围堰（防止原油进入水域）",
+        "泄漏点封堵",
+        "原油回收",
+        "环境监测（水中油含量）",
+        "管道抢修焊接"
+      ],
+      "outcome": {
+        "result": "成功（演习）",
+        "duration_minutes": null,
+        "cost_rmb": null,
+        "actual_dispatch": "标准应急规程推算",
+        "lessons": "原油管道破裂需要环保工程师全程参与，重点防止环境污染",
+        "technology_used": "围油栏、吸油材料、环境监测仪"
+      },
+      "hso_rules_triggered": [
+        "RULE_RUPTURE_5_TPD",
+        "RULE_HCA_RIVER"
+      ]
+    },
+    {
+      "case_id": "CASE_2023_ZZ_001",
+      "data_source": "郑州市中原区2023年油气管道突发事故政企联动应急演练（西气东输西一线穿越郑州场景）",
+      "source_url": "https://www.zhengzhou.gov.cn/news3/7578081.jhtml",
+      "data_authenticity": "演练场景（基于西气东输西一线穿越郑州人口密集区高后果区），派工为推算",
+      "fault": {
+        "type": "FAULT_LEAK",
+        "severity": 4,
+        "pipe_age": "约15年（西气东输一线2004年投产）",
+        "pressure_ratio": 0.85,
+        "mechanism": "腐蚀穿孔",
+        "cp_status": "部分有效",
+        "coated_status": "防腐层老化",
+        "component_importance": "人口密集区-高后果区（郑州）",
+        "segment_id": "西气东输西一线（穿越郑州段）",
+        "description": "模拟西气东输西一线穿越郑州高后果区管道腐蚀穿孔泄漏，天然气扩散至居民区"
+      },
+      "pattern_key": "LEAK-4-P0.85-15Y-腐蚀穿孔-部分有效-防腐层老化-人口密集区",
+      "dispatch": {
+        "primary": "OCC_033",
+        "support": [
+          "OCC_029",
+          "OCC_030",
+          "OCC_031",
+          "OCC_041"
+        ],
+        "crew": "CREW_EMERGENCY",
+        "engineer": "OCC_013",
+        "dispatch_rationale": "人口密集区泄漏，HSE工程师和工艺安全工程师必须参与，severity=4启动应急响应"
+      },
+      "actions_actual": [
+        "SCADA报警确认",
+        "人员疏散（周边居民）",
+        "警戒设立",
+        "气体检测（爆炸下限LEL监测）",
+        "阴保系统检测",
+        "泄漏点定位（无人机）",
+        "封堵准备"
+      ],
+      "outcome": {
+        "result": "成功（演练）",
+        "duration_minutes": null,
+        "cost_rmb": null,
+        "actual_dispatch": "标准规程推算，非实际记录",
+        "lessons": "人口密集区（高后果区）需要额外疏散和警戒措施，HSE工程师参与评估",
+        "technology_used": "无人机气体检测、SCADA实时监控"
+      },
+      "hso_rules_triggered": [
+        "RULE_LK_4_EXT_CORR",
+        "RULE_HCA_POPULATION"
+      ]
+    },
+    {
+      "case_id": "CASE_2023_CS_001",
+      "data_source": "长沙县2023年油气长输管道应急演练（西气东输潜湘支线）",
+      "source_url": "http://csx.gov.cn/zwgk/zfxxgkml/gzdt75/bmdt/202306/t20230630_11151377.html",
+      "data_authenticity": "演练场景，派工为推算",
+      "fault": {
+        "type": "FAULT_LEAK",
+        "severity": 3,
+        "pipe_age": "约20年",
+        "pressure_ratio": 0.7,
+        "mechanism": "第三方破坏-挖掘破坏",
+        "cp_status": "正常",
+        "coated_status": "防腐层破损",
+        "component_importance": "一般",
+        "segment_id": "西气东输潜湘支线",
+        "description": "模拟第三方施工挖掘造成管道涂层破损，天然气轻微泄漏"
+      },
+      "pattern_key": "LEAK-3-P0.7-20Y-第三方破坏-正常-防腐层破损-一般",
+      "dispatch": {
+        "primary": "OCC_029",
+        "support": [
+          "OCC_003",
+          "OCC_004",
+          "OCC_036"
+        ],
+        "crew": "CREW_CONSTRUCTION",
+        "engineer": "OCC_024",
+        "dispatch_rationale": "第三方破坏涂层损伤，severity=3较重但非紧急，施工班组处理，涂层防腐工主导"
+      },
+      "actions_actual": [
+        "第三方施工叫停",
+        "涂层破损评估（DCVG）",
+        "壁厚测量（UT）",
+        "防腐层修复",
+        "管道完整性评估"
+      ],
+      "outcome": {
+        "result": "成功（演练）",
+        "duration_minutes": null,
+        "cost_rmb": null,
+        "actual_dispatch": "标准规程推算",
+        "lessons": "第三方破坏需要及时发现和快速响应，避免小问题演变成大泄漏",
+        "technology_used": "DCVG涂层检测仪、UT超声测厚"
+      },
+      "hso_rules_triggered": [
+        "RULE_HIT_3_EXCAV"
+      ]
+    },
+    {
+      "case_id": "CASE_2023_LC_001",
+      "data_source": "聊城市2023年油气长输管道事故应急演练（济邯成品油管道）",
+      "source_url": "http://fgw.liaocheng.gov.cn/channel_t_165_12297/doc_655f0df7d5b17edd443c5c87.html",
+      "data_authenticity": "演练场景，派工为推算",
+      "fault": {
+        "type": "FAULT_LEAK",
+        "severity": 4,
+        "pipe_age": "约18年",
+        "pressure_ratio": 0.8,
+        "mechanism": "第三方破坏-打孔盗油",
+        "cp_status": "正常",
+        "coated_status": "有防腐层",
+        "component_importance": "一般",
+        "segment_id": "济邯成品油管道",
+        "description": "模拟打孔盗油阀门断裂造成管道泄漏，成品油外泄"
+      },
+      "pattern_key": "LEAK-4-P0.8-18Y-打孔盗油-正常-有防腐层-一般",
+      "dispatch": {
+        "primary": "OCC_033",
+        "support": [
+          "OCC_029",
+          "OCC_041",
+          "OCC_042",
+          "OCC_030"
+        ],
+        "crew": "CREW_EMERGENCY",
+        "engineer": "OCC_013",
+        "dispatch_rationale": "打孔盗油属于故意破坏导致泄漏，severity=4，启动应急响应，通知公安"
+      },
+      "actions_actual": [
+        "应急预案启动",
+        "管道截断隔离",
+        "泄漏点封堵",
+        "油气回收",
+        "现场警戒",
+        "公安联动调查"
+      ],
+      "outcome": {
+        "result": "成功（演练）",
+        "duration_minutes": null,
+        "cost_rmb": null,
+        "actual_dispatch": "标准规程推算",
+        "lessons": "打孔盗油需要公安联动，应急响应同时启动安防调查",
+        "technology_used": "带压封堵设备"
+      },
+      "hso_rules_triggered": [
+        "RULE_HIT_4_SABOTAGE"
+      ]
+    },
+    {
+      "case_id": "CASE_TYP_001",
+      "data_source": "典型场景构造（来源：GB 32167-2015 + 行业统计），非真实事故记录",
+      "source_url": null,
+      "data_authenticity": "构造场景，基于GB 32167-2015典型内腐蚀机制描述",
+      "fault": {
+        "type": "FAULT_LEAK",
+        "severity": 2,
+        "pipe_age": "约25年",
+        "pressure_ratio": 0.6,
+        "mechanism": "内腐蚀",
+        "cp_status": "部分有效",
+        "coated_status": "有防腐层",
+        "component_importance": "一般",
+        "segment_id": "某在役管道",
+        "description": "内腐蚀导致管道壁厚减薄，微量泄漏，SCADA检测到压力波动"
+      },
+      "pattern_key": "LEAK-2-P0.6-25Y-内腐蚀-部分有效-有防腐层-一般",
+      "dispatch": {
+        "primary": "OCC_012",
+        "support": [
+          "OCC_001",
+          "OCC_002"
+        ],
+        "crew": "CREW_INSPECTION",
+        "engineer": "OCC_013",
+        "dispatch_rationale": "内腐蚀轻微泄漏，安排内检测评估，管道完整性工程师参与制定周期计划"
+      },
+      "actions_actual": [
+        "内检测工具选型（智能球）",
+        "内检测实施",
+        "腐蚀数据分析（金属损失率）",
+        "剩余强度评估",
+        "修复计划制定"
+      ],
+      "outcome": {
+        "result": "计划性处理",
+        "duration_minutes": null,
+        "cost_rmb": null,
+        "actual_dispatch": "典型场景推算，非实际记录",
+        "lessons": "内腐蚀需要定期内检测，智能球检测可精确定位腐蚀位置",
+        "technology_used": "智能内检测（漏磁/超声）"
+      },
+      "hso_rules_triggered": [
+        "RULE_LK_2_INT_CORR"
+      ]
+    },
+    {
+      "case_id": "CASE_TYP_002",
+      "data_source": "典型场景构造（来源：GB 32167-2015§7 风险评价（SCC）机制 + ISO 15156），非真实事故",
+      "source_url": null,
+      "data_authenticity": "构造场景，基于GB 32167-2015和ISO 15156的SCC机制描述",
+      "fault": {
+        "type": "FAULT_LEAK",
+        "severity": 4,
+        "pipe_age": "约12年",
+        "pressure_ratio": 0.85,
+        "mechanism": "应力腐蚀开裂",
+        "cp_status": "失效",
+        "coated_status": "有防腐层",
+        "component_importance": "高点",
+        "segment_id": "某高压输气管道",
+        "description": "高压力比管道出现应力腐蚀开裂，裂纹扩展导致泄漏"
+      },
+      "pattern_key": "LEAK-4-P0.85-12Y-应力腐蚀开裂-失效-有防腐层-高点",
+      "dispatch": {
+        "primary": "OCC_033",
+        "support": [
+          "OCC_014",
+          "OCC_013",
+          "OCC_008"
+        ],
+        "crew": "CREW_EMERGENCY",
+        "engineer": "OCC_014",
+        "dispatch_rationale": "SCC导致泄漏，severity=4，应力分析工程师OCC_014必须参与，焊接工程师OCC_008参与修复评估"
+      },
+      "actions_actual": [
+        "SCC失效分析",
+        "应力评价（裂纹扩展速率）",
+        "FFS评估（剩余强度）",
+        "应急封堵",
+        "焊接修复方案制定"
+      ],
+      "outcome": {
+        "result": "应急处置成功，计划性换管",
+        "duration_minutes": null,
+        "cost_rmb": null,
+        "actual_dispatch": "典型场景推算",
+        "lessons": "SCC需要专项应力分析，高压比管道是SCC高风险场景",
+        "technology_used": "应力分析软件、FFS评估（API 579）"
+      },
+      "hso_rules_triggered": [
+        "RULE_LK_4_SCC",
+        "RULE_FFS_MANDATORY"
+      ]
+    },
+    {
+      "case_id": "CASE_TYP_003",
+      "data_source": "典型场景构造（来源：SY/T 6069-2020），非真实事故",
+      "source_url": null,
+      "data_authenticity": "构造场景，基于SY/T 6069-2020设备故障分类",
+      "fault": {
+        "type": "FAULT_EQUIP",
+        "severity": 3,
+        "pipe_age": "约10年",
+        "pressure_ratio": 0.7,
+        "mechanism": "设备故障-泵失效",
+        "cp_status": "正常",
+        "coated_status": "有防腐层",
+        "component_importance": "场站",
+        "segment_id": "某输油站场",
+        "description": "输油泵轴承振动异常，温度升高，SCADA报警，需紧急停泵检修"
+      },
+      "pattern_key": "EQUIP-3-P0.7-10Y-泵失效-正常-有防腐层-场站",
+      "dispatch": {
+        "primary": null,
+        "support": [
+          "OCC_022",
+          "OCC_020"
+        ],
+        "crew": "CREW_CONSTRUCTION",
+        "engineer": "OCC_019",
+        "dispatch_rationale": "泵设备故障，压力容器工程师OCC_019主导，电气工程师OCC_022和仪表工程师OCC_020配合"
+      },
+      "actions_actual": [
+        "备用泵切换",
+        "故障泵隔离",
+        "振动分析",
+        "密封件更换",
+        "备用泵运行确认"
+      ],
+      "outcome": {
+        "result": "成功维修",
+        "duration_minutes": null,
+        "cost_rmb": null,
+        "actual_dispatch": "典型场景推算",
+        "lessons": "泵故障需要快速切换备用设备，避免输油中断",
+        "technology_used": "振动分析仪、热成像仪"
+      },
+      "hso_rules_triggered": [
+        "RULE_EQUIP_PUMP"
+      ]
+    },
+    {
+      "case_id": "CASE_TYP_004",
+      "data_source": "典型场景构造（来源：SY/T 7037-2016），非真实事故",
+      "source_url": null,
+      "data_authenticity": "构造场景",
+      "fault": {
+        "type": "FAULT_EQUIP",
+        "severity": 2,
+        "pipe_age": "约8年",
+        "pressure_ratio": 0.6,
+        "mechanism": "设备故障-SCADA通信中断",
+        "cp_status": "正常",
+        "coated_status": "有防腐层",
+        "component_importance": "调度中心",
+        "segment_id": "某调控中心",
+        "description": "SCADA系统与某RTU通信中断，调控中心无法实时监控该管段压力和流量"
+      },
+      "pattern_key": "EQUIP-2-P0.6-8Y-SCADA通信-正常-有防腐层-调度中心",
+      "dispatch": {
+        "primary": null,
+        "support": [
+          "OCC_049",
+          "OCC_022"
+        ],
+        "crew": "CREW_INSPECTION",
+        "engineer": "OCC_021",
+        "dispatch_rationale": "SCADA通信故障，自控工程师OCC_021主导，通信工程师OCC_049配合"
+      },
+      "actions_actual": [
+        "SCADA系统诊断",
+        "通信链路检测（光缆故障定位）",
+        "RTU设备检查",
+        "通信恢复正常",
+        "数据传输验证"
+      ],
+      "outcome": {
+        "result": "通信恢复",
+        "duration_minutes": null,
+        "cost_rmb": null,
+        "actual_dispatch": "典型场景推算",
+        "lessons": "SCADA通信故障需要快速定位光缆断点，光纤熔接能力很关键",
+        "technology_used": "OTDR光时域反射仪、光纤熔接机"
+      },
+      "hso_rules_triggered": [
+        "RULE_EQUIP_SCADA"
+      ]
+    },
+    {
+      "case_id": "CASE_TYP_005",
+      "data_source": "典型场景构造（来源：GB 32167-2015第6章高后果区识别），非真实事故",
+      "source_url": null,
+      "data_authenticity": "构造场景，基于GB 32167-2015穿河段高后果区识别标准",
+      "fault": {
+        "type": "FAULT_LEAK",
+        "severity": 5,
+        "pipe_age": "约14年",
+        "pressure_ratio": 0.92,
+        "mechanism": "腐蚀穿孔",
+        "cp_status": "失效",
+        "coated_status": "无防腐层（穿河段冲刷导致防腐层失效）",
+        "component_importance": "穿河流段-Ⅲ级高后果区",
+        "segment_id": "某管道穿河段",
+        "description": "管道穿河段因冲刷导致防腐层失效，外部腐蚀穿孔，大量天然气泄漏进入水体"
+      },
+      "pattern_key": "LEAK-5-P0.92-14Y-腐蚀穿孔-失效-无防腐层-穿河流段",
+      "dispatch": {
+        "primary": "OCC_029",
+        "support": [
+          "OCC_028",
+          "OCC_030",
+          "OCC_031",
+          "OCC_045",
+          "OCC_041",
+          "OCC_033"
+        ],
+        "crew": "CREW_EMERGENCY",
+        "engineer": "OCC_013",
+        "dispatch_rationale": "穿河段Ⅲ级高后果区，泄漏进入水体，环保工程师OCC_045必须参与，多部门联动"
+      },
+      "actions_actual": [
+        "启动高后果区应急预案",
+        "通知地方政府和环保部门",
+        "围油栏布放（防止扩散）",
+        "泄漏点封堵",
+        "水质监测",
+        "管道更换"
+      ],
+      "outcome": {
+        "result": "应急成功，环境处置中",
+        "duration_minutes": null,
+        "cost_rmb": null,
+        "actual_dispatch": "典型场景推算",
+        "lessons": "穿河段高后果区需要额外环境应急准备，围油栏和吸油材料是标配",
+        "technology_used": "围油栏、吸油毡、水质监测仪、带压封堵"
+      },
+      "hso_rules_triggered": [
+        "RULE_LK_5_EXT_CORR",
+        "RULE_HCA_RIVER"
+      ]
+    },
+    {
+      "case_id": "CASE_TYP_006",
+      "data_source": "典型场景构造（来源：GB 32167-2015附录J 缺陷类型与评价标准适用性对照表（焊接有关缺陷）），非真实事故",
+      "source_url": null,
+      "data_authenticity": "构造场景",
+      "fault": {
+        "type": "FAULT_LEAK",
+        "severity": 4,
+        "pipe_age": "约6年",
+        "pressure_ratio": 0.88,
+        "mechanism": "焊接缺陷",
+        "cp_status": "正常",
+        "coated_status": "有防腐层",
+        "component_importance": "高点",
+        "segment_id": "某新建管道",
+        "description": "新建管道焊缝内部缺陷扩展导致泄漏，SCADA检测到压力下降"
+      },
+      "pattern_key": "LEAK-4-P0.88-6Y-焊接缺陷-正常-有防腐层-高点",
+      "dispatch": {
+        "primary": "OCC_033",
+        "support": [
+          "OCC_008",
+          "OCC_009",
+          "OCC_010"
+        ],
+        "crew": "CREW_EMERGENCY",
+        "engineer": "OCC_008",
+        "dispatch_rationale": "焊缝缺陷泄漏，焊接工程师OCC_008主导，API 1104检验员OCC_009和NDT检验员OCC_010配合"
+      },
+      "actions_actual": [
+        "焊缝NDT检测（MT+PT）",
+        "缺陷定位和评级",
+        "焊接修复方案",
+        "焊接修复（带压封堵后）",
+        "NDT复检",
+        "水压试验"
+      ],
+      "outcome": {
+        "result": "修复成功",
+        "duration_minutes": null,
+        "cost_rmb": null,
+        "actual_dispatch": "典型场景推算",
+        "lessons": "焊缝缺陷需要NDT精确定位，修复后必须水压试验验证",
+        "technology_used": "MT/PT/UT无损检测、带压封堵、API 1104焊接"
+      },
+      "hso_rules_triggered": [
+        "RULE_LEAK_4_WELD",
+        "RULE_NDT_VERIFY",
+        "RULE_HYDROTEST_MANDATORY"
+      ]
+    },
+    {
+      "case_id": "CASE_TYP_007",
+      "data_source": "典型场景构造（来源：GB 32167-2015§9.4 自然与地质灾害风险控制），非真实事故",
+      "source_url": null,
+      "data_authenticity": "构造场景",
+      "fault": {
+        "type": "FAULT_RUPTURE",
+        "severity": 4,
+        "pipe_age": "约16年",
+        "pressure_ratio": 0.82,
+        "mechanism": "地质灾害-滑坡",
+        "cp_status": "正常",
+        "coated_status": "有防腐层",
+        "component_importance": "穿山段",
+        "segment_id": "某管道穿山段",
+        "description": "暴雨引发山体滑坡，管道受侧向挤压变形，壁厚局部屈曲，需要应急加固"
+      },
+      "pattern_key": "RUPTURE-4-P0.82-16Y-滑坡-正常-有防腐层-穿山段",
+      "dispatch": {
+        "primary": "OCC_047",
+        "support": [
+          "OCC_013",
+          "OCC_024",
+          "OCC_033"
+        ],
+        "crew": "CREW_CONSTRUCTION",
+        "engineer": "OCC_013",
+        "dispatch_rationale": "地质灾害导致管道变形，水工保护工程师OCC_047主导，边坡加固和管道支护"
+      },
+      "actions_actual": [
+        "边坡稳定性评估",
+        "管道变形检测（IMU内检测）",
+        "临时支护",
+        "永久加固方案制定",
+        "管道剩余强度评估"
+      ],
+      "outcome": {
+        "result": "临时加固完成，永久方案制定中",
+        "duration_minutes": null,
+        "cost_rmb": null,
+        "actual_dispatch": "典型场景推算",
+        "lessons": "地质灾害需要边坡稳定性和管道变形同时评估，水工保护和管道完整性专业联动",
+        "technology_used": "边坡监测仪、IMU内检测（惯性测量）"
+      },
+      "hso_rules_triggered": [
+        "RULE_RUPTURE_4_GEO"
+      ]
+    },
+    {
+      "case_id": "CASE_TYP_008",
+      "data_source": "典型场景构造（来源：GB 32167-2015§8.6 适用性评价），非真实事故",
+      "source_url": null,
+      "data_authenticity": "构造场景",
+      "fault": {
+        "type": "FAULT_LEAK",
+        "severity": 4,
+        "pipe_age": "约22年",
+        "pressure_ratio": 0.78,
+        "mechanism": "疲劳裂纹扩展",
+        "cp_status": "正常",
+        "coated_status": "有防腐层",
+        "component_importance": "压气站出口",
+        "segment_id": "某压气站出口管段",
+        "description": "长期压力波动导致疲劳裂纹扩展，裂纹穿透管壁造成泄漏"
+      },
+      "pattern_key": "LEAK-4-P0.78-22Y-疲劳裂纹扩展-正常-有防腐层-压气站出口",
+      "dispatch": {
+        "primary": "OCC_033",
+        "support": [
+          "OCC_015",
+          "OCC_014",
+          "OCC_008"
+        ],
+        "crew": "CREW_EMERGENCY",
+        "engineer": "OCC_015",
+        "dispatch_rationale": "疲劳裂纹泄漏，疲劳分析工程师OCC_015主导，FFS评估后制定修复方案"
+      },
+      "actions_actual": [
+        "疲劳裂纹检测（MT+UT）",
+        "疲劳寿命评估",
+        "FFS评估",
+        "应急修复（换管）",
+        "疲劳载荷分析（排查原因）"
+      ],
+      "outcome": {
+        "result": "换管修复，疲劳载荷调整",
+        "duration_minutes": null,
+        "cost_rmb": null,
+        "actual_dispatch": "典型场景推算",
+        "lessons": "疲劳裂纹需要专项分析和剩余寿命评估，severity=4时需立即处置",
+        "technology_used": "MT/UT裂纹检测、FFS评估（API 579）、疲劳载荷分析"
+      },
+      "hso_rules_triggered": [
+        "RULE_LEAK_4_FATIGUE",
+        "RULE_FFS_MANDATORY"
+      ]
+    },
+    {
+      "case_id": "CASE_TYP_009",
+      "data_source": "典型场景构造（来源：GB 32167-2015§9.1 日常管理与巡护），非真实事故",
+      "source_url": null,
+      "data_authenticity": "构造场景",
+      "fault": {
+        "type": "FAULT_LEAK",
+        "severity": 3,
+        "pipe_age": "约11年",
+        "pressure_ratio": 1.05,
+        "mechanism": "超压",
+        "cp_status": "正常",
+        "coated_status": "有防腐层",
+        "component_importance": "高压输气管道",
+        "segment_id": "某高压输气管道",
+        "description": "调压装置故障导致管道超压运行，管道薄弱点出现裂纹泄漏"
+      },
+      "pattern_key": "LEAK-3-P1.05-11Y-超压-正常-有防腐层-高压输气",
+      "dispatch": {
+        "primary": "OCC_031",
+        "support": [
+          "OCC_018",
+          "OCC_021",
+          "OCC_033"
+        ],
+        "crew": "CREW_CONSTRUCTION",
+        "engineer": "OCC_031",
+        "dispatch_rationale": "超压导致的泄漏，工艺安全工程师OCC_031主导，分析超压原因并制定防范措施"
+      },
+      "actions_actual": [
+        "压力工况分析（SCADA历史数据）",
+        "超压原因排查（调压装置故障）",
+        "压力控制恢复",
+        "管道应力评估",
+        "调压装置维修"
+      ],
+      "outcome": {
+        "result": "调压装置修复，压力恢复正常",
+        "duration_minutes": null,
+        "cost_rmb": null,
+        "actual_dispatch": "典型场景推算",
+        "lessons": "超压运行是安全管理重大隐患，需要查明原因并整改，防止再次发生",
+        "technology_used": "SCADA历史趋势分析、调压装置检修"
+      },
+      "hso_rules_triggered": [
+        "RULE_LEAK_3_OVERPRESSURE"
+      ]
+    },
+    {
+      "case_id": "CASE_TYP_010",
+      "data_source": "典型场景构造（来源：SY/T 6069-2020），非真实事故",
+      "source_url": null,
+      "data_authenticity": "构造场景",
+      "fault": {
+        "type": "FAULT_EQUIP",
+        "severity": 3,
+        "pipe_age": "约9年",
+        "pressure_ratio": 0.75,
+        "mechanism": "设备故障-压缩机喘振",
+        "cp_status": "正常",
+        "coated_status": "有防腐层",
+        "component_importance": "压气站",
+        "segment_id": "某压气站",
+        "description": "压气站压缩机发生喘振，流量异常，SCADA报警，需要紧急停机检修"
+      },
+      "pattern_key": "EQUIP-3-P0.75-9Y-压缩机喘振-正常-有防腐层-压气站",
+      "dispatch": {
+        "primary": null,
+        "support": [
+          "OCC_022",
+          "OCC_023"
+        ],
+        "crew": "CREW_CONSTRUCTION",
+        "engineer": "OCC_019",
+        "dispatch_rationale": "压缩机故障，压力容器工程师OCC_019主导，机械工程师OCC_023配合"
+      },
+      "actions_actual": [
+        "压缩机紧急停机",
+        "喘振原因分析",
+        "叶片检查",
+        "备件更换",
+        "重新启动测试"
+      ],
+      "outcome": {
+        "result": "修复成功",
+        "duration_minutes": null,
+        "cost_rmb": null,
+        "actual_dispatch": "典型场景推算",
+        "lessons": "压缩机喘振需要分析运行工况，防止对管道造成次生影响",
+        "technology_used": "压缩机喘振监测、振动分析"
+      },
+      "hso_rules_triggered": [
+        "RULE_EQUIP_COMP"
+      ]
+    },
+    {
+      "case_id": "CASE_2024_XJ_001",
+      "data_source": "国家油气管道应急救援乌鲁木齐队沙漠区域管道泄漏应急处置演练",
+      "source_url": "https://www.mem.gov.cn/xw/jyll/202411/t20241114_510648.shtml",
+      "data_authenticity": "真实演练场景，含详细技术参数",
+      "fault": {
+        "type": "FAULT_LEAK",
+        "severity": 4,
+        "pipe_age": "约20年（西气东输一线2004年投产）",
+        "pressure_ratio": 0.85,
+        "mechanism": "腐蚀穿孔-沙漠环境",
+        "cp_status": "部分有效",
+        "coated_status": "防腐层老化",
+        "component_importance": "沙漠无人区-一般",
+        "segment_id": "西气东输一线（新疆沙山段）",
+        "description": "西气东输一线沙漠段管道腐蚀穿孔泄漏，沙山段进场道路条件差，常规抢修设备无法直接到位"
+      },
+      "pattern_key": "LEAK-4-P0.85-20Y-沙漠腐蚀-部分有效-防腐层老化-沙漠无人区",
+      "dispatch": {
+        "primary": "OCC_033",
+        "support": [
+          "OCC_028",
+          "OCC_041",
+          "OCC_042",
+          "OCC_043",
+          "OCC_047"
+        ],
+        "crew": "CREW_EMERGENCY",
+        "engineer": "OCC_013",
+        "dispatch_rationale": "沙漠环境复杂，水工保护工程师OCC_047参与道路和作业坑支护，地质工程师配合沉箱支护方案"
+      },
+      "actions_actual": [
+        "SCADA压力监测确认泄漏",
+        "应急响应启动（三级指挥体系）",
+        "沙漠道路铺设（钢板+复合材料+砂石换填）",
+        "沉箱法作业坑支护（自主设计沉箱）",
+        "无损开挖（清沙设备+抽沙机）",
+        "卫星通信保障（对流层网络通信设备）",
+        "无人机三维建模扫描",
+        "管道修复焊接",
+        "环境恢复"
+      ],
+      "outcome": {
+        "result": "成功（演练）",
+        "duration_minutes": "估算360min（沙漠环境复杂）",
+        "cost_rmb": null,
+        "actual_dispatch": "演练推算，非实际派工记录",
+        "lessons": "沙漠环境需要专项进场道路方案，沉箱支护是关键技术，无人机建模用于远程支援",
+        "technology_used": "沉箱支护、卫星通信车、无人机三维建模、无损开挖设备"
+      },
+      "hso_rules_triggered": [
+        "RULE_LK_4_EXT_CORR"
+      ],
+      "geographic_context": "西北沙漠地区，温差大，冬季极寒夏季高温"
+    },
+    {
+      "case_id": "CASE_2025_YN_001",
+      "data_source": "2025年谷拉河穿越处西岸管道泄漏应急处置政企联合演练（国家管网集团主办）",
+      "source_url": "https://www.pipechina.com.cn/front/news/3003030.html",
+      "data_authenticity": "真实演练场景，模拟中缅管道真实场景",
+      "fault": {
+        "type": "FAULT_RUPTURE",
+        "severity": 5,
+        "pipe_age": "约8年（中缅天然气管道2013年投产）",
+        "pressure_ratio": 0.92,
+        "mechanism": "地质灾害-地震-环焊缝撕裂",
+        "cp_status": "正常",
+        "coated_status": "有防腐层",
+        "component_importance": "穿河流段-Ⅲ级高后果区",
+        "segment_id": "中缅天然气管道（谷拉河穿越段）",
+        "description": "地震引发管道环焊缝撕裂，天然气大量泄漏进入河道，面临跨境生态风险和河流污染"
+      },
+      "pattern_key": "RUPTURE-5-P0.92-8Y-地震环焊缝撕裂-正常-有防腐层-穿河流段",
+      "dispatch": {
+        "primary": "OCC_029",
+        "support": [
+          "OCC_028",
+          "OCC_033",
+          "OCC_030",
+          "OCC_045",
+          "OCC_041",
+          "OCC_042",
+          "OCC_043",
+          "OCC_049"
+        ],
+        "crew": "CREW_EMERGENCY",
+        "engineer": "OCC_013",
+        "dispatch_rationale": "穿河段Ⅲ级高后果区+地震+生态敏感，环保工程师OCC_045必须参与，通信工程师OCC_049保障应急通信"
+      },
+      "actions_actual": [
+        "省级统筹-州市主导-企业主责 三级指挥体系启动",
+        "应急通信保障车构建指挥网络",
+        "重载无人机精准投送抢险物资",
+        "系留无人机提供全域夜间照明",
+        "泄漏点精准定位（3D扫描下料系统）",
+        "无人布放船布放围油栏",
+        "陆地导流+河流三级拦截",
+        "水面油污拦截与回收（水面收油机+临时储油囊）",
+        "永久锚固点设置",
+        "全自动焊接技术修复",
+        "环境监测达标后终止响应"
+      ],
+      "outcome": {
+        "result": "成功（演练）",
+        "duration_minutes": "估算480min（复杂地理环境）",
+        "cost_rmb": null,
+        "actual_dispatch": "演练推算，非实际派工记录",
+        "lessons": "山区河流需要水陆空立体保障体系，三级拦截+永久锚固是河流泄漏标准做法",
+        "technology_used": "应急通信保障车、系留无人机、重载无人机、3D扫描下料、全自动焊接、无人布放船"
+      },
+      "hso_rules_triggered": [
+        "RULE_RUPTURE_5_GEO",
+        "RULE_HCA_RIVER"
+      ],
+      "geographic_context": "西南山区，地质条件复杂，河流生态敏感区"
+    },
+    {
+      "case_id": "CASE_2025_CQ_001",
+      "data_source": "2025年西南成品油管道北线大足区泄漏政企联合应急演练",
+      "source_url": "https://cq.people.com.cn/n2/2025/c365412-41274794.html",
+      "data_authenticity": "真实演练场景，含详细处置时间参数",
+      "fault": {
+        "type": "FAULT_RUPTURE",
+        "severity": 5,
+        "pipe_age": "约15年",
+        "pressure_ratio": 0.88,
+        "mechanism": "地质灾害-汛期地震-边坡失稳",
+        "cp_status": "正常",
+        "coated_status": "有防腐层",
+        "component_importance": "穿河段-Ⅲ级高后果区（沱江）",
+        "segment_id": "西南成品油管道北线（大足段）",
+        "description": "汛期地震导致边坡失稳，西南成品油管道北线受损，油品泄漏进入沱江，从险情到水面油污清零控制在1小时内"
+      },
+      "pattern_key": "RUPTURE-5-P0.88-15Y-汛期地震-正常-有防腐层-沱江穿河段",
+      "dispatch": {
+        "primary": "OCC_029",
+        "support": [
+          "OCC_028",
+          "OCC_033",
+          "OCC_045",
+          "OCC_041",
+          "OCC_047"
+        ],
+        "crew": "CREW_EMERGENCY",
+        "engineer": "OCC_013",
+        "dispatch_rationale": "油品泄漏进入水体，环保工程师OCC_045全程主导，水工保护工程师OCC_047处理边坡失稳"
+      },
+      "actions_actual": [
+        "便桥架设（3米/秒流速水域5.7米宽通道）",
+        "边坡变形亚毫米级监测（激光位移监测雷达）",
+        "沱江三级拦截（大坝+便桥+沱江）",
+        "油品回收",
+        "B型套筒焊接技术修复",
+        "边坡永久支护",
+        "水质实时监测",
+        "水面油污清零（1小时内目标）",
+        "环境监测达标确认"
+      ],
+      "outcome": {
+        "result": "成功（演练），水面油污清零<1小时",
+        "duration_minutes": "估算<120min（快速联动机制）",
+        "cost_rmb": null,
+        "actual_dispatch": "演练推算，非实际派工记录",
+        "lessons": "动力舟桥可3m/s流速架设，油品泄漏处置时间压力大（一小时内清零），激光边坡雷达是预防次生灾害关键",
+        "technology_used": "动力舟桥、激光位移监测雷达、B型套筒焊接、水质监测"
+      },
+      "hso_rules_triggered": [
+        "RULE_RUPTURE_5_GEO",
+        "RULE_HCA_RIVER"
+      ],
+      "geographic_context": "西南山区，汛期地质脆弱，河流生态敏感"
+    },
+    {
+      "case_id": "CASE_2025_SC_001",
+      "data_source": "资阳安岳天然气管道泄漏火灾应急演练（2025年6月）",
+      "source_url": "http://www.aysc.gov.cn/ayxrmzf/tpxw2/pc/content/content_1937679269401796608.html",
+      "data_authenticity": "真实演练场景",
+      "fault": {
+        "type": "FAULT_GSPT",
+        "severity": 5,
+        "pipe_age": "约12年",
+        "pressure_ratio": 0.9,
+        "mechanism": "第三方破坏-施工破坏-火灾",
+        "cp_status": "正常",
+        "coated_status": "有防腐层",
+        "component_importance": "人口密集区-Ⅲ级高后果区",
+        "segment_id": "某天然气管道（安岳段）",
+        "description": "第三方施工造成天然气管道破损，泄漏气体遇明火引发火灾，威胁周边居民区"
+      },
+      "pattern_key": "GSPT-5-P0.90-12Y-第三方施工火灾-正常-有防腐层-人口密集区",
+      "dispatch": {
+        "primary": "OCC_029",
+        "support": [
+          "OCC_028",
+          "OCC_033",
+          "OCC_030",
+          "OCC_031",
+          "OCC_041",
+          "OCC_042",
+          "OCC_048"
+        ],
+        "crew": "CREW_EMERGENCY",
+        "engineer": "OCC_031",
+        "dispatch_rationale": "GSPT+火灾+人口密集区，工艺安全工程师OCC_031和气体分析工程师OCC_048必须参与，消防联动"
+      },
+      "actions_actual": [
+        "光纤预警系统第一时间锁定泄漏点位",
+        "无人机实时监测甲烷浓度及扩散范围",
+        "举高喷射消防车灭火",
+        "灭火机器人近距离灭火",
+        "应急卫星通信车保障通信",
+        "带压封堵技术隔离泄漏段",
+        "人员疏散（周边居民）",
+        "燃爆风险评估",
+        "管道抢修",
+        "复燃监测"
+      ],
+      "outcome": {
+        "result": "成功（演练）",
+        "duration_minutes": "估算<180min",
+        "cost_rmb": null,
+        "actual_dispatch": "演练推算，非实际派工记录",
+        "lessons": "光纤预警+无人机是第三方破坏场景的最佳监测组合，带压封堵可在火灾环境下安全隔离",
+        "technology_used": "光纤预警、无人机甲烷监测、举高喷射消防车、灭火机器人、带压封堵"
+      },
+      "hso_rules_triggered": [
+        "RULE_GSPT_5",
+        "RULE_HCA_POPULATION"
+      ],
+      "geographic_context": "四川盆地，人口密集区"
+    },
+    {
+      "case_id": "CASE_2025_HB_001",
+      "data_source": "滦平县2025年天然气长输管道地质灾害(防汛)应急演练",
+      "source_url": "https://yjgl.hebei.gov.cn/portal/index/getPortalNewsDetails?id=59746ba7-99a3-9f1e-00c9-39f6e313dc45&categoryid=b8f25958-094d-40e1-babe-05e153553def",
+      "data_authenticity": "真实演练场景",
+      "fault": {
+        "type": "FAULT_RUPTURE",
+        "severity": 4,
+        "pipe_age": "约10年",
+        "pressure_ratio": 0.8,
+        "mechanism": "地质灾害-强降雨-河岸水工保护设施冲毁",
+        "cp_status": "正常",
+        "coated_status": "有防腐层",
+        "component_importance": "穿河段-Ⅱ级高后果区",
+        "segment_id": "某天然气管道（滦平段）",
+        "description": "强降雨导致河岸水工保护设施冲毁，管道悬空受损，存在断裂风险"
+      },
+      "pattern_key": "RUPTURE-4-P0.80-10Y-河岸冲毁-正常-有防腐层-穿河段",
+      "dispatch": {
+        "primary": "OCC_047",
+        "support": [
+          "OCC_029",
+          "OCC_013",
+          "OCC_033"
+        ],
+        "crew": "CREW_EMERGENCY",
+        "engineer": "OCC_013",
+        "dispatch_rationale": "水工保护设施冲毁，水工保护工程师OCC_047主导，管道完整性工程师OCC_013评估管道剩余强度"
+      },
+      "actions_actual": [
+        "水工保护设施受损评估",
+        "管道悬空段应力分析",
+        "临时支护方案制定",
+        "河道导流",
+        "管道永久支护",
+        "管道剩余强度评估",
+        "管道修复",
+        "水工保护设施重建"
+      ],
+      "outcome": {
+        "result": "成功（演练）",
+        "duration_minutes": "估算<240min",
+        "cost_rmb": null,
+        "actual_dispatch": "演练推算，非实际派工记录",
+        "lessons": "汛期前应重点检查水工保护设施，管道悬空需要快速支护防止断裂",
+        "technology_used": "应力分析、临时支护、河道导流"
+      },
+      "hso_rules_triggered": [
+        "RULE_RUPTURE_4_GEO"
+      ],
+      "geographic_context": "华北地区，汛期强降雨，河道行洪区"
+    }
+  ],
+  "last_updated": "2026-08-28",
+  "data_status": {
+    "overall": "已更新，区分真实演习数据和构造场景",
+    "authoritative_sources": [
+      "应急使命·2022高原高寒地区抗震救灾演习技术总结（应急管理部主办）",
+      "郑州市中原区2023年油气管道突发事故政企联动应急演练",
+      "长沙县2023年油气长输管道应急演练",
+      "聊城市2023年油气长输管道事故应急演练",
+      "GB 32167-2015 典型场景构造依据",
+      "SY/T 6069-2020 设备故障场景构造依据",
+      "应急管理部/国家管网集团2024-2025年真实演练报道（5条）"
+    ],
+    "data_authenticity_note": {
+      "演习场景": "应急使命·2022等演习基于真实管道系统参数设计，数据质量高，但非实际派工记录",
+      "构造场景": "CASE_TYP_开头案例基于GB标准构造，用于知识库覆盖度，非真实事故记录",
+      "所有案例": "outcome.duration_minutes和actual_dispatch均为推算值，非实测记录"
+    },
+    "coverage": "当前 20 条案例（演习+演练+构造场景），新增5条2024-2025真实演练场景",
+    "gaps_remaining": [
+      "缺少真实事故派工记录（派工组合和处置时长）",
+      "案例数量仍偏少，需要更多真实事故案例",
+      "建议从国家管网集团内部事故报告库获取实际数据"
+    ],
+    "citation_audit": {
+      "date": "2026-10-24",
+      "audit_type": "external verification against published standard texts",
+      "audit_report": "KB标准核验报告_L1.md（作者工作区）",
+      "verified_true": [
+        "GB 32167-2015 §6/§8/§7+§9",
+        "人社厅发〔2022〕26号",
+        "安监总管三〔2017〕138号",
+        "GB 50251-2015",
+        "API 1104/1169/579/610/617/618",
+        "ISO 9712/15156",
+        "职业大典 6-16-02-11/12"
+      ],
+      "corrected": {
+        "E1": "附录A.X→正文§7/§9",
+        "E2": "5.1.1/5.1.2→6.1.1/6.1.2",
+        "E3": "GB/T 39217-2020→SY/T 6069-2020",
+        "E4": "SY/T 10045-2016→SY/T 7037-2016",
+        "E5": "Q/SY 1234-2009删除",
+        "E6": "API 612→API 610",
+        "E7": "GB/T 19624名称修正",
+        "E8": "6.3.4条→§9.3",
+        "W1": "MBA智库删除",
+        "W2": "泛泛应急管理部引用删除",
+        "W3": "公开报道降级"
+      }
+    }
+  },
+  "authoritative_source_needed": [
+    "国家管网集团事故报告库",
+    "中石油管道突发事件案例集",
+    "应急管理部危化品事故统计"
+  ],
+  "last_authoritative_review": "2026-08-28"
+}

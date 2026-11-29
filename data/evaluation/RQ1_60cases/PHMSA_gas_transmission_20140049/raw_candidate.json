@@ -1,0 +1,18 @@
+{
+  "primary": "OCC_033",
+  "support": [
+    "OCC_006",
+    "OCC_008"
+  ],
+  "crew": "CREW_EMERGENCY",
+  "engineer": "",
+  "escalation": "REQUIRED",
+  "actions": [
+    "locate_and_isolate_leak",
+    "excavate_failure_site",
+    "conduct_NDT_inspection_on_weld",
+    "assess_weld_defect_for_repair_method",
+    "coordinate_pressure_reduction_before_welding_repair"
+  ],
+  "confidence": 0.82
+}

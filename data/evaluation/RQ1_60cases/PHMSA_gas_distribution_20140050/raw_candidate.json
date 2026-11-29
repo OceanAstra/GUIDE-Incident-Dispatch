@@ -1,0 +1,20 @@
+{
+  "primary": "OCC_029",
+  "support": [
+    "OCC_033",
+    "OCC_006",
+    "OCC_008"
+  ],
+  "crew": "CREW_EMERGENCY",
+  "engineer": "",
+  "escalation": "REQUIRED",
+  "actions": [
+    "现场警戒隔离，疏散周边人员车辆",
+    "评估燃气泄漏扩散范围及火灾风险",
+    "待泄漏控制、火源消除且压力降低后，由OCC_008/OCC_009评估受损管段并进行焊接修复",
+    "修复后按RULE_NDT_VERIFY安排OCC_010/OCC_011/OCC_009进行NDT检验",
+    "按RULE_HYDROTEST_MANDATORY安排OCC_034/OCC_035/OCC_013进行试压验证后恢复供气",
+    "通知警方配合事故取证，联系燃气用户做好停气/恢复通知"
+  ],
+  "confidence": 0.88
+}

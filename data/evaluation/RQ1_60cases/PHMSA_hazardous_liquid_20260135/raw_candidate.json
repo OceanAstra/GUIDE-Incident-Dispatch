@@ -1,0 +1,21 @@
+{
+  "primary": "OCC_021",
+  "support": [
+    "OCC_020",
+    "OCC_044"
+  ],
+  "crew": "CREW_EMERGENCY",
+  "engineer": "",
+  "escalation": "CRITICAL",
+  "actions": [
+    "立即隔离Falls Station",
+    "派遣自控工程师排查SCADA/DCS控制阀指令链路及阀门定位器反馈",
+    "派遣仪表工程师现场检查控制阀阀位反馈、定位器及控制信号",
+    "派遣电气仪表工配合检查供电、气源及接线",
+    "执行CPM报警复盘与SCADA日志分析",
+    "确认阀门全关到位后开展隔离与泄压",
+    "具备NDT条件的设备完成无损检测复测",
+    "评估恢复启动条件并制定试运方案"
+  ],
+  "confidence": 0.9
+}

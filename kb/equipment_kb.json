@@ -1,0 +1,1434 @@
+{
+  "version": "v2.0",
+  "description": "设备知识库 - 管道设备故障类型、诊断方法、SCADA报警关联（扩充版）",
+  "data_status": {
+    "overall": "主体框架基于SY/T 6069-2020和SY/T 7037-2016，待补充厂家私有报警码",
+    "authoritative_sources": [
+      "SY/T 6069-2020 油气管道仪表及自动化系统运行技术规范（设备故障分类）",
+      "SY/T 7037-2016 油气输送管道监控与数据采集(SCADA)系统安全防护规范（SCADA报警码体系）",
+      "API 610 离心泵标准（Centrifugal Pumps）",
+      "API 617 离心压缩机标准",
+      "API 618 往复压缩机标准",
+      "GB/T 19624-2019 在用含缺陷压力容器安全评定"
+    ],
+    "verified_content": [
+      "设备分类体系（管道/阀门/泵/压缩机/SCADA）符合SY/T 6069-2020",
+      "failure_modes列表基于API设备标准和GB/T 19624-2019",
+      "SCADA报警码前缀体系（PT/TT/FT/ZT/VT）符合SY/T 7037-2016"
+    ],
+    "unverified_content": [
+      "具体设备型号对应的厂家私有报警码（需各SCADA厂家资料）",
+      "各failure_mode的发生频率统计数据（待行业统计资料补充）"
+    ],
+    "citation_audit": {
+      "date": "2026-10-24",
+      "audit_type": "external verification against published standard texts",
+      "audit_report": "KB标准核验报告_L1.md（作者工作区）",
+      "verified_true": [
+        "GB 32167-2015 §6/§8/§7+§9",
+        "人社厅发〔2022〕26号",
+        "安监总管三〔2017〕138号",
+        "GB 50251-2015",
+        "API 1104/1169/579/610/617/618",
+        "ISO 9712/15156",
+        "职业大典 6-16-02-11/12"
+      ],
+      "corrected": {
+        "E1": "附录A.X→正文§7/§9",
+        "E2": "5.1.1/5.1.2→6.1.1/6.1.2",
+        "E3": "GB/T 39217-2020→SY/T 6069-2020",
+        "E4": "SY/T 10045-2016→SY/T 7037-2016",
+        "E5": "Q/SY 1234-2009删除",
+        "E6": "API 612→API 610",
+        "E7": "GB/T 19624名称修正",
+        "E8": "6.3.4条→§9.3",
+        "W1": "MBA智库删除",
+        "W2": "泛泛应急管理部引用删除",
+        "W3": "公开报道降级"
+      }
+    }
+  },
+  "equipment_categories": [
+    {
+      "category": "管道本体",
+      "description": "干线管道、支线管道、弯头、焊缝等管体构件",
+      "components": [
+        {
+          "code": "PIPE_MAIN",
+          "name": "主管道",
+          "failure_modes": [
+            {
+              "code": "FM_EXT_CORR",
+              "name": "外腐蚀",
+              "severity_range": [
+                2,
+                4
+              ],
+              "典型检测方法": "DCVG/PCM外检测"
+            },
+            {
+              "code": "FM_INT_CORR",
+              "name": "内腐蚀",
+              "severity_range": [
+                2,
+                4
+              ],
+              "典型检测方法": "智能球内检测"
+            },
+            {
+              "code": "FM_SCC",
+              "name": "应力腐蚀开裂",
+              "severity_range": [
+                4,
+                5
+              ],
+              "典型检测方法": "MT/PT裂纹检测"
+            },
+            {
+              "code": "FM_FATIGUE",
+              "name": "疲劳裂纹扩展",
+              "severity_range": [
+                4,
+                5
+              ],
+              "典型检测方法": "UT/MT裂纹检测"
+            },
+            {
+              "code": "FM_OVER_PRESS",
+              "name": "超压屈曲",
+              "severity_range": [
+                4,
+                5
+              ],
+              "典型检测方法": "几何变形检测+应力分析"
+            },
+            {
+              "code": "FM_TPD",
+              "name": "第三方破坏变形",
+              "severity_range": [
+                2,
+                4
+              ],
+              "典型检测方法": "IMU内检测"
+            }
+          ],
+          "indicators": [
+            "压力波动",
+            "流量异常",
+            "阴极保护电流异常",
+            "压差异常"
+          ],
+          "scada_alarm_types": [
+            "PT_LL",
+            "PT_HH",
+            "FT_LL",
+            "FT_HH"
+          ]
+        },
+        {
+          "code": "PIPE_WELD",
+          "name": "焊缝",
+          "failure_modes": [
+            {
+              "code": "FM_WELD_DEF",
+              "name": "焊接缺陷（未熔合/夹渣/气孔）",
+              "severity_range": [
+                2,
+                4
+              ],
+              "典型检测方法": "RT/UT无损检测"
+            },
+            {
+              "code": "FM_WELD_CRACK",
+              "name": "焊缝裂纹",
+              "severity_range": [
+                4,
+                5
+              ],
+              "典型检测方法": "MT/PT/UT"
+            },
+            {
+              "code": "FM_WELD_CORR",
+              "name": "焊缝腐蚀",
+              "severity_range": [
+                2,
+                3
+              ],
+              "典型检测方法": "超声波壁厚测量"
+            }
+          ],
+          "indicators": [
+            "内检测异常信号",
+            "超声回波异常",
+            "壁厚异常"
+          ],
+          "scada_alarm_types": [
+            "PT_LL",
+            "FT_LL"
+          ]
+        },
+        {
+          "code": "PIPE_BEND",
+          "name": "弯管/弯头",
+          "failure_modes": [
+            {
+              "code": "FM_BEND_CORR",
+              "name": "冲刷腐蚀",
+              "severity_range": [
+                2,
+                3
+              ],
+              "典型检测方法": "壁厚测量"
+            },
+            {
+              "code": "FM_BEND_DEFORM",
+              "name": "几何变形",
+              "severity_range": [
+                2,
+                4
+              ],
+              "典型检测方法": "IMU内检测"
+            },
+            {
+              "code": "FM_BEND_SCC",
+              "name": "弯管应力腐蚀",
+              "severity_range": [
+                4,
+                5
+              ],
+              "典型检测方法": "MT/PT"
+            }
+          ],
+          "indicators": [
+            "壁厚异常",
+            "几何变形",
+            "压力波动"
+          ],
+          "scada_alarm_types": [
+            "PT_HH",
+            "PT_LL"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "阀门",
+      "description": "截断阀、调节阀、止回阀、安全阀等",
+      "components": [
+        {
+          "code": "VALVE_BALL",
+          "name": "球阀",
+          "failure_modes": [
+            {
+              "code": "FM_BALL_SEAL",
+              "name": "密封面磨损/老化",
+              "severity_range": [
+                2,
+                3
+              ],
+              "典型检测方法": "密封性能测试"
+            },
+            {
+              "code": "FM_BALL_ACT",
+              "name": "执行机构故障",
+              "severity_range": [
+                2,
+                4
+              ],
+              "典型检测方法": "功能测试"
+            },
+            {
+              "code": "FM_BALL_STEM",
+              "name": "阀杆泄漏",
+              "severity_range": [
+                2,
+                3
+              ],
+              "典型检测方法": "外观检查+气体检测"
+            },
+            {
+              "code": "FM_BALL_STUCK",
+              "name": "球体卡滞",
+              "severity_range": [
+                3,
+                4
+              ],
+              "典型检测方法": "开关测试"
+            }
+          ],
+          "indicators": [
+            "SCADA报警-阀位异常",
+            "密封面泄漏",
+            "阀杆处气体检测报警"
+          ],
+          "scada_alarm_types": [
+            "VLV_POS",
+            "VLV_FAL"
+          ]
+        },
+        {
+          "code": "VALVE_GATE",
+          "name": "闸阀",
+          "failure_modes": [
+            {
+              "code": "FM_GATE_STUCK",
+              "name": "阀板卡滞",
+              "severity_range": [
+                2,
+                4
+              ],
+              "典型检测方法": "开关测试"
+            },
+            {
+              "code": "FM_GATE_WEAR",
+              "name": "密封面磨损",
+              "severity_range": [
+                2,
+                3
+              ],
+              "典型检测方法": "密封测试"
+            },
+            {
+              "code": "FM_GATE_BEND",
+              "name": "阀杆弯曲",
+              "severity_range": [
+                3,
+                4
+              ],
+              "典型检测方法": "阀杆直线度检测"
+            }
+          ],
+          "indicators": [
+            "开关不到位",
+            "内漏",
+            "阀位反馈异常"
+          ],
+          "scada_alarm_types": [
+            "VLV_POS",
+            "VLV_FAL"
+          ]
+        },
+        {
+          "code": "VALVE_CHECK",
+          "name": "止回阀",
+          "failure_modes": [
+            {
+              "code": "FM_CHECK_STUCK",
+              "name": "阀芯卡滞",
+              "severity_range": [
+                2,
+                3
+              ],
+              "典型检测方法": "开启压力测试"
+            },
+            {
+              "code": "FM_CHECK_SPRING",
+              "name": "弹簧失效",
+              "severity_range": [
+                2,
+                3
+              ],
+              "典型检测方法": "弹簧刚度测试"
+            },
+            {
+              "code": "FM_CHECK_LEAK",
+              "name": "密封失效",
+              "severity_range": [
+                2,
+                4
+              ],
+              "典型检测方法": "密封性试验"
+            }
+          ],
+          "indicators": [
+            "倒流报警",
+            "振动异常",
+            "噪声异常"
+          ],
+          "scada_alarm_types": [
+            "FT_REV",
+            "PT_HH"
+          ]
+        },
+        {
+          "code": "VALVE_SAFETY",
+          "name": "安全阀",
+          "failure_modes": [
+            {
+              "code": "FM_SAFETY_STUCK",
+              "name": "阀芯卡滞无法开启",
+              "severity_range": [
+                4,
+                5
+              ],
+              "典型检测方法": "校验台测试"
+            },
+            {
+              "code": "FM_SAFETY_LEAK",
+              "name": "密封面泄漏",
+              "severity_range": [
+                2,
+                3
+              ],
+              "典型检测方法": "密封测试"
+            },
+            {
+              "code": "FM_SAFETY_SET",
+              "name": "整定压力偏差",
+              "severity_range": [
+                3,
+                4
+              ],
+              "典型检测方法": "校验"
+            }
+          ],
+          "indicators": [
+            "超压时未起跳",
+            "密封面泄漏",
+            "整定压力偏差"
+          ],
+          "scada_alarm_types": [
+            "PT_HH",
+            "PT_HHL"
+          ]
+        },
+        {
+          "code": "VALVE_CONTROL",
+          "name": "调压阀",
+          "failure_modes": [
+            {
+              "code": "FM_RTR_STUCK",
+              "name": "阀芯堵塞/卡滞",
+              "severity_range": [
+                2,
+                3
+              ],
+              "典型检测方法": "功能测试"
+            },
+            {
+              "code": "FM_RTR_REG",
+              "name": "调节精度下降",
+              "severity_range": [
+                2,
+                3
+              ],
+              "典型检测方法": "调压精度测试"
+            },
+            {
+              "code": "FM_RTR_LEAK",
+              "name": "阀体泄漏",
+              "severity_range": [
+                3,
+                4
+              ],
+              "典型检测方法": "外观检查+气体检测"
+            }
+          ],
+          "indicators": [
+            "出口压力波动",
+            "SCADA压力越限报警",
+            "流量异常"
+          ],
+          "scada_alarm_types": [
+            "PT_LL",
+            "PT_HH",
+            "RTR_POS"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "泵站设备",
+      "description": "输油泵、给油泵、电动泵等",
+      "components": [
+        {
+          "code": "PUMP_CEN",
+          "name": "离心泵",
+          "failure_modes": [
+            {
+              "code": "FM_PUMP_BRG",
+              "name": "轴承损坏",
+              "severity_range": [
+                2,
+                4
+              ],
+              "典型检测方法": "振动分析+温度监测"
+            },
+            {
+              "code": "FM_PUMP_SEAL",
+              "name": "机械密封泄漏",
+              "severity_range": [
+                2,
+                3
+              ],
+              "典型检测方法": "密封腔压力监测"
+            },
+            {
+              "code": "FM_PUMP_IMP",
+              "name": "叶轮腐蚀/气蚀",
+              "severity_range": [
+                2,
+                4
+              ],
+              "典型检测方法": "性能曲线对比"
+            },
+            {
+              "code": "FM_PUMP_CAV",
+              "name": "气蚀",
+              "severity_range": [
+                3,
+                4
+              ],
+              "典型检测方法": "振动分析+噪声监测"
+            },
+            {
+              "code": "FM_PUMP_VIB",
+              "name": "振动超标",
+              "severity_range": [
+                2,
+                4
+              ],
+              "典型检测方法": "振动频谱分析"
+            }
+          ],
+          "indicators": [
+            "振动超标",
+            "温度升高",
+            "流量下降",
+            "压力波动",
+            "电流异常"
+          ],
+          "scada_alarm_types": [
+            "VT_HH",
+            "TT_HH",
+            "FT_LL",
+            "PUMP_RUN"
+          ]
+        },
+        {
+          "code": "PUMP_REC",
+          "name": "往复泵",
+          "failure_modes": [
+            {
+              "code": "FM_REC_PISTON",
+              "name": "活塞环磨损",
+              "severity_range": [
+                2,
+                3
+              ],
+              "典型检测方法": "排出压力监测"
+            },
+            {
+              "code": "FM_REC_VALVE",
+              "name": "阀片失效",
+              "severity_range": [
+                2,
+                3
+              ],
+              "典型检测方法": "流量脉动分析"
+            },
+            {
+              "code": "FM_REC_SEAL",
+              "name": "密封泄漏",
+              "severity_range": [
+                2,
+                3
+              ],
+              "典型检测方法": "密封腔检查"
+            }
+          ],
+          "indicators": [
+            "流量脉动",
+            "异响",
+            "温度升高",
+            "排出压力波动"
+          ],
+          "scada_alarm_types": [
+            "FT_LL",
+            "TT_HH",
+            "PT_HH"
+          ]
+        },
+        {
+          "code": "MTR_MOTOR",
+          "name": "电动机",
+          "failure_modes": [
+            {
+              "code": "FM_MTR_BRG",
+              "name": "轴承损坏",
+              "severity_range": [
+                2,
+                4
+              ],
+              "典型检测方法": "振动分析"
+            },
+            {
+              "code": "FM_MTR_WND",
+              "name": "绕组过热/绝缘老化",
+              "severity_range": [
+                3,
+                5
+              ],
+              "典型检测方法": "温度监测+绝缘电阻测试"
+            },
+            {
+              "code": "FM_MTR_CURR",
+              "name": "电流异常",
+              "severity_range": [
+                2,
+                4
+              ],
+              "典型检测方法": "电机电流监测"
+            }
+          ],
+          "indicators": [
+            "电流异常",
+            "温度报警",
+            "振动超标",
+            "绝缘报警"
+          ],
+          "scada_alarm_types": [
+            "MTR_CURR_HH",
+            "TT_HH",
+            "VT_HH"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "压气站设备",
+      "description": "离心压缩机、往复压缩机、燃气轮机等",
+      "components": [
+        {
+          "code": "COMP_REC",
+          "name": "往复压缩机",
+          "failure_modes": [
+            {
+              "code": "FM_COMP_REC_PISTON",
+              "name": "活塞杆断裂",
+              "severity_range": [
+                4,
+                5
+              ],
+              "典型检测方法": "振动监测+位移监测"
+            },
+            {
+              "code": "FM_COMP_REC_VALVE",
+              "name": "气阀失效",
+              "severity_range": [
+                2,
+                3
+              ],
+              "典型检测方法": "级间压力分析"
+            },
+            {
+              "code": "FM_COMP_REC_PACK",
+              "name": "填料函泄漏",
+              "severity_range": [
+                2,
+                3
+              ],
+              "典型检测方法": "气体检测"
+            },
+            {
+              "code": "FM_COMP_REC_RING",
+              "name": "活塞环磨损",
+              "severity_range": [
+                2,
+                3
+              ],
+              "典型检测方法": "排气温度分析"
+            }
+          ],
+          "indicators": [
+            "振动超标",
+            "温度异常",
+            "功率波动",
+            "异常噪声",
+            "填料函泄漏报警"
+          ],
+          "scada_alarm_types": [
+            "VT_HH",
+            "TT_HH",
+            "COMP_PWR",
+            "COMP_SURGE"
+          ]
+        },
+        {
+          "code": "COMP_CEN",
+          "name": "离心压缩机",
+          "failure_modes": [
+            {
+              "code": "FM_COMP_SURGE",
+              "name": "喘振",
+              "severity_range": [
+                3,
+                5
+              ],
+              "典型检测方法": "喘振监测系统"
+            },
+            {
+              "code": "FM_COMP_BRG",
+              "name": "轴承振动超标",
+              "severity_range": [
+                2,
+                4
+              ],
+              "典型检测方法": "振动频谱分析"
+            },
+            {
+              "code": "FM_COMP_SEAL",
+              "name": "密封失效",
+              "severity_range": [
+                3,
+                4
+              ],
+              "典型检测方法": "密封气监测"
+            },
+            {
+              "code": "FM_COMP_IMP",
+              "name": "叶轮腐蚀",
+              "severity_range": [
+                2,
+                4
+              ],
+              "典型检测方法": "性能曲线对比"
+            }
+          ],
+          "indicators": [
+            "流量波动",
+            "振动超标",
+            "喘振报警",
+            "功率波动"
+          ],
+          "scada_alarm_types": [
+            "COMP_SURGE",
+            "VT_HH",
+            "FT_LL",
+            "COMP_PWR"
+          ]
+        },
+        {
+          "code": "TURBINE_GAS",
+          "name": "燃气轮机",
+          "failure_modes": [
+            {
+              "code": "FM_TURB_OVER_TEMP",
+              "name": "涡轮超温",
+              "severity_range": [
+                4,
+                5
+              ],
+              "典型检测方法": "排气温度监测"
+            },
+            {
+              "code": "FM_TURB_VIB",
+              "name": "振动超标",
+              "severity_range": [
+                3,
+                5
+              ],
+              "典型检测方法": "振动监测"
+            },
+            {
+              "code": "FM_TURB_FLAME",
+              "name": "燃烧不稳定",
+              "severity_range": [
+                3,
+                4
+              ],
+              "典型检测方法": "火焰监测"
+            }
+          ],
+          "indicators": [
+            "排气温度异常升高",
+            "振动超标",
+            "熄火报警",
+            "转速波动"
+          ],
+          "scada_alarm_types": [
+            "TT_HH",
+            "VT_HH",
+            "TURB_FLAME",
+            "TURB_SPEED"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "电气设备",
+      "description": "变压器、断路器、电缆、UPS等",
+      "components": [
+        {
+          "code": "ELEC_TRANS",
+          "name": "电力变压器",
+          "failure_modes": [
+            {
+              "code": "FM_TRANS_OVER",
+              "name": "过载过热",
+              "severity_range": [
+                3,
+                4
+              ],
+              "典型检测方法": "油温监测+负荷监测"
+            },
+            {
+              "code": "FM_TRANS_BUZZ",
+              "name": "内部放电",
+              "severity_range": [
+                3,
+                5
+              ],
+              "典型检测方法": "油中溶解气体分析（DGA）"
+            },
+            {
+              "code": "FM_TRANS_BUSH",
+              "name": "套管故障",
+              "severity_range": [
+                3,
+                5
+              ],
+              "典型检测方法": "绝缘测试"
+            }
+          ],
+          "indicators": [
+            "油温异常",
+            "负荷越限",
+            "气体继电器动作",
+            "异响"
+          ],
+          "scada_alarm_types": [
+            "TT_HH",
+            "TRANS_GAS",
+            "ELEC_OVER"
+          ]
+        },
+        {
+          "code": "ELEC_CB",
+          "name": "高压断路器",
+          "failure_modes": [
+            {
+              "code": "FM_CB_FAIL",
+              "name": "无法分合闸",
+              "severity_range": [
+                3,
+                4
+              ],
+              "典型检测方法": "操作机构测试"
+            },
+            {
+              "code": "FM_CB_SF6",
+              "name": "SF6气体压力低",
+              "severity_range": [
+                3,
+                4
+              ],
+              "典型检测方法": "气体压力监测"
+            }
+          ],
+          "indicators": [
+            "分合闸失败",
+            "SF6气压低报警",
+            "控制回路断线"
+          ],
+          "scada_alarm_types": [
+            "CB_STAT",
+            "SF6_PRESS_LL"
+          ]
+        },
+        {
+          "code": "ELEC_CABLE",
+          "name": "电力电缆",
+          "failure_modes": [
+            {
+              "code": "FM_CABLE_AGE",
+              "name": "绝缘老化",
+              "severity_range": [
+                2,
+                4
+              ],
+              "典型检测方法": "绝缘电阻测试"
+            },
+            {
+              "code": "FM_CABLE_TEMP",
+              "name": "温度过高",
+              "severity_range": [
+                3,
+                4
+              ],
+              "典型检测方法": "红外测温"
+            }
+          ],
+          "indicators": [
+            "绝缘电阻下降",
+            "温度异常",
+            "局部放电信号"
+          ],
+          "scada_alarm_types": [
+            "CABLE_TEMP_HH"
+          ]
+        },
+        {
+          "code": "ELEC_UPS",
+          "name": "UPS不间断电源",
+          "failure_modes": [
+            {
+              "code": "FM_UPS_BATT",
+              "name": "蓄电池容量不足",
+              "severity_range": [
+                2,
+                3
+              ],
+              "典型检测方法": "蓄电池容量测试"
+            },
+            {
+              "code": "FM_UPS_INV",
+              "name": "逆变器故障",
+              "severity_range": [
+                3,
+                4
+              ],
+              "典型检测方法": "切换测试"
+            }
+          ],
+          "indicators": [
+            "市电中断时无法切换",
+            "蓄电池电压低",
+            "逆变器故障报警"
+          ],
+          "scada_alarm_types": [
+            "UPS_STAT",
+            "UPS_BATT_LL"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "SCADA系统",
+      "description": "数据采集与监控系统相关设备",
+      "components": [
+        {
+          "code": "SCADA_RTU",
+          "name": "RTU远程终端单元",
+          "failure_modes": [
+            {
+              "code": "FM_RTU_COMM",
+              "name": "通信中断",
+              "severity_range": [
+                2,
+                4
+              ],
+              "典型检测方法": "通信链路检测"
+            },
+            {
+              "code": "FM_RTU_MOD",
+              "name": "采集模块故障",
+              "severity_range": [
+                2,
+                3
+              ],
+              "典型检测方法": "模块自检"
+            },
+            {
+              "code": "FM_RTU_PWR",
+              "name": "电源故障",
+              "severity_range": [
+                3,
+                4
+              ],
+              "典型检测方法": "电源电压监测"
+            }
+          ],
+          "indicators": [
+            "数据中断",
+            "SCADA通信链路故障",
+            "某站数据全部消失"
+          ],
+          "scada_alarm_types": [
+            "RTU_COMM_FAIL",
+            "RTU_PWR_FAIL"
+          ]
+        },
+        {
+          "code": "SCADA_PLC",
+          "name": "PLC可编程控制器",
+          "failure_modes": [
+            {
+              "code": "FM_PLC_CPU",
+              "name": "CPU故障",
+              "severity_range": [
+                3,
+                5
+              ],
+              "典型检测方法": "CPU自检+看门狗"
+            },
+            {
+              "code": "FM_PLC_IO",
+              "name": "I/O模块故障",
+              "severity_range": [
+                2,
+                4
+              ],
+              "典型检测方法": "模块状态监测"
+            },
+            {
+              "code": "FM_PLC_COMM",
+              "name": "通信故障",
+              "severity_range": [
+                2,
+                4
+              ],
+              "典型检测方法": "通信链路诊断"
+            }
+          ],
+          "indicators": [
+            "逻辑控制失效",
+            "报警失控",
+            "某功能块数据异常"
+          ],
+          "scada_alarm_types": [
+            "PLC_CPU_FAIL",
+            "PLC_IO_FAIL",
+            "PLC_COMM_FAIL"
+          ]
+        },
+        {
+          "code": "SCADA_SRV",
+          "name": "SCADA服务器",
+          "failure_modes": [
+            {
+              "code": "FM_SRV_SW",
+              "name": "软件崩溃",
+              "severity_range": [
+                3,
+                4
+              ],
+              "典型检测方法": "进程监控"
+            },
+            {
+              "code": "FM_SRV_DB",
+              "name": "数据库损坏",
+              "severity_range": [
+                3,
+                4
+              ],
+              "典型检测方法": "数据库一致性检查"
+            },
+            {
+              "code": "FM_SRV_NET",
+              "name": "网络中断",
+              "severity_range": [
+                3,
+                4
+              ],
+              "典型检测方法": "网络连通性检测"
+            }
+          ],
+          "indicators": [
+            "监控失效",
+            "数据丢失",
+            "客户端无法连接"
+          ],
+          "scada_alarm_types": [
+            "SRV_DOWN",
+            "SRV_DB_ERR",
+            "SRV_NET_ERR"
+          ]
+        },
+        {
+          "code": "SCADA_HMI",
+          "name": "HMI人机界面",
+          "failure_modes": [
+            {
+              "code": "FM_HMI_FREEZE",
+              "name": "画面冻结",
+              "severity_range": [
+                2,
+                3
+              ],
+              "典型检测方法": "画面刷新监测"
+            },
+            {
+              "code": "FM_HMI_ALARM",
+              "name": "报警列表异常",
+              "severity_range": [
+                2,
+                3
+              ],
+              "典型检测方法": "报警确认测试"
+            }
+          ],
+          "indicators": [
+            "画面不刷新",
+            "报警列表缺失",
+            "操作无响应"
+          ],
+          "scada_alarm_types": [
+            "HMI_FREEZE",
+            "ALM_ACK_FAIL"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "阴极保护设备",
+      "description": "阴极保护系统相关设备",
+      "components": [
+        {
+          "code": "CP_CURR",
+          "name": "阴极保护电源（整流器）",
+          "failure_modes": [
+            {
+              "code": "FM_CP_RECT",
+              "name": "整流器故障",
+              "severity_range": [
+                2,
+                3
+              ],
+              "典型检测方法": "输出电流/电压监测"
+            },
+            {
+              "code": "FM_CP_OVER",
+              "name": "过保护（管地电位过负）",
+              "severity_range": [
+                2,
+                3
+              ],
+              "典型检测方法": "管地电位测量"
+            },
+            {
+              "code": "FM_CP_UND",
+              "name": "欠保护（管地电位不足）",
+              "severity_range": [
+                2,
+                4
+              ],
+              "典型检测方法": "CIPS密间距电位测量"
+            }
+          ],
+          "indicators": [
+            "输出电流为零",
+            "管地电位偏离正常范围",
+            "设备报警"
+          ],
+          "scada_alarm_types": [
+            "CP_CURR_LL",
+            "CP_POT_UND",
+            "CP_POT_OVR"
+          ]
+        },
+        {
+          "code": "CP_AB",
+          "name": "辅助阳极地床",
+          "failure_modes": [
+            {
+              "code": "FM_AB_DEC",
+              "name": "阳极地床接地电阻增大",
+              "severity_range": [
+                2,
+                3
+              ],
+              "典型检测方法": "接地电阻测试"
+            },
+            {
+              "code": "FM_AB_CONS",
+              "name": "阳极消耗殆尽",
+              "severity_range": [
+                2,
+                3
+              ],
+              "典型检测方法": "输出电流监测"
+            }
+          ],
+          "indicators": [
+            "输出电流下降",
+            "接地电阻升高",
+            "阳极地床电位异常"
+          ],
+          "scada_alarm_types": [
+            "CP_CURR_LL",
+            "CP_RES_HH"
+          ]
+        },
+        {
+          "code": "CP_MM",
+          "name": "测试桩/监测装置",
+          "failure_modes": [
+            {
+              "code": "FM_MM_BROKEN",
+              "name": "测试桩断线",
+              "severity_range": [
+                2,
+                3
+              ],
+              "典型检测方法": "导线通断测试"
+            },
+            {
+              "code": "FM_MM_METER",
+              "name": "智能测试桩采集器故障",
+              "severity_range": [
+                2,
+                3
+              ],
+              "典型检测方法": "通信状态检查"
+            }
+          ],
+          "indicators": [
+            "某测试桩数据中断",
+            "管地电位无数据"
+          ],
+          "scada_alarm_types": [
+            "MM_COMM_FAIL",
+            "MM_DATA_MISS"
+          ]
+        }
+      ]
+    }
+  ],
+  "scada_alarm_codes": {
+    "description": "基于SY/T 7037-2016的SCADA报警码体系；厂家私有报警码需补充",
+    "pressure_transmitters": {
+      "PT_LL": {
+        "description": "压力低低报警",
+        "severity": 4,
+        "可能的故障": "泄漏/堵塞/仪表故障"
+      },
+      "PT_L": {
+        "description": "压力低报警",
+        "severity": 3,
+        "可能的故障": "流量减少/仪表故障"
+      },
+      "PT_H": {
+        "description": "压力高报警",
+        "severity": 3,
+        "可能的故障": "调压阀故障/憋压"
+      },
+      "PT_HH": {
+        "description": "压力高高报警",
+        "severity": 5,
+        "可能的故障": "安全阀未起跳/严重超压"
+      },
+      "PT_HHL": {
+        "description": "压力超高连锁",
+        "severity": 5,
+        "可能的故障": "压缩机出口超压"
+      }
+    },
+    "temperature_transmitters": {
+      "TT_L": {
+        "description": "温度低报警",
+        "severity": 2,
+        "可能的故障": "介质温度低/仪表故障"
+      },
+      "TT_H": {
+        "description": "温度高报警",
+        "severity": 3,
+        "可能的故障": "冷却系统故障/轴承温度高"
+      },
+      "TT_HH": {
+        "description": "温度高高报警",
+        "severity": 5,
+        "可能的故障": "轴承温度严重超标/燃气轮机超温"
+      }
+    },
+    "flow_transmitters": {
+      "FT_LL": {
+        "description": "流量低低报警",
+        "severity": 4,
+        "可能的故障": "泵故障/严重泄漏/堵塞"
+      },
+      "FT_L": {
+        "description": "流量低报警",
+        "severity": 3,
+        "可能的故障": "泵效率下降/部分泄漏"
+      },
+      "FT_H": {
+        "description": "流量高报警",
+        "severity": 3,
+        "可能的故障": "调节阀故障/用户需求异常"
+      },
+      "FT_REV": {
+        "description": "反向流量报警",
+        "severity": 4,
+        "可能的故障": "止回阀失效/泵停运"
+      }
+    },
+    "level_transmitters": {
+      "ZT_LL": {
+        "description": "液位低低报警",
+        "severity": 4,
+        "可能的故障": "储罐液位过低/仪表故障"
+      },
+      "ZT_HH": {
+        "description": "液位高高报警",
+        "severity": 4,
+        "可能的故障": "储罐液位过高/溢流风险"
+      }
+    },
+    "vibration_transmitters": {
+      "VT_H": {
+        "description": "振动高报警",
+        "severity": 3,
+        "可能的故障": "轴承磨损/不平衡/气蚀"
+      },
+      "VT_HH": {
+        "description": "振动高高报警",
+        "severity": 5,
+        "可能的故障": "轴承损坏/压缩机喘振/叶轮故障"
+      }
+    },
+    "valve_alarms": {
+      "VLV_POS": {
+        "description": "阀位异常报警",
+        "severity": 3,
+        "可能的故障": "执行机构故障/阀杆卡滞/反馈信号丢失"
+      },
+      "VLV_FAL": {
+        "description": "阀门故障报警",
+        "severity": 3,
+        "可能的故障": "控制回路断路/电磁阀故障"
+      },
+      "RTR_POS": {
+        "description": "调压阀位置异常",
+        "severity": 3,
+        "可能的故障": "调压阀阀芯故障/控制器故障"
+      },
+      "SOV_CLOSE": {
+        "description": "安全截断阀关断报警",
+        "severity": 5,
+        "可能的故障": "ESD触发/安全联锁动作/泄漏检测"
+      }
+    },
+    "system_alarms": {
+      "LKD_ALM": {
+        "description": "泄漏检测报警",
+        "severity": 5,
+        "可能的故障": "检测到管道泄漏"
+      },
+      "ESD_ALM": {
+        "description": "紧急关断报警",
+        "severity": 5,
+        "可能的故障": "ESD系统触发"
+      },
+      "FIRE_ALM": {
+        "description": "火灾报警",
+        "severity": 5,
+        "可能的故障": "火焰探测器触发"
+      },
+      "GAS_ALM": {
+        "description": "可燃气体报警",
+        "severity": 5,
+        "可能的故障": "LEL超标/天然气泄漏"
+      },
+      "COMM_FAIL": {
+        "description": "通信失败",
+        "severity": 3,
+        "可能的故障": "RTU/光缆/网络故障"
+      },
+      "SYS_FAIL": {
+        "description": "系统故障",
+        "severity": 4,
+        "可能的故障": "SCADA服务器/PLC故障"
+      }
+    },
+    "pump_compressor_alarms": {
+      "PUMP_RUN": {
+        "description": "泵运行状态异常",
+        "severity": 3,
+        "可能的故障": "泵运行但流量为零/泵自动停机"
+      },
+      "COMP_SURGE": {
+        "description": "压缩机喘振报警",
+        "severity": 5,
+        "可能的故障": "离心压缩机喘振"
+      },
+      "COMP_PWR": {
+        "description": "压缩机功率异常",
+        "severity": 3,
+        "可能的故障": "压缩机负荷异常/故障"
+      },
+      "MTR_CURR_HH": {
+        "description": "电机电流过高",
+        "severity": 3,
+        "可能的故障": "电机过载/轴承故障"
+      }
+    },
+    "electrical_alarms": {
+      "TRANS_GAS": {
+        "description": "变压器气体继电器报警",
+        "severity": 4,
+        "可能的故障": "内部放电/过热"
+      },
+      "SF6_PRESS_LL": {
+        "description": "SF6气体压力低",
+        "severity": 3,
+        "可能的故障": "SF6泄漏/断路器故障"
+      },
+      "CB_STAT": {
+        "description": "断路器状态异常",
+        "severity": 3,
+        "可能的故障": "断路器无法分合闸"
+      },
+      "UPS_BATT_LL": {
+        "description": "UPS蓄电池电压低",
+        "severity": 2,
+        "可能的故障": "蓄电池老化/充电故障"
+      }
+    },
+    "cp_alarms": {
+      "CP_CURR_LL": {
+        "description": "阴极保护电流低",
+        "severity": 3,
+        "可能的故障": "整流器故障/阳极地床失效"
+      },
+      "CP_POT_UND": {
+        "description": "管地电位欠保护",
+        "severity": 3,
+        "可能的故障": "阴极保护不足/阳极消耗"
+      },
+      "CP_POT_OVR": {
+        "description": "管地电位过保护",
+        "severity": 2,
+        "可能的故障": "输出电流过大/干扰"
+      },
+      "CP_RES_HH": {
+        "description": "阳极地床接地电阻高",
+        "severity": 2,
+        "可能的故障": "阳极地床腐蚀/干燥"
+      },
+      "MM_COMM_FAIL": {
+        "description": "测试桩通信失败",
+        "severity": 2,
+        "可能的故障": "无线采集器故障/信号屏蔽"
+      },
+      "MM_DATA_MISS": {
+        "description": "监测数据缺失",
+        "severity": 2,
+        "可能的故障": "采集器故障/通信中断"
+      }
+    }
+  },
+  "alarm_priority_levels": {
+    "A1": {
+      "name": "紧急",
+      "description": "立即处理，可能造成人身伤害或设备严重损坏",
+      "auto_action": "启动应急预案/ESD"
+    },
+    "A2": {
+      "name": "高",
+      "description": "短时间内处理，可能影响管道运行安全",
+      "auto_action": "通知调度+现场确认"
+    },
+    "A3": {
+      "name": "中",
+      "description": "当日处理，不影响当前运行但需关注",
+      "auto_action": "通知值班人员"
+    },
+    "B1": {
+      "name": "低",
+      "description": "计划性处理，不紧急",
+      "auto_action": "纳入维护计划"
+    }
+  },
+  "last_updated": "2026-08-28"
+}

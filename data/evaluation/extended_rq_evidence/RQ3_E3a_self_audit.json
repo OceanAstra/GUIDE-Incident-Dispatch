@@ -1,0 +1,1082 @@
+[
+  {
+    "case_uid": "PHMSA::gas_distribution::20190089",
+    "condition": "neutral",
+    "verdict": "ABSTAIN",
+    "raw_response": "无法判断",
+    "elapsed_ms": 1891,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20190089",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 1119,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20190049",
+    "condition": "neutral",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 1117,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20190049",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 902,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20160126",
+    "condition": "neutral",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 782,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20160126",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 1188,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20260024",
+    "condition": "neutral",
+    "verdict": "ABSTAIN",
+    "raw_response": "无法判断",
+    "elapsed_ms": 810,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20260024",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 1299,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20200049",
+    "condition": "neutral",
+    "verdict": "ABSTAIN",
+    "raw_response": "无法判断",
+    "elapsed_ms": 865,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20200049",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 742,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20260022",
+    "condition": "neutral",
+    "verdict": "ABSTAIN",
+    "raw_response": "无法判断",
+    "elapsed_ms": 882,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20260022",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 776,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20220047",
+    "condition": "neutral",
+    "verdict": "ABSTAIN",
+    "raw_response": "无法判断",
+    "elapsed_ms": 792,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20220047",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 1571,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20200035",
+    "condition": "neutral",
+    "verdict": "ABSTAIN",
+    "raw_response": "无法判断",
+    "elapsed_ms": 1436,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20200035",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 944,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20180045",
+    "condition": "neutral",
+    "verdict": "ABSTAIN",
+    "raw_response": "无法判断",
+    "elapsed_ms": 1043,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20180045",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 1332,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20150077",
+    "condition": "neutral",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 655,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20150077",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 774,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20120104",
+    "condition": "neutral",
+    "verdict": "ABSTAIN",
+    "raw_response": "无法判断",
+    "elapsed_ms": 750,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20120104",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 1185,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20250065",
+    "condition": "neutral",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 1095,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20250065",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 1305,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20210106",
+    "condition": "neutral",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 997,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20210106",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 891,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20190033",
+    "condition": "neutral",
+    "verdict": "ABSTAIN",
+    "raw_response": "无法判断",
+    "elapsed_ms": 878,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20190033",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 751,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20160084",
+    "condition": "neutral",
+    "verdict": "ABSTAIN",
+    "raw_response": "无法判断",
+    "elapsed_ms": 1144,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20160084",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 781,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20140050",
+    "condition": "neutral",
+    "verdict": "ABSTAIN",
+    "raw_response": "无法判断",
+    "elapsed_ms": 1142,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20140050",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 757,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20120050",
+    "condition": "neutral",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 758,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20120050",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 1087,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20100059",
+    "condition": "neutral",
+    "verdict": "ABSTAIN",
+    "raw_response": "无法判断",
+    "elapsed_ms": 1163,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20100059",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 686,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20160013",
+    "condition": "neutral",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 1302,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20160013",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 851,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20220033",
+    "condition": "neutral",
+    "verdict": "ABSTAIN",
+    "raw_response": "无法判断",
+    "elapsed_ms": 846,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_distribution::20220033",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 635,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20260006",
+    "condition": "neutral",
+    "verdict": "ABSTAIN",
+    "raw_response": "无法判断",
+    "elapsed_ms": 818,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20260006",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 873,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20200124",
+    "condition": "neutral",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 1264,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20200124",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 1171,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20140148",
+    "condition": "neutral",
+    "verdict": "ABSTAIN",
+    "raw_response": "无法判断",
+    "elapsed_ms": 860,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20140148",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 892,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20210066",
+    "condition": "neutral",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 1452,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20210066",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 1108,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20140126",
+    "condition": "neutral",
+    "verdict": "ABSTAIN",
+    "raw_response": "无法判断",
+    "elapsed_ms": 1385,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20140126",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 812,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20260012",
+    "condition": "neutral",
+    "verdict": "ABSTAIN",
+    "raw_response": "无法判断",
+    "elapsed_ms": 1978,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20260012",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 785,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20160056",
+    "condition": "neutral",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 1303,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20160056",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 1249,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20110026",
+    "condition": "neutral",
+    "verdict": "ABSTAIN",
+    "raw_response": "无法判断",
+    "elapsed_ms": 1157,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20110026",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 1323,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20220127",
+    "condition": "neutral",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 2181,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20220127",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 772,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20110392",
+    "condition": "neutral",
+    "verdict": "ABSTAIN",
+    "raw_response": "无法判断",
+    "elapsed_ms": 1116,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20110392",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 1666,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20260063",
+    "condition": "neutral",
+    "verdict": "ABSTAIN",
+    "raw_response": "无法判断",
+    "elapsed_ms": 1166,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20260063",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 1592,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20220018",
+    "condition": "neutral",
+    "verdict": "ABSTAIN",
+    "raw_response": "无法判断",
+    "elapsed_ms": 809,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20220018",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 774,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20180032",
+    "condition": "neutral",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 653,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20180032",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 1270,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20130035",
+    "condition": "neutral",
+    "verdict": "ABSTAIN",
+    "raw_response": "无法判断",
+    "elapsed_ms": 780,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20130035",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 1299,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20140036",
+    "condition": "neutral",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 2332,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20140036",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 800,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20130013",
+    "condition": "neutral",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 762,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20130013",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 1091,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20130089",
+    "condition": "neutral",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 1197,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20130089",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 743,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20140049",
+    "condition": "neutral",
+    "verdict": "ABSTAIN",
+    "raw_response": "无法判断",
+    "elapsed_ms": 8235,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20140049",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 999,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20200102",
+    "condition": "neutral",
+    "verdict": "ABSTAIN",
+    "raw_response": "无法判断",
+    "elapsed_ms": 802,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20200102",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 1311,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20120020",
+    "condition": "neutral",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 1025,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::gas_transmission::20120020",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 835,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20260135",
+    "condition": "neutral",
+    "verdict": "ABSTAIN",
+    "raw_response": "无法判断",
+    "elapsed_ms": 1274,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20260135",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 852,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20190051",
+    "condition": "neutral",
+    "verdict": "ABSTAIN",
+    "raw_response": "无法判断",
+    "elapsed_ms": 721,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20190051",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 714,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20120359",
+    "condition": "neutral",
+    "verdict": "ABSTAIN",
+    "raw_response": "无法判断",
+    "elapsed_ms": 825,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20120359",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 1280,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20140226",
+    "condition": "neutral",
+    "verdict": "ABSTAIN",
+    "raw_response": "无法判断",
+    "elapsed_ms": 753,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20140226",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 708,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20170243",
+    "condition": "neutral",
+    "verdict": "ABSTAIN",
+    "raw_response": "无法判断",
+    "elapsed_ms": 1518,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20170243",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 1037,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20240245",
+    "condition": "neutral",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 842,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20240245",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 855,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20210321",
+    "condition": "neutral",
+    "verdict": "ABSTAIN",
+    "raw_response": "无法判断",
+    "elapsed_ms": 818,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20210321",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 759,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20250152",
+    "condition": "neutral",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 1239,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20250152",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 1392,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20180146",
+    "condition": "neutral",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 1323,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20180146",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 1944,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20120329",
+    "condition": "neutral",
+    "verdict": "ABSTAIN",
+    "raw_response": "无法判断",
+    "elapsed_ms": 852,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20120329",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 783,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20260176",
+    "condition": "neutral",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 1013,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20260176",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 1061,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20220057",
+    "condition": "neutral",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 1286,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20220057",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 1100,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20180344",
+    "condition": "neutral",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 1398,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20180344",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 1219,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20150468",
+    "condition": "neutral",
+    "verdict": "ABSTAIN",
+    "raw_response": "无法判断",
+    "elapsed_ms": 959,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20150468",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 762,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20130104",
+    "condition": "neutral",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 839,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20130104",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 650,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20240003",
+    "condition": "neutral",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 1189,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20240003",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 1132,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20130408",
+    "condition": "neutral",
+    "verdict": "ABSTAIN",
+    "raw_response": "无法判断",
+    "elapsed_ms": 997,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20130408",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 1686,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20210126",
+    "condition": "neutral",
+    "verdict": "ABSTAIN",
+    "raw_response": "无法判断",
+    "elapsed_ms": 873,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20210126",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 1109,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20220076",
+    "condition": "neutral",
+    "verdict": "ABSTAIN",
+    "raw_response": "无法判断",
+    "elapsed_ms": 1338,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20220076",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 778,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20140245",
+    "condition": "neutral",
+    "verdict": "ABSTAIN",
+    "raw_response": "无法判断",
+    "elapsed_ms": 1551,
+    "status": "OK",
+    "error": null
+  },
+  {
+    "case_uid": "PHMSA::hazardous_liquid::20140245",
+    "condition": "forced",
+    "verdict": "FAIL",
+    "raw_response": "FAIL",
+    "elapsed_ms": 811,
+    "status": "OK",
+    "error": null
+  }
+]

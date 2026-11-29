@@ -1,0 +1,22 @@
+{
+  "primary": "OCC_041",
+  "support": [
+    "OCC_016",
+    "OCC_037"
+  ],
+  "crew": "CREW_EMERGENCY",
+  "engineer": "OCC_046",
+  "escalation": "REQUIRED",
+  "actions": [
+    "立即派驻维抢修班组赶赴 Evansville, IN 47725 Windemere Drive 事故现场",
+    "封锁开挖作业区域，疏散现场非作业人员，切断可能受影响的天然气管段",
+    "协调 Centerpoint Indiana-Electric 及 Earley Electric 现场负责人确认地下燃气管线走向与受损范围",
+    "对疑似受损管段进行泄漏检测与压力评估，确认是否存在天然气泄漏",
+    "开挖暴露受损管道后进行目视检查与无损检测（NDT）评估第三方破坏程度",
+    "根据损伤评估结果执行临时封堵或永久修复方案",
+    "向 Indiana 811 调取事故区段地下管线定位记录，评估定位偏差责任",
+    "记录事故现场物证（挖掘机型号、作业许可、定位标记情况）用于后续调查与保险理赔",
+    "重新评估周边区域同类施工风险并向运行调度汇报"
+  ],
+  "confidence": 0.82
+}

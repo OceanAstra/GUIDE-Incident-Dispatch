@@ -1,0 +1,19 @@
+{
+  "order_id": "RQ1_021",
+  "phmsa_original": {
+    "dataset": "gas_transmission",
+    "report_number": "20260006",
+    "operator_name": "ANR PIPELINE CO",
+    "location_state": "",
+    "local_datetime": "12/25/2025 23:09",
+    "accident_cause": "EQUIPMENT FAILURE",
+    "unintentional_release": "89586",
+    "fatalities": 0,
+    "hospitalized": 0
+  },
+  "type": "FAULT_EQUIP",
+  "severity": 4,
+  "mechanism": "设备故障",
+  "description": "'NOTIFICATION FROM THE PUBLIC WAS RECEIVED OF A POSSIBLE RELEASE OF GAS AT 11:22 PM ON DECEMBER 25, 2025. FIRST RESPONDERS ARRIVED ONSITE AT 11:55 PM CST AND CONFIRMED GAS VENTING AT THE ANR-KEWASKUM, WISCONSIN COMPRESSOR STATION. UPON ARRIVAL AT THE SITE, THE TECHNICIAN CONFIRMED THE GAS RELEASE AND ESD OF THE COMPRESSOR STATION. IMMEDIATE ACTIONS WERE TAKEN TO ENSURE COMPRESSOR STATION SHUTDOWN, GAS WAS VENTED AND VALVES WERE CLOSED. LOCAL OFFICIALS EVACUATED RESIDENTS IN THE AREA. THE RELEASE WAS STOPPED",
+  "commodity": "NATURAL GAS"
+}

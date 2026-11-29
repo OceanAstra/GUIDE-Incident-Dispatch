@@ -1,0 +1,8 @@
+experiment,condition,runs,hard_counts,n,mean_rate,std_rate
+G3,B (grounding),3,8/8/6,30,0.2444,0.0314
+S0,determinism,3,0/10/0/10/0/10,10,0.0,0.0
+E4,M3 A,1,14/30,30,0.4667,0.0
+E4,M3 B,1,4/30,30,0.1333,0.0
+E4,Haiku A,1,4/30,30,0.1333,0.0
+E4,Haiku B,1,4/30,30,0.1333,0.0
+T4,Haiku trunc-300,1,13/60,60,0.2167,0.0

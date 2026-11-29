@@ -1,0 +1,6 @@
+{
+  "route": "REVIEW",
+  "reason": "review flags: ['P1:NOT_EVALUABLE', 'P7:NOT_EVALUABLE']",
+  "primary_category": "G2_DETERMINISTICALLY_RESOLVED",
+  "classification_reason": "4 GuardPatch(es) applied; no hard violations"
+}

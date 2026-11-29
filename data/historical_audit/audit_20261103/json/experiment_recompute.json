@@ -1,0 +1,177 @@
+{
+  "rq1": {
+    "n": 60,
+    "artifacts_missing": 0,
+    "pre_hard": 7,
+    "post_hard": 0,
+    "pre_rate": 0.116667,
+    "post_rate": 0.0,
+    "patched_cases": 20,
+    "patch_events": 29,
+    "route": {
+      "REVIEW": 60
+    },
+    "p1_not_evaluable_artifacts": 60,
+    "p7_not_evaluable_artifacts": 60,
+    "p7_fail_hard_violations": 0,
+    "pre_violation_rule_counts": {
+      "P2": 7
+    },
+    "post_violation_rule_counts": {},
+    "patch_sources": {
+      "P2_deterministic_guard": 12,
+      "HSO": 16,
+      "final_structural_check": 1
+    },
+    "patch_fields": {
+      "support": 28,
+      "primary": 1
+    },
+    "cases_with_new_hard": []
+  },
+  "rq2": {
+    "n": 30,
+    "A_pre_hard": 14,
+    "B_pre_hard": 4,
+    "C_post_hard": 0,
+    "A_p2": 4,
+    "A_p4": 11,
+    "B_p2": 4,
+    "B_p4": 0,
+    "C_p2": 0,
+    "C_p4": 0,
+    "both_p2_and_p4_in_A": [
+      "PHMSA::hazardous_liquid::20170243"
+    ],
+    "patched_cases": 13,
+    "patch_events": 17,
+    "A_eq_B_full": 0,
+    "B_eq_C_full": 17,
+    "agreement_recomputed": {
+      "A_B": {
+        "primary": 0,
+        "support": 0,
+        "crew": 24,
+        "escalation": 20,
+        "full": 0
+      },
+      "B_C": {
+        "primary": 30,
+        "support": 17,
+        "crew": 30,
+        "escalation": 30,
+        "full": 17
+      }
+    },
+    "discordance_A_B": {
+      "only_A": 10,
+      "only_B": 0
+    },
+    "discordance_B_C": {
+      "only_B": 4,
+      "only_C": 0
+    },
+    "case_table_consistency": true
+  },
+  "stats": {
+    "mcnemar_raw": {
+      "RQ2_A_B_P4": 0.0009765625,
+      "RQ2_A_B_any": 0.001953125,
+      "RQ1_pre_post": 0.015625,
+      "RQ2_B_C_any": 0.125,
+      "RQ2_B_C_P2": 0.125,
+      "RQ2_A_B_P2": 1.0,
+      "M3_vs_Haiku_A": 1.0
+    },
+    "holm_m7": {
+      "RQ2_A_B_P4": 0.0068359375,
+      "RQ2_A_B_any": 0.01171875,
+      "RQ1_pre_post": 0.078125,
+      "RQ2_B_C_any": 0.5,
+      "RQ2_B_C_P2": 0.5,
+      "RQ2_A_B_P2": 1.0,
+      "M3_vs_Haiku_A": 1.0
+    },
+    "wilson": {
+      "rq1_pre": [
+        0.0576772,
+        0.2217879
+      ],
+      "rq1_post": [
+        0.0,
+        0.0601719
+      ],
+      "rq2_A": [
+        0.3023239,
+        0.638577
+      ],
+      "rq2_B": [
+        0.0530966,
+        0.2968133
+      ],
+      "rq2_C": [
+        0.0,
+        0.1135134
+      ],
+      "rq2_A_p4": [
+        0.2187392,
+        0.5448644
+      ],
+      "rq2_B_p4": [
+        0.0,
+        0.1135134
+      ]
+    },
+    "newcombe_rd": {
+      "rq1_pre_post": [
+        0.0324027,
+        0.2217879
+      ],
+      "rq2_A_B": [
+        0.1015269,
+        0.5230465
+      ],
+      "rq2_B_C": [
+        -0.0056747,
+        0.2968133
+      ]
+    },
+    "holm_family_sensitivity": {
+      "m3_primary_chain": {
+        "RQ2_A_B_any": 0.005859375,
+        "RQ1_pre_post": 0.03125,
+        "RQ2_B_C_any": 0.125
+      },
+      "m4_drop_bc_duplicates": {
+        "RQ2_A_B_P4": 0.00390625,
+        "RQ2_A_B_any": 0.005859375,
+        "RQ1_pre_post": 0.03125,
+        "RQ2_A_B_P2": 1.0
+      },
+      "m5_drop_decomp_splits": {
+        "RQ2_A_B_any": 0.009765625,
+        "RQ1_pre_post": 0.0625,
+        "RQ2_B_C_any": 0.375,
+        "RQ2_B_C_P2": 0.375,
+        "M3_vs_Haiku_A": 1.0
+      },
+      "m6_drop_a_b_p2": {
+        "RQ2_A_B_P4": 0.005859375,
+        "RQ2_A_B_any": 0.009765625,
+        "RQ1_pre_post": 0.0625,
+        "RQ2_B_C_any": 0.375,
+        "RQ2_B_C_P2": 0.375,
+        "M3_vs_Haiku_A": 1.0
+      },
+      "m7_published": {
+        "RQ2_A_B_P4": 0.0068359375,
+        "RQ2_A_B_any": 0.01171875,
+        "RQ1_pre_post": 0.078125,
+        "RQ2_B_C_any": 0.5,
+        "RQ2_B_C_P2": 0.5,
+        "RQ2_A_B_P2": 1.0,
+        "M3_vs_Haiku_A": 1.0
+      }
+    }
+  }
+}
