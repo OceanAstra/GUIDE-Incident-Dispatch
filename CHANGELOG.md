@@ -2,6 +2,11 @@
 
 All notable releases of `GUIDE-Incident-Dispatch` are documented here.
 
+## [Unreleased]
+### Documentation
+- Align public terminology with the current manuscript, streamline the demo guide and clarify evidence scope.
+- Preserve historical source, data, interfaces and release metadata.
+
 ## [1.0.0] - 2026-11-29
 ### Added
 - **Version-separated deterministic engines**: `src/frozen_for_reported_RQs/` (`frozen vNext`, byte-verified against `expected_tables/frozen_source_hashes.json`) and `src/R26_v2_release/` (`R26 v2`, closing boundary paths `F1–F5` plus shared-instance state isolation `F2b`).

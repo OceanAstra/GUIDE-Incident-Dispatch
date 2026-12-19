@@ -7,8 +7,8 @@ GUIDE (*Grounded, Uncertainty-aware Incident Dispatch with Enforcement*) is an *
 
 | Version | Tree | Status |
 |---|---|---|
-| `R26 v2` | `src/R26_v2_release/` | Recommended for live deployment & boundary safety hardening |
-| `frozen vNext` | `src/frozen_for_reported_RQs/` | Preserved unchanged for historical paper reproducibility |
+| Hardened (`R26 v2`) | `src/R26_v2_release/` | Recommended for interactive evaluation and boundary safety testing |
+| Base (`frozen vNext`) | `src/frozen_for_reported_RQs/` | Preserved unchanged for historical paper reproducibility |
 
 ## Reporting a Vulnerability or Safety Edge Case
 If you discover a safety-rule bypass, schema-validation issue, or data-privacy concern:

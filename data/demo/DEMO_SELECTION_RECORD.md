@@ -6,8 +6,7 @@
 cohort that the reported RQ2 result used. They exist so a reviewer can load the KB,
 run Guard → Verifier → Router and inspect the output structure **without any API key**.
 
-`data/demo/` is a smoke test only. It is **not** a result denominator, and no number in
-the paper is computed from it. Paper statistics are recomputed from
+The demo supports rapid workflow validation. Reported experimental statistics use the evaluation cohorts in
 `data/evaluation/` and `results/frozen_outputs/`.
 
 ## Selection rule (declared before looking at any model output)
@@ -20,7 +19,7 @@ the paper is computed from it. Paper statistics are recomputed from
 - **R2 — severity-5 branch coverage.** Additionally include one severity-5 case for
   FAULT_LEAK and one for FAULT_HIT, alphabetically first among that type/severity.
 
-No model output, Guard verdict or route was consulted when selecting.
+Selection uses incident attributes independently of model outputs, Guard verdicts and routes.
 
 ## Outcome of applying the rule
 
@@ -33,7 +32,7 @@ No model output, Guard verdict or route was consulted when selecting.
 | PHMSA::gas_transmission::20140148 | FAULT_EQUIP | 4 | R1_fault_type_coverage |
 | PHMSA::gas_distribution::20160126 | FAULT_HIT | 5 | R2_severity5_branch_coverage |
 
-## Disclosed gaps
+## Coverage and complementary tests
 
 - **No severity-5 FAULT_LEAK case is included.** The R24 cohort contains no
   severity-5 FAULT_LEAK at all (its FAULT_LEAK severities are 1, 3 and 4), so R2 could
@@ -42,5 +41,5 @@ No model output, Guard verdict or route was consulted when selecting.
   Consequence for the smoke test: the `severity == 5 AND FAULT_LEAK` HSO mandatory-roster
   branch (which forces `OCC_029` into the primary seat) is exercised only by the R25
   contract scenarios, not by the demo set.
-- Two of six cases share `gas_distribution`; this is the consequence of letting
+- Five of six cases use `gas_distribution`; this is the consequence of letting
   fault-type coverage outrank dataset variety, as declared above.
