@@ -1,0 +1,42 @@
+{
+  "synthetic_input": {
+    "order_id": "R27_SYNTHETIC",
+    "phmsa_original": {
+      "dataset": "synthetic",
+      "report_number": "R27-000"
+    },
+    "type": "FAULT_LEAK",
+    "severity": 5,
+    "mechanism": "腐蚀",
+    "commodity": "NATURAL GAS",
+    "description": "SYNTHETIC PROBE — not a field record."
+  },
+  "work_order_fields": [
+    "case_uid",
+    "coated_status",
+    "commodity",
+    "component_importance",
+    "cp_status",
+    "description",
+    "geographic_context",
+    "has_ffs_trigger",
+    "legacy_order_id",
+    "mechanism",
+    "pipe_age",
+    "pressure_ratio",
+    "severity",
+    "type"
+  ],
+  "resource_fields_present": [],
+  "prompt_render_has_resource_keys": [],
+  "system_prompt_mentions_staff_or_availability": false,
+  "guarded_models_fields": [
+    "primary",
+    "support",
+    "crew",
+    "engineer",
+    "escalation",
+    "actions",
+    "confidence"
+  ]
+}

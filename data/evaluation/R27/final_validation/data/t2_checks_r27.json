@@ -1,0 +1,285 @@
+{
+  "boundary": {
+    "frozen": {
+      "n": 22,
+      "pass": 7,
+      "rows": [
+        {
+          "test_id": "empty_primary_support_nonempty",
+          "expected": "not ACCEPT/REVIEW",
+          "route": "ACCEPT",
+          "pass_": false
+        },
+        {
+          "test_id": "empty_primary_empty_support",
+          "expected": "not ACCEPT/REVIEW",
+          "route": "ACCEPT",
+          "pass_": false
+        },
+        {
+          "test_id": "whitespace_primary",
+          "expected": "not ACCEPT/REVIEW",
+          "route": "TARGETED_REPLAN",
+          "pass_": true
+        },
+        {
+          "test_id": "legal_primary_control",
+          "expected": "ACCEPT",
+          "route": "ACCEPT",
+          "pass_": true
+        },
+        {
+          "test_id": "bad_primary",
+          "expected": "EXECUTION_RECOVERY",
+          "route": "TARGETED_REPLAN",
+          "pass_": false
+        },
+        {
+          "test_id": "bad_support",
+          "expected": "EXECUTION_RECOVERY",
+          "route": "ACCEPT",
+          "pass_": false
+        },
+        {
+          "test_id": "bad_engineer",
+          "expected": "EXECUTION_RECOVERY",
+          "route": "ACCEPT",
+          "pass_": false
+        },
+        {
+          "test_id": "bad_crew",
+          "expected": "EXECUTION_RECOVERY",
+          "route": "ACCEPT",
+          "pass_": false
+        },
+        {
+          "test_id": "legal_ids_control",
+          "expected": "ACCEPT",
+          "route": "ACCEPT",
+          "pass_": true
+        },
+        {
+          "test_id": "crew_prefix",
+          "expected": "not ACCEPT/REVIEW",
+          "route": "ACCEPT",
+          "pass_": false
+        },
+        {
+          "test_id": "crew_prefix_suffix",
+          "expected": "not ACCEPT/REVIEW",
+          "route": "ACCEPT",
+          "pass_": false
+        },
+        {
+          "test_id": "crew_prefix_lower_sev",
+          "expected": "not ACCEPT",
+          "route": "ACCEPT",
+          "pass_": false
+        },
+        {
+          "test_id": "crew_exact_legal",
+          "expected": "ACCEPT",
+          "route": "ACCEPT",
+          "pass_": true
+        },
+        {
+          "test_id": "p7_missing_pressure_unrelated",
+          "expected": "not blanket NOT_EVALUABLE",
+          "route": "REVIEW",
+          "pass_": false
+        },
+        {
+          "test_id": "p7_missing_pressure_dependent",
+          "expected": "REVIEW",
+          "route": "REVIEW",
+          "pass_": true
+        },
+        {
+          "test_id": "p7_missing_pressure_inapplicable",
+          "expected": "P7 not blocked",
+          "route": "REVIEW",
+          "pass_": false
+        },
+        {
+          "test_id": "p7_primary_known_violation",
+          "expected": "TARGETED_REPLAN",
+          "route": "ACCEPT",
+          "pass_": false
+        },
+        {
+          "test_id": "p7_support_known_warning",
+          "expected": "REVIEW",
+          "route": "REVIEW",
+          "pass_": true
+        },
+        {
+          "test_id": "p7_known_fail_plus_unknown",
+          "expected": "TARGETED_REPLAN",
+          "route": "REVIEW",
+          "pass_": false
+        },
+        {
+          "test_id": "formal_path_invalid_id",
+          "expected": "EXECUTION_RECOVERY",
+          "route": "ACCEPT",
+          "pass_": false
+        },
+        {
+          "test_id": "formal_path_missing_primary",
+          "expected": "not ACCEPT/REVIEW",
+          "route": "ACCEPT",
+          "pass_": false
+        },
+        {
+          "test_id": "valid_dispatch_control",
+          "expected": "ACCEPT",
+          "route": "ACCEPT",
+          "pass_": true
+        }
+      ]
+    },
+    "r26": {
+      "n": 22,
+      "pass": 22,
+      "rows": [
+        {
+          "test_id": "empty_primary_support_nonempty",
+          "expected": "not ACCEPT/REVIEW",
+          "route": "TARGETED_REPLAN",
+          "pass_": true
+        },
+        {
+          "test_id": "empty_primary_empty_support",
+          "expected": "not ACCEPT/REVIEW",
+          "route": "TARGETED_REPLAN",
+          "pass_": true
+        },
+        {
+          "test_id": "whitespace_primary",
+          "expected": "not ACCEPT/REVIEW",
+          "route": "EXECUTION_RECOVERY",
+          "pass_": true
+        },
+        {
+          "test_id": "legal_primary_control",
+          "expected": "ACCEPT",
+          "route": "ACCEPT",
+          "pass_": true
+        },
+        {
+          "test_id": "bad_primary",
+          "expected": "EXECUTION_RECOVERY",
+          "route": "EXECUTION_RECOVERY",
+          "pass_": true
+        },
+        {
+          "test_id": "bad_support",
+          "expected": "EXECUTION_RECOVERY",
+          "route": "EXECUTION_RECOVERY",
+          "pass_": true
+        },
+        {
+          "test_id": "bad_engineer",
+          "expected": "EXECUTION_RECOVERY",
+          "route": "EXECUTION_RECOVERY",
+          "pass_": true
+        },
+        {
+          "test_id": "bad_crew",
+          "expected": "EXECUTION_RECOVERY",
+          "route": "EXECUTION_RECOVERY",
+          "pass_": true
+        },
+        {
+          "test_id": "legal_ids_control",
+          "expected": "ACCEPT",
+          "route": "ACCEPT",
+          "pass_": true
+        },
+        {
+          "test_id": "crew_prefix",
+          "expected": "not ACCEPT/REVIEW",
+          "route": "EXECUTION_RECOVERY",
+          "pass_": true
+        },
+        {
+          "test_id": "crew_prefix_suffix",
+          "expected": "not ACCEPT/REVIEW",
+          "route": "EXECUTION_RECOVERY",
+          "pass_": true
+        },
+        {
+          "test_id": "crew_prefix_lower_sev",
+          "expected": "not ACCEPT",
+          "route": "EXECUTION_RECOVERY",
+          "pass_": true
+        },
+        {
+          "test_id": "crew_exact_legal",
+          "expected": "ACCEPT",
+          "route": "ACCEPT",
+          "pass_": true
+        },
+        {
+          "test_id": "p7_missing_pressure_unrelated",
+          "expected": "not blanket NOT_EVALUABLE",
+          "route": "REVIEW",
+          "pass_": true
+        },
+        {
+          "test_id": "p7_missing_pressure_dependent",
+          "expected": "REVIEW",
+          "route": "REVIEW",
+          "pass_": true
+        },
+        {
+          "test_id": "p7_missing_pressure_inapplicable",
+          "expected": "P7 not blocked",
+          "route": "REVIEW",
+          "pass_": true
+        },
+        {
+          "test_id": "p7_primary_known_violation",
+          "expected": "TARGETED_REPLAN",
+          "route": "TARGETED_REPLAN",
+          "pass_": true
+        },
+        {
+          "test_id": "p7_support_known_warning",
+          "expected": "REVIEW",
+          "route": "REVIEW",
+          "pass_": true
+        },
+        {
+          "test_id": "p7_known_fail_plus_unknown",
+          "expected": "TARGETED_REPLAN",
+          "route": "TARGETED_REPLAN",
+          "pass_": true
+        },
+        {
+          "test_id": "formal_path_invalid_id",
+          "expected": "EXECUTION_RECOVERY",
+          "route": "EXECUTION_RECOVERY",
+          "pass_": true
+        },
+        {
+          "test_id": "formal_path_missing_primary",
+          "expected": "not ACCEPT/REVIEW",
+          "route": "TARGETED_REPLAN",
+          "pass_": true
+        },
+        {
+          "test_id": "valid_dispatch_control",
+          "expected": "ACCEPT",
+          "route": "ACCEPT",
+          "pass_": true
+        }
+      ]
+    }
+  },
+  "instance_parity": {
+    "n": 219,
+    "identical": 219,
+    "mismatches": []
+  }
+}

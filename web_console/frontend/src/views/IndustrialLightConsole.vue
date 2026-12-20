@@ -8,7 +8,6 @@ import AuditLogView, { type SessionAuditEntry } from '../components/AuditLogView
 
 type ModuleId = 'dispatch' | 'rules' | 'roles' | 'cases' | 'audit';
 type PageId = 'dispatch' | 'safety';
-type EngineId = 'frozen' | 'r26_v2';
 type RuleFilter = 'all' | 'pass' | 'not_eval' | 'fail';
 
 interface RuleVerdict {
@@ -104,7 +103,7 @@ const activePage = ref<PageId>(
 
 const benchmarkCases = ref<BenchmarkCaseSummary[]>([]);
 const activeCaseDir = ref<string>('PHMSA_gas_transmission_20220127');
-const activeEngine = ref<EngineId>('frozen');
+const activeEngine = 'GUIDE';
 const telemetryInjected = ref(false);
 const backendLive = ref(false);
 const latencyMs = ref(0.95);
@@ -136,7 +135,7 @@ function recordAudit(action: SessionAuditEntry['action'], note: string) {
     timestamp: ts,
     action,
     caseUid: caseUid.value,
-    engine: activeEngine.value === 'r26_v2' ? 'R26 v2' : 'frozen vNext',
+    engine: 'GUIDE',
     route: escalated.value ? 'ESCALATED_BY_OPERATOR' : routeDecision.value,
     note,
   });
@@ -169,7 +168,7 @@ async function fetchLiveCase(logEvent = false) {
   const reqId = ++fetchSeq;
   loadingCase.value = true;
   try {
-    const url = `/guide-api/case/${encodeURIComponent(activeCaseDir.value)}?inject_telemetry=${telemetryInjected.value}&engine=${activeEngine.value}`;
+    const url = `/guide-api/case/${encodeURIComponent(activeCaseDir.value)}?inject_telemetry=${telemetryInjected.value}`;
     const resp = await fetch(url);
     if (reqId !== fetchSeq) return;
     if (resp.ok) {
@@ -181,7 +180,7 @@ async function fetchLiveCase(logEvent = false) {
       }
       backendLive.value = true;
       if (logEvent) {
-        recordAudit('CASE_LOADED', `Evaluated via ${activeEngine.value === 'r26_v2' ? 'R26 v2' : 'frozen vNext'} (${latencyMs.value.toFixed(2)} ms).`);
+        recordAudit('CASE_LOADED', `Evaluated via ${'GUIDE'} (${latencyMs.value.toFixed(2)} ms).`);
       }
     } else {
       apiData.value = null;
@@ -207,16 +206,6 @@ function selectCase(caseDir: string) {
   apiData.value = null;
   resetSignoffState();
   fetchLiveCase(true);
-}
-
-function setEngine(eng: EngineId) {
-  if (activeEngine.value === eng) return;
-  activeEngine.value = eng;
-  apiData.value = null;
-  resetSignoffState();
-  fetchLiveCase(false).then(() => {
-    recordAudit('ENGINE_SWITCHED', `Switched deterministic engine to ${eng === 'r26_v2' ? 'R26 v2' : 'frozen vNext'}.`);
-  });
 }
 
 function setTelemetry(flag: boolean) {
@@ -561,7 +550,7 @@ function escalateIncident() {
       <div class="tb-right">
         <span class="tb-live"><i :class="{ on: backendLive }"></i>{{ backendLive ? 'ONLINE' : 'OFFLINE' }}</span>
         <span class="tb-mono">
-          {{ activeEngine === 'r26_v2' ? 'R26 v2' : 'frozen vNext' }} · 1 LLM Call · {{ displayLatency }} Guard
+          {{ 'GUIDE' }} · 1 LLM Call · {{ displayLatency }} Guard
         </span>
       </div>
     </header>
@@ -591,14 +580,6 @@ function escalateIncident() {
           </select>
           <span v-else class="sb-case-pill">Case #20220127</span>
 
-          <div class="eng-switch" role="group" aria-label="Deterministic engine version">
-            <button type="button" :class="{ active: activeEngine === 'frozen' }" @click="setEngine('frozen')">
-              vNext
-            </button>
-            <button type="button" :class="{ active: activeEngine === 'r26_v2' }" @click="setEngine('r26_v2')">
-              R26 v2
-            </button>
-          </div>
         </div>
 
         <div class="sb-center" role="tablist" aria-label="Dispatch workflow stages">
@@ -865,7 +846,7 @@ function escalateIncident() {
 
                   <p class="dc-note">
                     <template v-if="patches.length > 0">
-                      {{ patches.length }} traceable GuardPatch edit(s) verified under <code>{{ activeEngine === 'r26_v2' ? 'R26 v2' : 'frozen vNext' }}</code>; zero unlogged edits.
+                      {{ patches.length }} traceable GuardPatch edit(s) verified under <code>{{ 'GUIDE' }}</code>; zero unlogged edits.
                     </template>
                     <template v-else>
                       All guarded predicates satisfied natively; GuardPipeline preserved candidate without spurious edits.

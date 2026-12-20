@@ -1,0 +1,13 @@
+experiment,version,denominator,reported_result,evidence_path,reproduced_in_r27,note
+RQ1 main benchmark,frozen vNext,60 real PHMSA candidates,7->0 pre/post hard; p=0.0156,reproduced by scripts/reproduce_tables.py,YES,base only; not re-run on R26 v2
+RQ1 unified-severity sensitivity,frozen vNext,same 60 candidates,25->0; p=5.96e-08,reproduced,YES,"counterfactual replay, not a rerun"
+RQ2 primary 3-arm ablation (M3),frozen vNext,30 paired incidents,46.7%->13.3%,data/historical_audit/figure_tables/F2_cost_safety.csv,REUSED (not recomputed here),historical M3 outputs not in packet
+RQ2 four-arm factorial (DeepSeek),frozen vNext,30 incidents x 4 arms = 120 runs (99 parsed),ITT 5/4/8/5; Holm p=1.0,reproduced,YES,21 unparsed runs kept in ITT denominator
+RQ3 missing-data / abstention,frozen vNext,60 + 30 paired,60/60 REVIEW; 30/30->0/30,reproduced via reproduce_tables.py,YES,synthetic telemetry flagged as such
+RQ3 latency,frozen vNext,1200 trials,p50 944.7us / p95 1032.7us,reproduced,YES,post-processing only
+R25 guard contract,frozen vNext,60 locked candidates,"25/25 repair, 0/30 unnecessary, 39/39 audit",shipped CSVs + independent replay,YES (replay),oracle = own rule text
+R26 v2 boundary fixtures,R26 v2,22 targeted fixtures,22/22 as declared,independent replay (r27_t2_checks.py),YES,frozen passes 7/22 on the same fixtures
+R26 v2 219-row reuse parity,R26 v2,219 archived candidates,219/219 identical,independent replay,YES,single vs fresh GuardPipeline instance
+R26 v2 unsafe-ACCEPT gate,R26 v2,22 fixtures + 219 candidates = 241,10 -> 0 unsafe ACCEPT,independent gate re-implementation,YES,10 hits were all on the 22 fixtures
+Base vs R26 paired replay,both,219 archived candidates,route drift 6/219 (all R25 P7),NEW (this R27),PARTIAL,rule definitions differ; see version_summary.md
+P5 common-metric check,both,219 archived candidates,"POST P5: base 0, R26 11 under emergency-only",NEW (this R27),NO - REGRESSION,R26 admits INSPECTION/CONSTRUCTION/NDT crews at severity>=4

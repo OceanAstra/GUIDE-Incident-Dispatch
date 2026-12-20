@@ -7,7 +7,7 @@ interface CorePolicy {
   semantics: string;
   repair: string;
   baseline: string;
-  r26_v2: string;
+  current_behavior: string;
   standard_basis: string;
 }
 
@@ -143,13 +143,13 @@ const highConfCount = computed(
 );
 
 const repairCoverageSummary = [
-  { id: 'P1', detect: true, repair: 'Conditional', r26: 'Preserved', tone: 'amber' },
-  { id: 'P2', detect: true, repair: '100% Full', r26: 'Preserved', tone: 'sage' },
-  { id: 'P3', detect: true, repair: 'Route Gate', r26: 'F1 Hardened', tone: 'sage' },
-  { id: 'P4', detect: true, repair: 'Boundary', r26: 'Not-Eval Empty', tone: 'terracotta' },
-  { id: 'P5', detect: true, repair: '100% Full', r26: 'F3 Exact Crew', tone: 'sage' },
-  { id: 'P6', detect: true, repair: 'Review Flag', r26: 'Preserved', tone: 'neutral' },
-  { id: 'P7', detect: true, repair: 'Route Gate', r26: 'F4/F5 3-State', tone: 'sage' },
+  { id: 'P1', detect: true, repair: 'Conditional', current: 'Preserved', tone: 'amber' },
+  { id: 'P2', detect: true, repair: '100% Full', current: 'Preserved', tone: 'sage' },
+  { id: 'P3', detect: true, repair: 'Route Gate', current: 'F1 Hardened', tone: 'sage' },
+  { id: 'P4', detect: true, repair: 'Boundary', current: 'Not-Eval Empty', tone: 'terracotta' },
+  { id: 'P5', detect: true, repair: '100% Full', current: 'Exact crew + emergency priority', tone: 'sage' },
+  { id: 'P6', detect: true, repair: 'Review Flag', current: 'Preserved', tone: 'neutral' },
+  { id: 'P7', detect: true, repair: 'Route Gate', current: 'F4/F5 3-State', tone: 'sage' },
 ];
 
 function formatCond(cond?: Record<string, any>): string {
@@ -201,7 +201,7 @@ function formatCond(cond?: Record<string, any>): string {
       <div class="sv-kpi accent-terra">
         <div class="sv-kpi-txt">
           <span>Counterexamples</span>
-          <small>Per-rule 3-state in R26 v2</small>
+          <small>Per-rule three-state verification</small>
         </div>
         <strong class="sv-kpi-val">{{ counterexamples.length }}</strong>
       </div>
@@ -240,7 +240,7 @@ function formatCond(cond?: Record<string, any>): string {
               <th style="width: 60px;">Rule</th>
               <th style="width: 34%;">Predicate Semantics</th>
               <th style="width: 22%;">Deterministic Repair</th>
-              <th style="width: 22%;">R26 v2 Hardening</th>
+              <th style="width: 22%;">Current safety behavior</th>
               <th>Standard Basis</th>
             </tr>
           </thead>
@@ -258,8 +258,8 @@ function formatCond(cond?: Record<string, any>): string {
               </td>
               <td>{{ p.repair }}</td>
               <td>
-                <span class="sv-chip" :class="p.r26_v2 === 'Preserved' ? 'neutral' : 'sage'">
-                  {{ p.r26_v2 }}
+                <span class="sv-chip" :class="p.current_behavior === 'Preserved' ? 'neutral' : 'sage'">
+                  {{ p.current_behavior }}
                 </span>
               </td>
               <td style="font-size: 11px; color: #5C5850;">{{ p.standard_basis }}</td>
@@ -286,12 +286,8 @@ function formatCond(cond?: Record<string, any>): string {
 
           <div class="ins-grid">
             <div class="sv-kv-box">
-              <span class="sv-eyebrow">frozen vNext Behavior</span>
-              <p class="ins-p">{{ selectedPolicy.baseline }}</p>
-            </div>
-            <div class="sv-kv-box">
-              <span class="sv-eyebrow">R26 v2 Hardening</span>
-              <p class="ins-p"><strong>{{ selectedPolicy.r26_v2 }}</strong></p>
+              <span class="sv-eyebrow">Current safety behavior</span>
+              <p class="ins-p"><strong>{{ selectedPolicy.current_behavior }}</strong></p>
             </div>
           </div>
 
@@ -327,7 +323,7 @@ function formatCond(cond?: Record<string, any>): string {
               <code class="cov-id">{{ row.id }}</code>
               <span class="sv-chip sage">Detect ✓</span>
               <span class="sv-chip" :class="row.tone">{{ row.repair }}</span>
-              <span class="cov-r26">{{ row.r26 }}</span>
+              <span class="cov-current">{{ row.current }}</span>
             </button>
           </div>
           <p class="ins-foot">
@@ -541,7 +537,7 @@ function formatCond(cond?: Record<string, any>): string {
           </div>
 
           <p class="ins-foot">
-            Under <strong>R26 v2 (F4/F5)</strong>, each of the 76 counterexamples evaluates independently as <code>MATCH / NO_MATCH / UNKNOWN</code> so one missing-pressure rule never masks confirmed primary-role violations.
+            Under <strong>GUIDE</strong>, each of the 76 counterexamples evaluates independently as <code>MATCH / NO_MATCH / UNKNOWN</code> so one missing-pressure rule never masks confirmed primary-role violations.
           </p>
         </section>
       </aside>
@@ -617,7 +613,7 @@ function formatCond(cond?: Record<string, any>): string {
   color: #181816;
 }
 
-.cov-r26 {
+.cov-current {
   font-size: 11px;
   color: #5E5B54;
   text-align: right;

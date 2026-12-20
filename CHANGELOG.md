@@ -2,7 +2,7 @@
 
 All notable releases of `GUIDE-Incident-Dispatch` are documented here.
 
-## [Unreleased]
+## [1.1.0] — prepared 2026-12-20
 ### Documentation
 - Align public terminology with the current manuscript, streamline the demo guide and clarify evidence scope.
 - Preserve historical source, data, interfaces and release metadata.
@@ -15,3 +15,13 @@ All notable releases of `GUIDE-Incident-Dispatch` are documented here.
 - **Standalone live LLM runner (`scripts/run_live_guide.py`)**: Zero-dependency CLI supporting OpenAI- and Anthropic-compatible APIs (plus `--dry-run`) on new incident narratives.
 - **5-view Industrial-Light Web Console (`web_console/`)**: Vue 3 + FastAPI interactive platform covering Dispatch Console (60 cases + `vNext`/`R26 v2` switcher), Rules KB, Role Registry (with 7-axis capability radar), Case Library, and Audit Log.
 - **Automated CI (`ci.yml`) & Cryptographic Manifest (`SHA256SUMS.txt`)**: Continuous offline verification of statistical recomputation, smoke tests, R26 regressions, latency/router tests, and live-runner dry run.
+
+## R27 integration details
+
+- Added separate R27 offline engine with the validated P5 correction.
+- Preserved Base and R26 source bytes and historical results.
+- Added archived refinement and final validation evidence, and an explicit R27 replay entry point.
+
+### Unified public runtime
+- Web console and live runner use the final GUIDE engine without version selectors. Historical sources remain for research replay.
+- Live credentials and endpoint are supplied locally; deployment-specific endpoint removed from public metadata.

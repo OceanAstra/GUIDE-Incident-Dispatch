@@ -15,29 +15,14 @@ Design guarantees:
 - Enforces strict schema validation (no unknown keys, no aliases, no silent type coercion).
 - Any API error, malformed JSON, or schema violation returns a structured JSON payload
   routed conservatively to `ESCALATE` (never uncaught traceback, never `ACCEPT`).
-- Supports `--engine r26_v2` (recommended default for live use) or `--engine frozen`.
+- Uses the final GUIDE engine.
 - Supports `--dry-run` for offline end-to-end testing without an API key.
 
 Examples:
   # Offline dry-run smoke test (no API key required)
   python3 scripts/run_live_guide.py --dry-run
 
-  # Live run with DeepSeek / Qwen / OpenAI-compatible API
-  export GUIDE_API_KEY="your-api-key"
-  python3 scripts/run_live_guide.py \
-      --provider openai \
-      --base-url https://api.deepseek.com/v1 \
-      --model deepseek-chat \
-      --fault-type FAULT_LEAK --severity 5 --commodity "NATURAL GAS" \
-      --narrative "High-pressure transmission line corrosion leak near valve station."
-
-  # Live run with Anthropic-compatible API
-  export ANTHROPIC_API_KEY="your-api-key"
-  python3 scripts/run_live_guide.py \
-      --provider anthropic \
-      --model claude-3-5-haiku-latest \
-      --fault-type FAULT_RUPTURE --severity 5 \
-      --narrative "Excavation strike caused pipeline rupture and gas plume."
+  # For live use, configure GUIDE_API_KEY, GUIDE_BASE_URL and GUIDE_MODEL locally.
 """
 from __future__ import annotations
 
@@ -358,13 +343,14 @@ def evaluate_raw_response(
     fault: dict[str, Any],
     provenance: dict[str, str],
     *,
-    engine: str = "r26_v2",
+    engine: str = "GUIDE",
     mode: str = "dry_run",
     llm_calls: int = 0,
     llm_latency_ms: float = 0.0,
 ) -> dict[str, Any]:
     """Parse, strictly schema-validate, guard, verify, and route a raw LLM response."""
-    eng_root = _boot.RELEASE if engine == "r26_v2" else _boot.FROZEN
+    eng_root = _boot.PKG_ROOT / "src" / "R27_release"
+    engine = "GUIDE"
     eng = _boot.load(root=eng_root, kb_dir=KB_DIR)
 
     import vnext_source.contracts as contracts  # loaded via a2_bootstrap above
@@ -463,11 +449,10 @@ def evaluate_raw_response(
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Run GUIDE end-to-end on a new pipeline incident.")
-    ap.add_argument("--engine", choices=("r26_v2", "frozen"), default="r26_v2", help="Deterministic guard engine version.")
+    ap.set_defaults(engine="GUIDE")
     ap.add_argument("--provider", choices=("openai", "anthropic"), default="openai", help="LLM API wire protocol.")
     ap.add_argument("--base-url", default=os.environ.get("GUIDE_BASE_URL", ""), help="API base URL.")
     ap.add_argument("--model", default=os.environ.get("GUIDE_MODEL", "deepseek-chat"), help="Model identifier.")
-    ap.add_argument("--api-key", default="", help="API key (or set GUIDE_API_KEY / OPENAI_API_KEY / ANTHROPIC_API_KEY).")
     ap.add_argument("--timeout", type=int, default=60, help="HTTP timeout seconds.")
     ap.add_argument("--fault-type", default="FAULT_LEAK", help="Incident fault class (e.g., FAULT_LEAK, FAULT_RUPTURE, FAULT_HIT, FAULT_EQUIP).")
     ap.add_argument("--severity", type=int, default=5, help="Severity tier 1..5.")
@@ -524,9 +509,7 @@ def main(argv: list[str] | None = None) -> int:
         llm_calls = 0
     else:
         api_key = (
-            args.api_key
-            or os.environ.get("GUIDE_API_KEY")
-            or (os.environ.get("ANTHROPIC_API_KEY") if args.provider == "anthropic" else os.environ.get("OPENAI_API_KEY"))
+            os.environ.get("GUIDE_API_KEY")
             or ""
         )
         if not api_key:
@@ -534,7 +517,7 @@ def main(argv: list[str] | None = None) -> int:
                 mode=mode,
                 engine=args.engine,
                 error_type="CONFIG_ERROR",
-                reason="No API key found. Pass --api-key, set GUIDE_API_KEY, or run with --dry-run.",
+                reason="No API key found. Set GUIDE_API_KEY, or run with --dry-run.",
                 fault=fault,
                 provenance=provenance,
                 llm_calls=0,
@@ -543,7 +526,10 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(err_out, ensure_ascii=False, indent=2))
             return 2
 
-        base_url = args.base_url or ("https://api.anthropic.com" if args.provider == "anthropic" else "https://api.openai.com/v1")
+        base_url = args.base_url
+        if not base_url:
+            print(json.dumps(_build_error_payload(mode=mode, engine=args.engine, error_type="CONFIG_ERROR", reason="Set GUIDE_BASE_URL locally.", fault=fault, provenance=provenance, llm_calls=0, llm_latency_ms=0.0), ensure_ascii=False))
+            return 2
         t_llm = time.perf_counter()
         llm_calls = 1
         try:

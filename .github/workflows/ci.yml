@@ -31,7 +31,7 @@ jobs:
         run: python3 scripts/measure_latency_and_router.py
 
       - name: Verify standalone live runner end-to-end dry run
-        run: python3 scripts/run_live_guide.py --dry-run --engine r26_v2
+        run: python3 scripts/run_live_guide.py --dry-run
 
   frontend-build:
     runs-on: ubuntu-latest

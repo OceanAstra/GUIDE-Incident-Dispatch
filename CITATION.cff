@@ -3,8 +3,7 @@ title: "GUIDE: Towards Reliable and Verifiable Agent-Based Incident Dispatch for
 message: "If you use GUIDE, its standard-cited knowledge base, or its evaluation artifacts in your research, please cite this work."
 type: software
 license: MIT
-version: "1.0.0"
-date-released: "2026-11-29"
+version: "1.1.0"
 authors:
   - family-names: Nie
     given-names: Liming

@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/badge/code%20license-MIT-green.svg)](LICENSE)
 [![KB License: CC BY 4.0](https://img.shields.io/badge/KB%20license-CC%20BY%204.0-lightgrey.svg)](kb/LICENSE)
 
-Official code, audited standard-cited knowledge base, public PHMSA benchmark suite, standalone live LLM runner, two versioned safety engines (base and hardened), and 5-view interactive advisory web console for **GUIDE** (*Grounded, Uncertainty-aware Incident Dispatch with Enforcement*).
+Official code, audited standard-cited knowledge base, public PHMSA benchmark suite, standalone live LLM runner, the final GUIDE safety engine, and 5-view interactive advisory web console for **GUIDE** (*Grounded, Uncertainty-aware Incident Dispatch with Enforcement*).
 
 ![GUIDE Architecture](assets/architecture.png)
 
@@ -15,21 +15,31 @@ Official code, audited standard-cited knowledge base, public PHMSA benchmark sui
 ## Key capabilities
 
 - **Grounded drafting:** One LLM call produces a structured dispatch proposal using 50 occupation profiles, 44 mapping rules, 76 engineering counterexamples and four crew templates.
-- **Deterministic repair:** The Guard applies supported staffing and structural rules and records each edit. Median local verification and repair time is 0.945 ms.
+- **Deterministic repair:** The Guard applies supported staffing and structural rules and records each edit. The historical Base microbenchmark records a median local verification and repair time of 0.945 ms.
 - **Evidence-aware verification:** Seven safety rules (P1–P7) return `PASS`, `FAIL` or `NOT_EVALUABLE`. Missing evidence remains visible for review.
 - **Boundary safety:** The hardened version improves identifier checks, required staffing, crew validation and state isolation. Unsafe `ACCEPT` outcomes fell from 10 to 0 in the 241-candidate evaluation.
 - **Interactive review:** The Vue 3 and FastAPI console presents proposals, repairs, rule verdicts and approval steps while retaining dispatcher authority.
 
+## Final refined version (R27)
+
+`src/R27_release/` retains the R26 safety hardening and restores the emergency-crew requirement at severity >= 4. The historical Base and R26 directories and their reported results remain unchanged. The web console and live runner use the final GUIDE engine; historical sources are retained solely for reproducibility.
+
+```sh
+python3 -I scripts/replay_r27.py --pkg . --version r27 --out /tmp/guide_r27_replay.csv
+```
+
+The 219 archived candidates comprise 60 RQ1 outputs, 99 parsed R24 outputs and 60 R25 locked fixtures; they are not 219 independent incidents. R27 restores strict P5 compliance (11 to 0 versus R26), retains 22/22 boundary outcomes and has identical routing to R26 on the 219 candidates. Seven candidates retain hard violations under R27's own verifier (P4: 1; P7: 6). Historical mechanism comparisons use their original evaluation configuration. Archived evidence and limitations are in `data/evaluation/R27/`.
+
+The fixed-input Base mechanism comparison reduced candidates with hard violations from 40/219 (raw and verification-only) to 1/219 (repair plus verification), with no newly introduced hard violations. Final R27 validation recorded 219/219 archived-candidate idempotency and state isolation, with only 11 expected crew changes relative to R26. Full-chain median latency was 2.226 ms for R27 and 2.494 ms for R26 in the initial timing session; see the archived retest and boundary conditions.
+
 ## Interactive Web Console
 
-GUIDE ships a complete 5-view advisory console (`web_console/`) wired directly to both base and hardened engines over all **60 stratified PHMSA RQ1 incidents** and the full audited knowledge base:
+GUIDE ships a complete 5-view advisory console (`web_console/`) wired directly to the final GUIDE engine over all **60 stratified PHMSA RQ1 incidents** and the full audited knowledge base:
 
-| Dispatch & Guard Workspace (Page 01) | Safety Gate & Human Signoff (Page 02) |
-| :---: | :---: |
-| ![Dispatch Console Page 01](assets/web_console_dispatch.png) | ![Dispatch Console Page 02](assets/web_console_safety.png) |
+Historical interface screenshots are retained in `assets/` for reference.
 
 **Included Modules**:
-1. **Dispatch Console**: 60-case PHMSA switcher, base / hardened engine toggle, 5-stage pipeline hub, traceable repair records, P1–P7 tri-state matrix, synthetic counterfactual telemetry probe (`SYNTHETIC_PROBE`), and locked 3-step operator approval gate.
+1. **Dispatch Console**: 60-case PHMSA switcher, 5-stage pipeline hub, traceable repair records, P1–P7 tri-state matrix, synthetic counterfactual telemetry probe (`SYNTHETIC_PROBE`), and locked 3-step operator approval gate.
 2. **Rules KB**: Interactive P1–P7 policy inspector, 44 standard-cited fault-to-occupation mapping rules, and 76 engineering counterexamples.
 3. **Role Registry**: 50 pipeline occupation profiles (12 domains + 7-axis capability radar), 4 canonical crews, and 7 equipment failure taxonomies.
 4. **Case Library**: 9,616-record PHMSA family distribution, 60-incident RQ1 explorer with one-click loading, and 20 curated experience cases.
@@ -54,22 +64,13 @@ Open `http://localhost:5176` (or run `npm run build` in `web_console/frontend` a
 
 ### 1. Run GUIDE on Any New Incident (Live LLM Runner)
 
-`scripts/run_live_guide.py` uses Python stdlib only and supports any **OpenAI-compatible** (DeepSeek, Qwen, OpenAI, vLLM/Ollama) or **Anthropic-compatible** (Claude, MiniMax) API endpoint:
+`scripts/run_live_guide.py` uses the final GUIDE engine and supports standard LLM API protocols. Offline verification requires no credentials.
 
 ```bash
-# Offline end-to-end pipeline check (0 API keys)
-python3 scripts/run_live_guide.py --dry-run --engine r26_v2
-
-# Live run on a new incident with your own API key
-export GUIDE_API_KEY="your-api-key"
-python3 scripts/run_live_guide.py \
-  --provider openai \
-  --base-url https://api.deepseek.com/v1 \
-  --model deepseek-chat \
-  --engine r26_v2 \
-  --fault-type FAULT_LEAK --severity 5 --commodity "NATURAL GAS" \
-  --narrative "High-pressure transmission pipeline corrosion leak reported near valve station."
+python3 scripts/run_live_guide.py --dry-run
 ```
+
+For live generation, configure your own `GUIDE_API_KEY`, `GUIDE_BASE_URL` and `GUIDE_MODEL` in your local environment. Select the provider protocol using `--provider`; see `--help` for incident inputs. Never commit credentials.
 
 ### 2. Offline Verification & Paper Asset Reproduction (0 API Keys)
 
@@ -114,20 +115,22 @@ The primary LLM (MiniMax-M3) supports the main experiments; the auxiliary LLM (D
 | Missing evidence and baseline comparisons | `data/evaluation/extended_rq_evidence/` |
 | Local latency and routing | `scripts/measure_latency_and_router.py` |
 | Contract and boundary tests | `data/evaluation/R25_guard_router/`, `scripts/run_r26_regression.py` |
+| R27 final validation | `data/evaluation/R27/`, `scripts/replay_r27.py` |
 | New incident generation | `scripts/run_live_guide.py` |
 
 The [version and results map](VERSION_AND_RESULTS_MAP.md) links archived assets to their evidence. These assets retain their original filenames and historical numbering; the current manuscript uses its own figure and table order.
 
 ## Algorithm versions and repository layout
 
-This repository preserves the **base version** (`frozen vNext`) (`src/frozen_for_reported_RQs/`, verified byte-for-byte against `expected_tables/frozen_source_hashes.json`) separately from the **hardened version** (`R26 v2`) (`src/R26_v2_release/`, recommended for interactive evaluation). `scripts/a2_bootstrap.py` binds paths cleanly in memory at runtime across Linux, macOS, and Windows.
+This repository preserves the **base version** (`frozen vNext`) (`src/frozen_for_reported_RQs/`, verified byte-for-byte against `expected_tables/frozen_source_hashes.json`) separately from the **hardened version** (`R26 v2`) (`src/R26_v2_release/`, recommended for interactive evaluation). The final refined version is preserved separately in `src/R27_release/`. `scripts/a2_bootstrap.py` binds paths cleanly in memory at runtime across Linux, macOS, and Windows.
 
 ```text
 GUIDE-Incident-Dispatch/
 ├── assets/                        # Architecture & live web console visuals
 ├── src/
 │   ├── frozen_for_reported_RQs/   # Base engine (RQ1–RQ4 and contract tests)
-│   └── R26_v2_release/            # Hardened engine (boundary checks and state isolation)
+│   ├── R26_v2_release/            # Hardened engine (boundary checks and state isolation)
+│   └── R27_release/               # Final GUIDE engine
 ├── web_console/
 │   ├── backend/                   # FastAPI server wired to live GUIDE Python engines
 │   └── frontend/                  # 5-view Industrial-Light Vue 3 advisory console

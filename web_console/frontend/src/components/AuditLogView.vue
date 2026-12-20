@@ -75,7 +75,7 @@ async function downloadBundle() {
     let text = JSON.stringify(auditObj.value, null, 2);
     try {
       const resp = await fetch(
-        `/guide-api/audit/${encodeURIComponent(props.caseDir)}?inject_telemetry=${props.injectTelemetry}&engine=${props.engine}`
+        `/guide-api/audit/${encodeURIComponent(props.caseDir)}?inject_telemetry=${props.injectTelemetry}`
       );
       if (resp.ok) {
         text = JSON.stringify(await resp.json(), null, 2);
@@ -132,7 +132,7 @@ const latVal = computed(() => `${Number(props.apiData?.latency_ms || 0).toFixed(
           <span>Active Engine</span>
           <small>Version-separated tree</small>
         </div>
-        <strong class="sv-kpi-val" style="font-size: 15px;">{{ engine === 'r26_v2' ? 'R26 v2' : 'frozen vNext' }}</strong>
+        <strong class="sv-kpi-val" style="font-size: 15px;">{{ 'GUIDE' }}</strong>
       </div>
       <div class="sv-kpi accent-terra">
         <div class="sv-kpi-txt">

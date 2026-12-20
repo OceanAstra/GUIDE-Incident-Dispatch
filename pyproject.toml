@@ -1,6 +1,6 @@
 [project]
 name = "guide-incident-dispatch"
-version = "1.0.0"
+version = "1.1.0"
 description = "GUIDE: Towards Reliable and Verifiable Agent-Based Incident Dispatch for Oil and Gas Pipelines"
 readme = "README.md"
 requires-python = ">=3.10"

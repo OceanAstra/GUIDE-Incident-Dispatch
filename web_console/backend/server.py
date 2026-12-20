@@ -3,7 +3,7 @@
 GUIDE Advisory Dispatch Console — FastAPI Backend
 =================================================
 Serves the 5-view GUIDE Vue 3 web console wired directly to the real Python
-deterministic safety engines (`frozen vNext` and `R26 v2`), the standard-cited
+deterministic GUIDE safety engine, the standard-cited
 knowledge base (50 occupations, 44 rules, 76 counterexamples, 4 crews, 20
 experience cases, equipment taxonomy), and all 60 stratified PHMSA RQ1 incidents.
 
@@ -44,16 +44,12 @@ _active_engine_name = ""
 _active_engine: dict[str, Any] = {}
 
 
-def _get_engine(engine: str = "frozen") -> tuple[str, dict[str, Any]]:
-    """Load `frozen` (frozen vNext) or `r26_v2` (R26 v2 release) via a2_bootstrap."""
+def _get_engine() -> tuple[str, dict[str, Any]]:
     global _active_engine_name, _active_engine
-    normalized = "r26_v2" if engine in ("r26", "r26_v2", "release") else "frozen"
-    if _active_engine_name == normalized and _active_engine:
-        return normalized, _active_engine
-    root = _boot.RELEASE if normalized == "r26_v2" else _boot.FROZEN
-    _active_engine = _boot.load(root=root, kb_dir=KB_DIR)
-    _active_engine_name = normalized
-    return normalized, _active_engine
+    if not _active_engine:
+        _active_engine = _boot.load(root=REPO_ROOT / "src" / "R27_release", kb_dir=KB_DIR)
+        _active_engine_name = "GUIDE"
+    return _active_engine_name, _active_engine
 
 
 def _load_json(path: Path) -> dict[str, Any]:
@@ -102,7 +98,7 @@ CORE_POLICIES: list[dict[str, str]] = [
         "semantics": "pressure_ratio >= 0.85 => OCC_001; FFS trigger => OCC_014; welding (OCC_008/009) => OCC_037",
         "repair": "Conditional (welding via static HSO; pressure/FFS when observed)",
         "baseline": "Missing pressure/FFS -> NOT_EVALUABLE",
-        "r26_v2": "Preserved",
+        "current_behavior": "Preserved",
         "standard_basis": "GB 50251-2015 · API 579-1 · GB/T 19624-2019",
     },
     {
@@ -111,7 +107,7 @@ CORE_POLICIES: list[dict[str, str]] = [
         "semantics": "severity >= 4 => REQUIRED/CRITICAL; severity = 5 => mandatory OCC_029 & OCC_030",
         "repair": "Full deterministic repair (P2_guard + HSO)",
         "baseline": "100% detected & repaired (7/7 baseline; 25/25 unified)",
-        "r26_v2": "Preserved",
+        "current_behavior": "Preserved",
         "standard_basis": "GB 32167-2015 (§§6–9)",
     },
     {
@@ -120,7 +116,7 @@ CORE_POLICIES: list[dict[str, str]] = [
         "semantics": "Dispatch plan must assign a non-empty certified primary lead occupation",
         "repair": "Detection & routing (never fabricates unverified lead)",
         "baseline": "Checked joint primary+support emptiness",
-        "r26_v2": "F1: empty primary -> FAIL (PRIMARY_REQUIRED)",
+        "current_behavior": "F1: empty primary -> FAIL (PRIMARY_REQUIRED)",
         "standard_basis": "Core Dispatch Invariant",
     },
     {
@@ -129,7 +125,7 @@ CORE_POLICIES: list[dict[str, str]] = [
         "semantics": "Primary occupation's fault_coverage must include incident fault_type",
         "repair": "Exhaustive detection; conditional heuristic (conf >= 0.85) only",
         "baseline": "Repair-boundary contrast rule",
-        "r26_v2": "Empty primary -> NOT_EVALUABLE",
+        "current_behavior": "Empty primary -> NOT_EVALUABLE",
         "standard_basis": "OCC Taxonomy · 44 Mapping Rules",
     },
     {
@@ -138,7 +134,7 @@ CORE_POLICIES: list[dict[str, str]] = [
         "semantics": "severity >= 4 => canonical CREW_EMERGENCY dispatch crew",
         "repair": "Full deterministic override (HSO)",
         "baseline": "Prefix matching on crew string",
-        "r26_v2": "F3: exact 4-crew canonical registry membership",
+        "current_behavior": "Exact crew registry; emergency crew required at severity >= 4",
         "standard_basis": "Crew Registry · GB 32167-2015",
     },
     {
@@ -147,7 +143,7 @@ CORE_POLICIES: list[dict[str, str]] = [
         "semantics": "Unseen incident pattern with reported confidence > 0.90 triggers review",
         "repair": "Epistemic review flag (WARN)",
         "baseline": "WARN -> review_flags -> REVIEW",
-        "r26_v2": "Preserved",
+        "current_behavior": "Preserved",
         "standard_basis": "Uncertainty Calibration Policy",
     },
     {
@@ -156,7 +152,7 @@ CORE_POLICIES: list[dict[str, str]] = [
         "semantics": "76 engineering counterexample constraints (primary hit -> FAIL; support -> WARN)",
         "repair": "Detection & conservative routing",
         "baseline": "Whole-rule abstention on missing pressure",
-        "r26_v2": "F4/F5: per-rule 3-state check; primary FAIL -> hard_violations",
+        "current_behavior": "F4/F5: per-rule 3-state check; primary FAIL -> hard_violations",
         "standard_basis": "76 Audited Engineering Counterexamples",
     },
 ]
@@ -166,7 +162,7 @@ DEFAULT_CASE_DIR = "PHMSA_gas_transmission_20220127"
 app = FastAPI(
     title="GUIDE Advisory Dispatch Console API",
     version="1.0.0",
-    description="Live deterministic safety engine and KB explorer for GUIDE (frozen vNext & R26 v2).",
+    description="Live deterministic safety engine and KB explorer for GUIDE.",
 )
 
 app.add_middleware(
@@ -269,7 +265,7 @@ def _format_rule_verdicts(
     return out
 
 
-def _run_case(case_dir_name: str, inject_telemetry: bool = False, engine: str = "frozen") -> dict[str, Any]:
+def _run_case(case_dir_name: str, inject_telemetry: bool = False) -> dict[str, Any]:
     cdir = RQ1_DIR / case_dir_name
     if not cdir.is_dir():
         raise HTTPException(status_code=404, detail=f"Case not found: {case_dir_name}")
@@ -279,7 +275,7 @@ def _run_case(case_dir_name: str, inject_telemetry: bool = False, engine: str = 
     prov_meta = _load_json(cdir / "provenance.json")
 
     with _engine_lock:
-        eng_name, eng = _get_engine(engine)
+        eng_name, eng = _get_engine()
         CandidateDispatch = eng["CandidateDispatch"]
         ExecutionStatus = eng["ExecutionStatus"]
         GuardPipeline = eng["GuardPipeline"]
@@ -397,7 +393,7 @@ def health():
     case_count = sum(1 for p in RQ1_DIR.iterdir() if p.is_dir() and p.name.startswith("PHMSA_"))
     return JSONResponse({
         "status": "ok",
-        "engines": ["frozen", "r26_v2"],
+        "engine": "GUIDE",
         "counts": {
             "phmsa_benchmark_cases": case_count,
             "phmsa_corpus_records": _PHMSA_STATS.get("total_incidents", 9616),
@@ -444,20 +440,18 @@ def list_cases():
 def get_case(
     case_dir: str,
     inject_telemetry: bool = Query(default=False),
-    engine: str = Query(default="frozen"),
 ):
-    return JSONResponse(_run_case(case_dir, inject_telemetry=inject_telemetry, engine=engine))
+    return JSONResponse(_run_case(case_dir, inject_telemetry=inject_telemetry))
 
 
 class CaseQuery(BaseModel):
     case_dir: str = DEFAULT_CASE_DIR
     inject_telemetry: bool = False
-    engine: str = "frozen"
 
 
 @app.post("/api/evaluate")
 def evaluate_case(req: CaseQuery):
-    return JSONResponse(_run_case(req.case_dir, inject_telemetry=req.inject_telemetry, engine=req.engine))
+    return JSONResponse(_run_case(req.case_dir, inject_telemetry=req.inject_telemetry))
 
 
 @app.get("/api/kb/rules")
@@ -506,9 +500,8 @@ def get_kb_cases():
 def get_case_audit(
     case_dir: str,
     inject_telemetry: bool = Query(default=False),
-    engine: str = Query(default="frozen"),
 ):
-    payload = _run_case(case_dir, inject_telemetry=inject_telemetry, engine=engine)
+    payload = _run_case(case_dir, inject_telemetry=inject_telemetry)
     return JSONResponse({
         "schema": "GUIDE-AUDIT-TRACE-1",
         "generated_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),

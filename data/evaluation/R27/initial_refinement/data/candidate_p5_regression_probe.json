@@ -1,0 +1,56 @@
+{
+  "synthetic": true,
+  "note": "SYNTHETIC probe — not a field record",
+  "fault": {
+    "type": "FAULT_LEAK",
+    "severity": 4,
+    "mechanism": "腐蚀",
+    "pressure_ratio": 0.4,
+    "has_ffs_trigger": false
+  },
+  "candidate_in": {
+    "primary": "OCC_033",
+    "support": [
+      "OCC_030"
+    ],
+    "crew": "CREW_INSPECTION",
+    "engineer": "",
+    "escalation": "REQUIRED",
+    "actions": [],
+    "confidence": 0.8
+  },
+  "results": {
+    "frozen": {
+      "P5_pre": "FAIL",
+      "P5_post": "PASS",
+      "crew_after_guard": "CREW_EMERGENCY",
+      "route": "ACCEPT",
+      "route_reason": "all deterministic checks passed, no review required",
+      "post_rules": {
+        "P1": "PASS",
+        "P3": "PASS",
+        "P4": "PASS",
+        "P5": "PASS",
+        "P2": "PASS",
+        "P6": "PASS",
+        "P7": "PASS"
+      }
+    },
+    "r26": {
+      "P5_pre": "FAIL",
+      "P5_post": "PASS",
+      "crew_after_guard": "CREW_EMERGENCY",
+      "route": "ACCEPT",
+      "route_reason": "all deterministic checks passed, no review required",
+      "post_rules": {
+        "P1": "PASS",
+        "P3": "PASS",
+        "P4": "PASS",
+        "P5": "PASS",
+        "P2": "PASS",
+        "P6": "PASS",
+        "P7": "PASS"
+      }
+    }
+  }
+}

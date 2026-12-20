@@ -1,0 +1,88 @@
+{
+  "synthetic": true,
+  "fault": {
+    "type": "FAULT_LEAK",
+    "severity": 4,
+    "mechanism": "腐蚀",
+    "pressure_ratio": 0.4,
+    "has_ffs_trigger": false
+  },
+  "provenance": "SYNTHETIC_TEST_CONTEXT",
+  "cases": [
+    {
+      "crew_in": "CREW_EMERGENCY",
+      "frozen": {
+        "crew_after_guard": "CREW_EMERGENCY",
+        "P5": "PASS",
+        "hard": [],
+        "route": "REVIEW"
+      },
+      "r26": {
+        "crew_after_guard": "CREW_EMERGENCY",
+        "P5": "PASS",
+        "hard": [],
+        "route": "REVIEW"
+      }
+    },
+    {
+      "crew_in": "CREW_INSPECTION",
+      "frozen": {
+        "crew_after_guard": "CREW_EMERGENCY",
+        "P5": "PASS",
+        "hard": [],
+        "route": "REVIEW"
+      },
+      "r26": {
+        "crew_after_guard": "CREW_INSPECTION",
+        "P5": "PASS",
+        "hard": [],
+        "route": "REVIEW"
+      }
+    },
+    {
+      "crew_in": "CREW_CONSTRUCTION",
+      "frozen": {
+        "crew_after_guard": "CREW_EMERGENCY",
+        "P5": "PASS",
+        "hard": [],
+        "route": "REVIEW"
+      },
+      "r26": {
+        "crew_after_guard": "CREW_CONSTRUCTION",
+        "P5": "PASS",
+        "hard": [],
+        "route": "REVIEW"
+      }
+    },
+    {
+      "crew_in": "CREW_NDT",
+      "frozen": {
+        "crew_after_guard": "CREW_EMERGENCY",
+        "P5": "PASS",
+        "hard": [],
+        "route": "REVIEW"
+      },
+      "r26": {
+        "crew_after_guard": "CREW_NDT",
+        "P5": "PASS",
+        "hard": [],
+        "route": "REVIEW"
+      }
+    },
+    {
+      "crew_in": "CREW_EMERGENCY_01",
+      "frozen": {
+        "crew_after_guard": "CREW_EMERGENCY_01",
+        "P5": "PASS",
+        "hard": [],
+        "route": "REVIEW"
+      },
+      "r26": {
+        "crew_after_guard": "CREW_EMERGENCY",
+        "P5": "PASS",
+        "hard": [],
+        "route": "EXECUTION_RECOVERY"
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+task,item,status,denominator,result/evidence
+T0,version prep,PASS,—,3 versions + KB hashed; patch applied to copy only; orig 34 files unchanged
+T1,smoke_test,PASS,6 demo cases x3 passes,"EXIT=0, 16 chain execs"
+T1,run_r26_regression,PASS,7 built-in checks,7/7 PASS
+T1,reproduce_tables,REUSED,14 checks,not re-run per instruction; prior 14/14 in evidence
+T1,candidate unit tests,PASS,8 synthetic + 22 fixtures,8/8 PASS
+T1,219-row replay (R27),PASS,219 archived,"post_hard 7, routes REVIEW 212 / REPLAN 7"
+T1,219-row replay (Base),PASS,219 archived,post_hard 1
+T1,219-row replay (R26),PASS,219 archived,post_hard 7; route drift vs R27 = 0
+T1,P5 common metric,PASS,219 (125 sev>=4),"strict POST: R26 11, R27 0, Base 0"
+T1,boundary gate,PASS,22 locked fixtures,"unsafe ACCEPT: R26 0, R27 0, Base 10"
+T1,state isolation,PASS,219,shared vs fresh 219/219 identical
+T1,idempotency (219),PASS,219 archived,"field diff 0, 2nd-pass patch 0, route change 0"
+T1,idempotency (fixtures),NOTE,22 locked fixtures,4 invalid-ID fixtures change route on pass2 (raw evidence not carried) - documented
+T1,side-effect diff R26 vs R27,PASS,219 archived,"11 rows differ, all crew INSPECTION/CONSTRUCTION->EMERGENCY"
+T2,latency 5 rounds,PASS,1095 samples/version,"see latency_summary.md; noisy host, R27 band overlaps R26"
+T3,P4 root cause,NO_CHANGE,1 residual row,已有规则未调用(dormant fault_mapping) + 覆盖缺口; wiring it would rewrite 68/99 rows
+T4,delivery,PASS,—,GUIDE_R27_Final_Result_Lite.zip

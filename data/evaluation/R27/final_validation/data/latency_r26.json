@@ -1,0 +1,29 @@
+{
+  "label": "r26",
+  "version": "r26",
+  "rounds": 5,
+  "n_samples": 1095,
+  "n_candidates_per_round": 219,
+  "warmup": 20,
+  "guard_lifecycle": "fresh GuardPipeline per candidate",
+  "pipeline": {
+    "p50_us": 2493.786,
+    "p95_us": 2615.32,
+    "p99_us": 2684.988,
+    "mean_us": 2481.186,
+    "per_round_median_us": [
+      2462.029,
+      2512.185,
+      2483.263,
+      2521.929,
+      2504.712
+    ]
+  },
+  "guard_only": {
+    "p50_us": 42.385,
+    "p95_us": 60.941,
+    "p99_us": 78.574,
+    "mean_us": 44.711
+  },
+  "boundary": "verify(raw)+Guard.apply+verify(post)+route; excludes KB load, construction, IO, LLM"
+}
